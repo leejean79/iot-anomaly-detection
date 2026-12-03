@@ -1,0 +1,126 @@
+# ============================================================================
+# Worker 节点 / Worker node:
+#   Kafka broker-${BROKER_ID} + Flink TaskManager
+# ============================================================================
+# 启动 / Start:
+#   BROKER_ID=2 NODE_SELF_IP=$NODE_WORKER1_IP \
+#     docker compose -f docker-compose.worker.yml --env-file ../.env up -d
+#   BROKER_ID=3 NODE_SELF_IP=$NODE_WORKER2_IP \
+#     docker compose -f docker-compose.worker.yml --env-file ../.env up -d
+# ============================================================================
+# 镜像选择 / Image choice: wurstmeister (bitnami 已下架, 见 master compose 注释)
+# ============================================================================
+
+services:
+
+  # -------- Kafka broker-N --------
+  kafka:
+    image: wurstmeister/kafka:2.13-2.6.3
+    container_name: kafka-${BROKER_ID}
+    restart: unless-stopped
+    ports:
+      - "9092:9092"
+      - "9094:9094"
+    environment:
+      KAFKA_BROKER_ID: ${BROKER_ID}
+      KAFKA_ZOOKEEPER_CONNECT: ${NODE_MASTER_IP}:2181
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://${NODE_SELF_IP}:9092,EXTERNAL://${NODE_SELF_IP}:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_HEAP_OPTS: ${KAFKA_HEAP_OPTS}
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: ${TOPIC_REPLICATION}
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: ${TOPIC_REPLICATION}
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+    networks:
+      - fa-net
+
+  # -------- Flink TaskManager --------
+  # host 网络模式: 跨节点访问时所有端口可达 (RPC 6122, BlobServer, 动态 metrics 端口)
+  # taskmanager.host: 容器内 Flink 用此 IP 向 JM 注册自己, host 网络下就是节点内网 IP
+  #
+  # ---- M3 阶段堆外内存重配（交接文档 §2 决策 1 第三部分）/ M3 off-heap reconfiguration ----
+  # ND4J 经 JavaCPP 在 Java 堆外分配张量，而 Flink 默认 taskmanager.memory.task.off-heap.size=0，
+  # 未计量的原生分配会在训练期把容器顶出 4096MB 上限而被 kill。三处显式设置（进程仍 = TM_HEAP_MB=4096）：
+  #   1) task.off-heap 提到 768MB，给张量库留出堆外预算；
+  #   2) managed 从 1024MB 降到 256MB（本项目不用 RocksDB 状态后端，那块基本闲置），使总量仍在 4096 内；
+  #   3) JavaCPP 自身上限默认取 JVM 最大堆（非所愿）——显式设 maxbytes/maxphysicalbytes，使超限变成
+  #      "抛异常"而非"容器被 kill"；并把原生库解包目录 cachedir 指向可写的 /tmp（容器用户 9999 的家目录
+  #      解包会撞老项目记录的挂载权限坑）。注意两者语义不同：maxbytes 只管 JavaCPP 自己分配的原生内存，
+  #      须 <= task.off-heap；maxphysicalbytes 比对的是整个 JVM 进程 RSS（含 Java 堆、Metaspace、线程栈、
+  #      网络缓冲、mmap 的 .so），必须按 process.size=4096MB 来定，取 3584m，不能按堆外预算取 768m。
+  #      Note the two differ: maxbytes caps JavaCPP's own native allocations (<= task.off-heap), while
+  #      maxphysicalbytes is compared against the whole JVM process RSS (heap, metaspace, stacks, network
+  #      buffers, mmapped .so) and must be sized against process.size=4096MB — 3584m, not the 768m off-heap.
+  # ND4J allocates tensors off-heap via JavaCPP while Flink's default task off-heap is 0, so unaccounted
+  # native allocations can push the container past 4096MB and get it killed during training. Three explicit
+  # settings (process size stays = TM_HEAP_MB=4096): raise task.off-heap to 768MB; cut managed from 1024MB
+  # to 256MB (no RocksDB backend here, so it sat idle) to keep the total within 4096; and set JavaCPP's own
+  # maxbytes/maxphysicalbytes so an overrun becomes an exception, not a container kill, with cachedir pointed
+  # at a writable /tmp path (user 9999's home-dir extraction is the mount-permission trap the old project hit).
+  # 2026-10-09 裁决第二节第 6 条：进程总量 TM_HEAP_MB 提到 5120，maxphysicalbytes 改为等于进程总量（5120m），
+  # maxbytes 512m 不变。The process total rises to 5120MB and maxphysicalbytes equals it (ruling of 2026-10-09).
+  # 这些值可用 .env 里的 SYN_TM_* / SYN_JAVACPP_* 覆盖；改后须重启 TaskManager 生效。
+  # Override via SYN_TM_* / SYN_JAVACPP_* in .env; restart the TaskManager for changes to take effect.
+  taskmanager:
+    image: ${FLINK_IMAGE_TAG:-fa-iforest/flink:1.13.6-java11}
+    container_name: taskmanager-${BROKER_ID}
+    restart: unless-stopped
+    network_mode: host
+    command: taskmanager
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: ${NODE_MASTER_IP}
+        jobmanager.rpc.port: 6123
+        taskmanager.numberOfTaskSlots: ${TM_SLOTS}
+        taskmanager.memory.process.size: ${TM_HEAP_MB}m
+        taskmanager.memory.managed.size: ${SYN_TM_MANAGED_MEM_MB:-256}m
+        taskmanager.memory.task.off-heap.size: ${SYN_TM_TASK_OFFHEAP_MB:-768}m
+        # akka.framesize：Flink 内部 RPC 单条消息上限，默认 10 MB。本集群无共享文件系统，用
+        # JobManagerCheckpointStorage，状态随**确认 RPC** 回传，因此它就是真正的 checkpoint 上限
+        # （曾有一条 27,329,480 字节的确认 RPC 撞上默认值导致作业重启、重放基线作废）。抬到 64 MB
+        # 作为纵深防护，给后续加入 M3 模型状态的运行留出余量。JM 与 TM 两侧必须一致。
+        # 2026-10-01 裁决第二节起改为 256 MB（268435456b）：三月第一次运行中，同步训练结束后第一个
+        # 检查点的确认消息达 182,053,883 字节，超过 64 MB 被丢弃。
+        # Raised to 256 MB by the ruling of 2026-10-01: a post-training acknowledgement reached 182 MB.
+        # akka.framesize caps a single Flink RPC (default 10 MB). With JobManagerCheckpointStorage the
+        # checkpoint state rides inside the acknowledge RPC, so this is the real ceiling. Must match on
+        # both JobManager and TaskManager.
+        # 【单位写法有坑，务必用纯字节】该值被**原样透传给 Akka**，由 Typesafe Config 解析，而不是
+        # Flink 的 MemorySize。Typesafe Config 接受 MB / M / m / MiB，但**不接受小写 mb**；而 Flink
+        # 自己的解析器接受 64mb，于是写错时配置层面看不出问题，直到 JobManager 启动、Akka 报
+        # "Could not parse size-in-bytes unit 'mb'" 才暴露，且 JM 直接起不来、REST 无响应。
+        # 因此一律沿用 Flink 官方默认所用的纯字节写法（默认值就是 10485760b）。67108864b = 64 MiB。
+        # UNIT PITFALL: the value goes verbatim to Akka and is parsed by Typesafe Config, which
+        # rejects lowercase "mb" while Flink's own MemorySize accepts it. Always use plain bytes.
+        akka.framesize: ${SYN_AKKA_FRAMESIZE:-268435456b}
+        env.java.opts.taskmanager: -Dorg.bytedeco.javacpp.maxbytes=${SYN_JAVACPP_MAXBYTES:-512m} -Dorg.bytedeco.javacpp.maxphysicalbytes=${SYN_JAVACPP_MAXPHYSICALBYTES:-5120m} -Dorg.bytedeco.javacpp.cachedir=${SYN_JAVACPP_CACHEDIR:-/tmp/javacpp-cache}
+        taskmanager.host: ${NODE_SELF_IP}
+        parallelism.default: ${JOB_LOCAL_PARALLELISM}
+        metrics.reporters: prom
+        metrics.reporter.prom.factory.class: org.apache.flink.metrics.prometheus.PrometheusReporterFactory
+        metrics.reporter.prom.port: 9249
+      # ND4J 的 OpenMP 线程数固定为 1（2026-09-30 用户确认）。每个 M3 子任务在自己的任务线程上训练，
+      # 不设时每次矩阵运算都按全部核心开线程：集群实测两线程比单线程慢 2.42 倍、损失逐位相同，
+      # 本地小批量 64 的前向传播默认线程 3,804 毫秒、单线程 157 毫秒。与离线网格的 --omp-threads 1 一致。
+      # Pin ND4J's OpenMP threads to 1: each M3 subtask trains on its own task thread, and more threads
+      # were measured 2.42x slower with bit-identical losses. Matches the offline grid's --omp-threads 1.
+      - OMP_NUM_THREADS=1
+
+  # -------- node-exporter (采集 worker 宿主机指标) --------
+  node-exporter:
+    image: prom/node-exporter:v1.6.1
+    container_name: node-exporter-${BROKER_ID}
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    command:
+      - '--path.rootfs=/host'
+      - '--web.listen-address=:9100'
+    volumes:
+      - /:/host:ro,rslave
+
+networks:
+  fa-net:
+    driver: bridge

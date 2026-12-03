@@ -1,0 +1,2282 @@
+====================================================================
+  作业 / job : M2Job - M1 ingestion/normalization + pMCOD + LSTM-AE contextual anomaly detection
+  JobID      : f087b2afbe10b333d0bec3772ec3f1fb
+  轮询间隔   : 20s    总时长: 直到 Ctrl-C 或作业结束
+  CSV 输出   : /opt/fa-iforest/m3watch/ckpt_sizes.csv
+  framesize  : 256 MB（单子任务超过其 80% 即告警）
+====================================================================
+
+[2026-10-26 19:46:33] checkpoint 1  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RobustScaler                                          0.058          8          0.007
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.037          8          0.005
+  RoundAssembler -> AlignEventTime                      0.032          8          0.004
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.026          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.018          8          0.002
+  …… 其余 1 个算子已写入 CSV
+  本次合计：0.370 MB
+
+[2026-10-26 19:46:53] checkpoint 2  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.130          8          0.016
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：0.824 MB
+
+[2026-10-26 19:47:34] checkpoint 3  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.236          8          0.030
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：0.930 MB
+
+[2026-10-26 19:47:54] checkpoint 4  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.344          8          0.044
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：1.037 MB
+
+[2026-10-26 19:48:35] checkpoint 5  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          0.452          8          0.057
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：1.146 MB
+
+[2026-10-26 19:48:55] checkpoint 6  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          0.562          8          0.071
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：1.256 MB
+
+[2026-10-26 19:49:35] checkpoint 7  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          0.671          8          0.085
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：1.366 MB
+
+[2026-10-26 19:49:56] checkpoint 8  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          0.777          8          0.098
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：1.470 MB
+
+[2026-10-26 19:50:36] checkpoint 9  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          0.884          8          0.112
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：1.578 MB
+
+[2026-10-26 19:50:57] checkpoint 10  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          0.993          8          0.126
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：1.686 MB
+
+[2026-10-26 19:51:37] checkpoint 11  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          1.100          8          0.140
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：1.794 MB
+
+[2026-10-26 19:51:57] checkpoint 12  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          1.207          8          0.153
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：1.901 MB
+
+[2026-10-26 19:52:38] checkpoint 13  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          1.311          8          0.167
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.048          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.010 MB
+
+[2026-10-26 19:52:58] checkpoint 14  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          1.411          8          0.180
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.057          8          0.008
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.028          8          0.004
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.125 MB
+
+[2026-10-26 19:53:39] checkpoint 15  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          1.514          8          0.194
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.043          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.208 MB
+
+[2026-10-26 19:53:59] checkpoint 16  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          1.614          8          0.208
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.023          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.311 MB
+
+[2026-10-26 19:54:39] checkpoint 17  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          1.712          8          0.222
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.407 MB
+
+[2026-10-26 19:55:00] checkpoint 18  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          1.810          8          0.235
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.043          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.023          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.506 MB
+
+[2026-10-26 19:55:40] checkpoint 19  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          1.908          8          0.249
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.602 MB
+
+[2026-10-26 19:56:00] checkpoint 20  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          2.016          8          0.263
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.710 MB
+
+[2026-10-26 19:56:41] checkpoint 21  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          2.125          8          0.277
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.819 MB
+
+[2026-10-26 19:57:01] checkpoint 22  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          2.235          8          0.290
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：2.929 MB
+
+[2026-10-26 19:57:22] checkpoint 23  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          2.345          8          0.304
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.042          8          0.005
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：3.038 MB
+
+[2026-10-26 19:58:02] checkpoint 24  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          2.454          8          0.318
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：3.148 MB
+
+[2026-10-26 19:58:22] checkpoint 25  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  RobustScaler                                          2.564          8          0.331
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.106          8          0.013
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.027          8          0.003
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：3.257 MB
+
+[2026-10-26 19:59:03] checkpoint 26  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         6.235          8          1.061
+  RobustScaler                                          0.781          8          0.321
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.242          8          0.040
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.144          8          0.020
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：7.920 MB
+
+[2026-10-26 19:59:23] checkpoint 27  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         7.634          8          1.274
+  RobustScaler                                          0.808          8          0.335
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.324          8          0.054
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.237          8          0.035
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：9.522 MB
+
+[2026-10-26 20:00:04] checkpoint 28  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         8.877          8          1.275
+  RobustScaler                                          0.515          8          0.311
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.445          8          0.067
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.340          8          0.051
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：10.694 MB
+
+[2026-10-26 20:00:24] checkpoint 29  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         8.977          8          1.285
+  RobustScaler                                          0.529          8          0.325
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.541          8          0.081
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.448          8          0.066
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：11.013 MB
+
+[2026-10-26 20:01:05] checkpoint 30  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.198          8          1.281
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.649          8          0.095
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.558          8          0.082
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：11.153 MB
+
+[2026-10-26 20:01:25] checkpoint 31  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.208          8          1.280
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.773          8          0.109
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.679          8          0.097
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：12.408 MB
+
+[2026-10-26 20:02:05] checkpoint 32  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.230          8          1.284
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.883          8          0.122
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.803          8          0.113
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：12.664 MB
+
+[2026-10-26 20:02:26] checkpoint 33  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.171          8          1.275
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.992          8          0.136
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        0.926          8          0.128
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：12.838 MB
+
+[2026-10-26 20:03:06] checkpoint 34  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.232          8          1.313
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.102          8          0.150
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        1.049          8          0.144
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：13.130 MB
+
+[2026-10-26 20:03:26] checkpoint 35  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.244          8          1.292
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.211          8          0.163
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        1.172          8          0.159
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.043          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：13.375 MB
+
+[2026-10-26 20:04:07] checkpoint 36  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.237          8          1.292
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.320          8          0.177
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        1.296          8          0.175
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：13.601 MB
+
+[2026-10-26 20:04:27] checkpoint 37  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.223          8          1.287
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.430          8          0.191
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        1.420          8          0.190
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：13.820 MB
+
+[2026-10-26 20:05:08] checkpoint 38  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.983          8          1.426
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        1.537          8          0.205
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.537          8          0.204
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.025          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：14.809 MB
+
+[2026-10-26 20:05:28] checkpoint 39  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.997          8          1.325
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        1.660          8          0.221
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.644          8          0.218
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：14.049 MB
+
+[2026-10-26 20:06:08] checkpoint 40  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.080          8          1.293
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        1.782          8          0.236
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.752          8          0.232
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.043          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：14.363 MB
+
+[2026-10-26 20:06:29] checkpoint 41  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.229          8          1.386
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        1.905          8          0.252
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.860          8          0.246
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：14.741 MB
+
+[2026-10-26 20:07:09] checkpoint 42  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.942          8          1.274
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        2.025          8          0.267
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.965          8          0.259
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：14.679 MB
+
+[2026-10-26 20:07:30] checkpoint 43  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.213          8          1.292
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        2.148          8          0.283
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.074          8          0.273
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：15.182 MB
+
+[2026-10-26 20:08:10] checkpoint 44  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.143          8          1.271
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        2.270          8          0.298
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.183          8          0.287
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：15.344 MB
+
+[2026-10-26 20:08:30] checkpoint 45  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.332          8          1.319
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        2.393          8          0.314
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.293          8          0.301
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.042          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：15.766 MB
+
+[2026-10-26 20:09:11] checkpoint 46  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.249          8          1.286
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        2.514          8          0.329
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.402          8          0.314
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：15.914 MB
+
+[2026-10-26 20:09:31] checkpoint 47  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.249          8          1.295
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        2.638          8          0.345
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.512          8          0.328
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.146 MB
+
+[2026-10-26 20:09:52] checkpoint 48  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.239          8          1.302
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        2.762          8          0.360
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.621          8          0.342
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.370 MB
+
+[2026-10-26 20:10:32] checkpoint 49  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.197          8          1.277
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        2.885          8          0.375
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.731          8          0.355
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.561 MB
+
+[2026-10-26 20:10:52] checkpoint 50  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.193          8          1.277
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        3.009          8          0.391
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.319          8          0.041
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：14.268 MB
+
+[2026-10-26 20:11:33] checkpoint 51  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.282          8          1.287
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        3.133          8          0.406
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.429          8          0.055
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：14.591 MB
+
+[2026-10-26 20:11:53] checkpoint 52  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.236          8          1.286
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        3.256          8          0.422
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.538          8          0.068
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：14.778 MB
+
+[2026-10-26 20:12:34] checkpoint 53  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.208          8          1.278
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        3.380          8          0.437
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.648          8          0.082
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：14.984 MB
+
+[2026-10-26 20:12:54] checkpoint 54  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.261          8          1.317
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        3.504          8          0.453
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.757          8          0.096
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：15.270 MB
+
+[2026-10-26 20:13:34] checkpoint 55  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.203          8          1.296
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        3.628          8          0.468
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.867          8          0.109
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：15.445 MB
+
+[2026-10-26 20:13:55] checkpoint 56  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.301          8          1.291
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        3.752          8          0.484
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.977          8          0.123
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：15.778 MB
+
+[2026-10-26 20:14:35] checkpoint 57  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.266          8          1.304
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        3.875          8          0.499
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.086          8          0.137
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：15.976 MB
+
+[2026-10-26 20:14:56] checkpoint 58  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.281          8          1.319
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        3.999          8          0.515
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.196          8          0.150
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.224 MB
+
+[2026-10-26 20:15:36] checkpoint 59  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.210          8          1.279
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.123          8          0.530
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.305          8          0.164
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.386 MB
+
+[2026-10-26 20:15:56] checkpoint 60  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.207          8          1.282
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.246          8          0.545
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.415          8          0.178
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.616 MB
+
+[2026-10-26 20:16:37] checkpoint 61  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.235          8          1.296
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.370          8          0.561
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.524          8          0.191
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.878 MB
+
+[2026-10-26 20:16:57] checkpoint 62  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.239          8          1.291
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.494          8          0.577
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.634          8          0.205
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.115 MB
+
+[2026-10-26 20:17:38] checkpoint 63  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.277          8          1.330
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.618          8          0.592
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.743          8          0.219
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.387 MB
+
+[2026-10-26 20:17:58] checkpoint 64  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.263          8          1.318
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.741          8          0.608
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.853          8          0.233
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.606 MB
+
+[2026-10-26 20:18:38] checkpoint 65  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.262          8          1.330
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.938          8          0.636
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.962          8          0.246
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.910 MB
+
+[2026-10-26 20:18:59] checkpoint 66  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.221          8          1.295
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        5.105          8          0.665
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.071          8          0.260
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.145 MB
+
+[2026-10-26 20:19:39] checkpoint 67  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.267          8          1.310
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        5.047          8          0.697
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.180          8          0.274
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.089          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.289 MB
+
+[2026-10-26 20:20:00] checkpoint 68  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.234          8          1.291
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        5.032          8          0.728
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.290          8          0.287
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.104          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.367 MB
+
+[2026-10-26 20:20:40] checkpoint 69  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.258          8          1.288
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.897          8          0.760
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.400          8          0.301
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.135          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.396 MB
+
+[2026-10-26 20:21:00] checkpoint 70  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.249          8          1.288
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.952          8          0.791
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.509          8          0.315
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.136          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.552 MB
+
+[2026-10-26 20:21:41] checkpoint 71  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.214          8          1.287
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.983          8          0.806
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.619          8          0.329
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.136          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.658 MB
+
+[2026-10-26 20:22:01] checkpoint 72  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.294          8          1.293
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.729          8          0.342
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.608 MB
+
+[2026-10-26 20:22:22] checkpoint 73  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.279          8          1.307
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.838          8          0.356
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.703 MB
+
+[2026-10-26 20:23:02] checkpoint 74  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.252          8          1.289
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.319          8          0.041
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.156 MB
+
+[2026-10-26 20:23:22] checkpoint 75  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.186          8          1.281
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.428          8          0.054
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.200 MB
+
+[2026-10-26 20:24:03] checkpoint 76  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.228          8          1.285
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.538          8          0.068
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.350 MB
+
+[2026-10-26 20:24:23] checkpoint 77  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.244          8          1.294
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.711          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.647          8          0.082
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.476 MB
+
+[2026-10-26 20:25:04] checkpoint 78  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.335          8          1.298
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.711          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.757          8          0.096
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.676 MB
+
+[2026-10-26 20:25:24] checkpoint 79  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.211          8          1.282
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.866          8          0.109
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.665 MB
+
+[2026-10-26 20:26:04] checkpoint 80  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.304          8          1.302
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.976          8          0.123
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.866 MB
+
+[2026-10-26 20:26:25] checkpoint 81  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.239          8          1.290
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.086          8          0.137
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.910 MB
+
+[2026-10-26 20:27:05] checkpoint 82  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.228          8          1.284
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.195          8          0.150
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.009 MB
+
+[2026-10-26 20:27:25] checkpoint 83  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.235          8          1.292
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.305          8          0.164
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.126 MB
+
+[2026-10-26 20:28:06] checkpoint 84  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.343          8          1.301
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.415          8          0.178
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.343 MB
+
+[2026-10-26 20:28:26] checkpoint 85  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.319          8          1.302
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.524          8          0.192
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.431 MB
+
+[2026-10-26 20:29:07] checkpoint 86  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.342          8          1.300
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.634          8          0.205
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.563 MB
+
+[2026-10-26 20:29:27] checkpoint 87  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.415          8          1.369
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.744          8          0.219
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.745 MB
+
+[2026-10-26 20:30:07] checkpoint 88  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.336          8          1.316
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.853          8          0.233
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.776 MB
+
+[2026-10-26 20:30:28] checkpoint 89  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.339          8          1.354
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.962          8          0.246
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.886 MB
+
+[2026-10-26 20:31:08] checkpoint 90  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.329          8          1.326
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.072          8          0.260
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.986 MB
+
+[2026-10-26 20:31:29] checkpoint 91  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.288          8          1.293
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.715          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.181          8          0.274
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.057 MB
+
+[2026-10-26 20:32:09] checkpoint 92  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.297          8          1.306
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.291          8          0.287
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.175 MB
+
+[2026-10-26 20:32:29] checkpoint 93  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.255          8          1.286
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.400          8          0.301
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.243 MB
+
+[2026-10-26 20:33:10] checkpoint 94  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.267          8          1.299
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.510          8          0.315
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.364 MB
+
+[2026-10-26 20:33:30] checkpoint 95  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.342          8          1.297
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.620          8          0.329
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.550 MB
+
+[2026-10-26 20:34:11] checkpoint 96  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.314          8          1.310
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.729          8          0.342
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.629 MB
+
+[2026-10-26 20:34:31] checkpoint 97  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.248          8          1.286
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.319          8          0.041
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.153 MB
+
+[2026-10-26 20:35:11] checkpoint 98  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.306          8          1.293
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.428          8          0.055
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.319 MB
+
+[2026-10-26 20:35:32] checkpoint 99  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.285          8          1.303
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.538          8          0.068
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.408 MB
+
+[2026-10-26 20:36:12] checkpoint 100  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.275          8          1.287
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.715          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.647          8          0.082
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.510 MB
+
+[2026-10-26 20:36:33] checkpoint 101  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.361          8          1.298
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.757          8          0.096
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.706 MB
+
+[2026-10-26 20:37:13] checkpoint 102  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.255          8          1.286
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.717          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.867          8          0.109
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.712 MB
+
+[2026-10-26 20:37:33] checkpoint 103  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.300          8          1.295
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.717          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.976          8          0.123
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.866 MB
+
+[2026-10-26 20:37:54] checkpoint 104  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.284          8          1.299
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.716          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.086          8          0.137
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.959 MB
+
+[2026-10-26 20:38:34] checkpoint 105  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.282          8          1.289
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.716          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.195          8          0.150
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.067 MB
+
+[2026-10-26 20:38:55] checkpoint 106  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.247          8          1.286
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.715          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.305          8          0.164
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.141 MB
+
+[2026-10-26 20:39:35] checkpoint 107  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.301          8          1.294
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.715          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.415          8          0.178
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.304 MB
+
+[2026-10-26 20:39:55] checkpoint 108  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.296          8          1.295
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.524          8          0.192
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.408 MB
+
+[2026-10-26 20:40:36] checkpoint 109  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.206          8          1.291
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.715          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.632          8          0.205
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.427 MB
+
+[2026-10-26 20:40:56] checkpoint 110  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.245          8          1.296
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.741          8          0.219
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.574 MB
+
+[2026-10-26 20:41:37] checkpoint 111  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.215          8          1.355
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.718          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.849          8          0.233
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.656 MB
+
+[2026-10-26 20:41:57] checkpoint 112  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.110          8          1.301
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.955          8          0.246
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.651 MB
+
+[2026-10-26 20:42:37] checkpoint 113  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.713          8          1.312
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.058          8          0.260
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.357 MB
+
+[2026-10-26 20:42:58] checkpoint 114  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.907          8          1.286
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.163          8          0.274
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.657 MB
+
+[2026-10-26 20:43:38] checkpoint 115  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.377          8          1.301
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.711          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.273          8          0.287
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.234 MB
+
+[2026-10-26 20:43:58] checkpoint 116  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.255          8          1.296
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.381          8          0.301
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.222 MB
+
+[2026-10-26 20:44:39] checkpoint 117  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.264          8          1.294
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.490          8          0.315
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.342 MB
+
+[2026-10-26 20:44:59] checkpoint 118  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.363          8          1.327
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.600          8          0.329
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.550 MB
+
+[2026-10-26 20:45:40] checkpoint 119  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.302          8          1.290
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.709          8          0.342
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.597 MB
+
+[2026-10-26 20:46:00] checkpoint 120  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.337          8          1.321
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.819          8          0.356
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.742 MB
+
+[2026-10-26 20:46:40] checkpoint 121  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.288          8          1.290
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.319          8          0.041
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.192 MB
+
+[2026-10-26 20:47:01] checkpoint 122  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.302          8          1.291
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.428          8          0.054
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.315 MB
+
+[2026-10-26 20:47:21] checkpoint 123  状态=IN_PROGRESS
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         2.591          2          1.297
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.124          7          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.267          4          0.068
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.084          4          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：7.772 MB
+
+[2026-10-26 20:48:02] checkpoint 124  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.321          8          1.294
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.648          8          0.082
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.553 MB
+
+[2026-10-26 20:48:22] checkpoint 125  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.323          8          1.293
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.757          8          0.096
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.665 MB
+
+[2026-10-26 20:49:02] checkpoint 126  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.298          8          1.292
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.711          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.867          8          0.109
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.748 MB
+
+[2026-10-26 20:49:23] checkpoint 127  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.297          8          1.290
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.711          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.976          8          0.123
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.857 MB
+
+[2026-10-26 20:50:03] checkpoint 128  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.280          8          1.296
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.710          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.086          8          0.137
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.950 MB
+
+[2026-10-26 20:50:24] checkpoint 129  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.051          8          1.260
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.711          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.192          8          0.150
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.054          8          0.007
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.836 MB
+
+[2026-10-26 20:51:04] checkpoint 130  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.248          8          1.287
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.709          8          0.589
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.304          8          0.164
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.134 MB
+
+[2026-10-26 20:51:24] checkpoint 131  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.903          8          1.258
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.410          8          0.177
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.054          8          0.007
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.910 MB
+
+[2026-10-26 20:52:05] checkpoint 132  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.262          8          1.298
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.707          8          0.589
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.521          8          0.191
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.363 MB
+
+[2026-10-26 20:52:25] checkpoint 133  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.816          8          1.401
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.716          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.625          8          0.205
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.051          8          0.007
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.025          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.041 MB
+
+[2026-10-26 20:53:06] checkpoint 134  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.241          8          1.295
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.726          8          0.219
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.551 MB
+
+[2026-10-26 20:53:26] checkpoint 135  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.613          8          1.321
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.710          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.825          8          0.233
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.021 MB
+
+[2026-10-26 20:54:06] checkpoint 136  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.320          8          1.298
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.709          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.934          8          0.246
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.837 MB
+
+[2026-10-26 20:54:27] checkpoint 137  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.209          8          1.288
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.033          8          0.260
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.829 MB
+
+[2026-10-26 20:55:07] checkpoint 138  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.472          8          1.277
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.716          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.133          8          0.273
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.052          8          0.007
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.200 MB
+
+[2026-10-26 20:55:27] checkpoint 139  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.123          8          1.289
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.716          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.241          8          0.287
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.953 MB
+
+[2026-10-26 20:56:08] checkpoint 140  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.012          8          1.283
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.348          8          0.301
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.947 MB
+
+[2026-10-26 20:56:28] checkpoint 141  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.259          8          1.290
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.456          8          0.315
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.301 MB
+
+[2026-10-26 20:57:09] checkpoint 142  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.310          8          1.313
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.565          8          0.329
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.462 MB
+
+[2026-10-26 20:57:29] checkpoint 143  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.235          8          1.289
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.674          8          0.342
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.495 MB
+
+[2026-10-26 20:58:10] checkpoint 144  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.175          8          1.294
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.714          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.783          8          0.356
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.545 MB
+
+[2026-10-26 20:58:30] checkpoint 145  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.219          8          1.289
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.713          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.318          8          0.041
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.123 MB
+
+[2026-10-26 20:59:10] checkpoint 146  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.224          8          1.298
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.427          8          0.055
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.235 MB
+
+[2026-10-26 20:59:31] checkpoint 147  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.270          8          1.290
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.711          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.537          8          0.068
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.391 MB
+
+[2026-10-26 21:00:11] checkpoint 148  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.121          8          1.286
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.715          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.645          8          0.082
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.354 MB
+
+[2026-10-26 21:00:31] checkpoint 149  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.343          8          1.298
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.717          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.754          8          0.096
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.688 MB
+
+[2026-10-26 21:01:12] checkpoint 150  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.323          8          1.292
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.717          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.864          8          0.109
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.777 MB
+
+[2026-10-26 21:01:32] checkpoint 151  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.313          8          1.298
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.719          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.973          8          0.123
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.879 MB
+
+[2026-10-26 21:02:13] checkpoint 152  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.324          8          1.308
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.718          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.082          8          0.137
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.998 MB
+
+[2026-10-26 21:02:33] checkpoint 153  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.982          8          1.297
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.718          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.189          8          0.150
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.763 MB
+
+[2026-10-26 21:02:53] checkpoint 154  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.035          8          1.289
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.719          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.296          8          0.164
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.923 MB
+
+[2026-10-26 21:03:34] checkpoint 155  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.181          8          1.289
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.718          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.403          8          0.178
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.175 MB
+
+[2026-10-26 21:03:54] checkpoint 156  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.045          8          1.312
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.717          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.510          8          0.191
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.146 MB
+
+[2026-10-26 21:04:35] checkpoint 157  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.981          8          1.302
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.720          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.615          8          0.205
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.190 MB
+
+[2026-10-26 21:04:55] checkpoint 158  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.937          8          1.294
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.718          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.721          8          0.219
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.250 MB
+
+[2026-10-26 21:05:35] checkpoint 159  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.461          8          1.437
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.824          8          0.233
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.025          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.873 MB
+
+[2026-10-26 21:05:56] checkpoint 160  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.648          8          1.489
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.711          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        1.903          8          0.244
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.105          8          0.015
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.028          8          0.004
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.204 MB
+
+[2026-10-26 21:06:36] checkpoint 161  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.348          8          1.315
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.715          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.018          8          0.260
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.955 MB
+
+[2026-10-26 21:06:57] checkpoint 162  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.907          8          1.310
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.717          8          0.591
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.122          8          0.274
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.620 MB
+
+[2026-10-26 21:07:37] checkpoint 163  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.729          8          1.297
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.717          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.226          8          0.287
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.043          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：17.546 MB
+
+[2026-10-26 21:07:57] checkpoint 164  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.169          8          1.311
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.715          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.332          8          0.301
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.044          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.021          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.090 MB
+
+[2026-10-26 21:08:38] checkpoint 165  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         5.723          8          0.724
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.706          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.430          8          0.313
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.058          8          0.008
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：13.744 MB
+
+[2026-10-26 21:08:58] checkpoint 166  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],         9.916          8          1.277
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.710          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.540          8          0.328
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.038 MB
+
+[2026-10-26 21:09:39] checkpoint 167  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.424          8          1.316
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.709          8          0.590
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        2.649          8          0.341
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：18.657 MB
+
+[2026-10-26 21:09:59] checkpoint 168  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.511          8          1.330
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.709          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.312          8          0.040
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.045          8          0.006
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.022          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.407 MB
+
+[2026-10-26 21:10:39] checkpoint 169  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.106          8          1.268
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.354          8          0.045
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.043 MB
+
+[2026-10-26 21:11:00] checkpoint 170  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.106          8          1.268
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.354          8          0.045
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.043 MB
+
+[2026-10-26 21:11:40] checkpoint 171  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.133          8          1.271
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.354          8          0.045
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.070 MB
+
+[2026-10-26 21:12:00] checkpoint 172  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.133          8          1.271
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.354          8          0.045
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.070 MB
+
+[2026-10-26 21:12:41] checkpoint 173  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.133          8          1.271
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.354          8          0.045
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.070 MB
+
+[2026-10-26 21:13:01] checkpoint 174  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.133          8          1.271
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.354          8          0.045
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.070 MB
+
+[2026-10-26 21:13:22] checkpoint 175  状态=COMPLETED
+  算子 / operator                                         合计 MB        已确认      单子任务峰值 MB
+  Pmcod -> (Sink: Kafka Sink [synergia-scores],        10.133          8          1.271
+  M3-LSTM-AE -> (Sink: Kafka Sink [synergia-scor        4.712          8          0.590
+  RawCache -> (Sink: Kafka Sink [synergia-m1-out        0.403          8          0.050
+  M5a-DataLayer -> (Sink: Kafka Sink [synergia-d        0.354          8          0.045
+  RobustScaler                                          0.230          8          0.030
+  M5b-OPTWIN -> (Sink: Kafka Sink [synergia-drif        0.167          8          0.021
+  RoundAssembler -> AlignEventTime                      0.042          8          0.005
+  MonitoringAggregator -> Sink: Kafka Sink [syne        0.020          8          0.003
+  …… 其余 1 个算子已写入 CSV
+  本次合计：16.070 MB
