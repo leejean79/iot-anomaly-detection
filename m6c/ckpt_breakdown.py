@@ -4,8 +4,9 @@
 # 论文 6.5 系统性能条目的检查点数字（论文数字裁决第四节第一条、第五节第一条）：从一次运行的检查点采样（syn-m3-watch.sh 取回的
 # ckpt_sizes.csv、ckpt_history.csv）算出整次检查点体积最大的那一次的分算子构成（每个算子的状态体积与最大子任务），以及检查点
 # 端到端时长的中位数与最大值。不需要集群上的检查点目录。只计数，不下结论。
-# 另列每个算子在全程任一检查点上的最大体积（各算子达到最大的时刻不同，与最大那次的构成不是同一个口径）。
-# Per-operator composition of the largest checkpoint, each operator's own maximum over the run, and end-to-end durations.
+# 另列每个算子在全程任一检查点上的最大体积（各算子达到最大的时刻不同，与最大那次的构成不是同一个口径）、该算子全程的中位数
+# （典型检查点的口径），以及达到最大的检查点编号与时刻（运行目录有 wm_buffer.csv 时给出对应的事件时间，取各子任务输入水位线的最小值）。
+# Per-operator composition of the largest checkpoint, each operator's own maximum, median and peak time, and end-to-end durations.
 #
 # ---------------------------- 脚本交付五要素 -------------------------------
 # 1. 执行环境 / Environment: 开发机或本地 Mac，仓库根目录，python3.9+（只用标准库）。
@@ -17,8 +18,10 @@
 # 5. 失败兜底 / Failure fallback: 某个目录缺 ckpt_sizes.csv 时跳过并在表里写明；全部缺失时退出码 2。
 # ============================================================================
 import argparse
+import bisect
 import collections
 import csv
+import datetime
 import os
 import statistics
 import sys
@@ -38,6 +41,29 @@ def short(op):
 
 def mb(b):
     return "%.1f MB" % (b / 1e6)
+
+
+def wm_index(d):
+    """wm_buffer.csv（墙钟、子任务、输入水位线毫秒）→ 按墙钟排序的（墙钟, 最小输入水位线）；无此文件返回 None。"""
+    p = os.path.join(d, "wm_buffer.csv")
+    if not os.path.exists(p):
+        return None
+    lo = {}
+    for r in csv.DictReader(open(p, encoding="utf-8")):
+        w = int(r["input_wm_ms"])
+        if w > 0:
+            lo[r["wall_clock"]] = min(lo.get(r["wall_clock"], w), w)
+    keys = sorted(lo)
+    return keys, [lo[k] for k in keys]
+
+
+def event_time(idx, wall):
+    if not idx:
+        return "—"
+    i = bisect.bisect_right(idx[0], wall) - 1
+    if i < 0:
+        return "—"
+    return datetime.datetime.utcfromtimestamp(idx[1][i] / 1000).strftime("%m-%d %H:%M UTC")
 
 
 def main() -> int:
@@ -62,20 +88,31 @@ def main() -> int:
         per = collections.defaultdict(lambda: [0, 0])
         runmax = collections.Counter()              # 各算子在全程任一检查点上的最大体积 / per-operator maximum over the run
         perck = collections.Counter()
+        wall = {}
         for r in rows:
             perck[(r["ckpt_id"], short(r["operator"]))] += int(r["state_size_bytes"] or 0)
+            wall[r["ckpt_id"]] = r["wall_clock"]
+        peak = {}
+        series = collections.defaultdict(list)
         for (c, name), b in perck.items():
-            runmax[name] = max(runmax[name], b)
+            series[name].append(b)
+            if b > runmax[name] or (b == runmax[name] and int(c) < int(peak[name])):
+                runmax[name] = b
+                peak[name] = c
+        idx = wm_index(d)
         for r in rows:
             if r["ckpt_id"] == cid:
                 v = per[short(r["operator"])]
                 v[0] += int(r["state_size_bytes"] or 0)
                 v[1] = max(v[1], int(r.get("max_subtask_bytes") or 0))
-        out.append("## %s\n\n最大的一次：第 %s 个检查点，合计 %s；最后一次（第 %s 个）合计 %s；采样到的检查点 %d 个。\n\n"
-                   % (d, cid, mb(big), last, mb(tot[last]), len(tot)))
-        out.append("| 算子 | 状态体积（最大那次） | 占比 | 最大子任务（最大那次） | 该算子全程最大 |\n| --- | --- | --- | --- | --- |\n")
+        out.append("## %s\n\n最大的一次：第 %s 个检查点，合计 %s；最后一次（第 %s 个）合计 %s；全程合计的中位数 %s；采样到的检查点 %d 个。\n\n"
+                   % (d, cid, mb(big), last, mb(tot[last]), mb(statistics.median(tot.values())), len(tot)))
+        out.append("| 算子 | 状态体积（最大那次） | 占比 | 最大子任务（最大那次） | 该算子全程最大 | 该算子全程中位数 | 达到最大的检查点（墙钟；事件时间） |\n"
+                   "| --- | --- | --- | --- | --- | --- | --- |\n")
         for name, (b, m) in sorted(per.items(), key=lambda x: -x[1][0]):
-            out.append("| %s | %s | %.0f%% | %s | %s |\n" % (name, mb(b), 100.0 * b / big if big else 0, mb(m), mb(runmax[name])))
+            out.append("| %s | %s | %.0f%% | %s | %s | %s | 第 %s 个（%s；%s） |\n"
+                       % (name, mb(b), 100.0 * b / big if big else 0, mb(m), mb(runmax[name]),
+                          mb(statistics.median(series[name])), peak[name], wall[peak[name]], event_time(idx, wall[peak[name]])))
         h = os.path.join(d, "ckpt_history.csv")
         if os.path.exists(h):
             e2e = [float(r["end_to_end_sec"]) for r in csv.DictReader(open(h, encoding="utf-8"))
