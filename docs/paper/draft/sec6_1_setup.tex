@@ -1,0 +1,86 @@
+% ------------------------------------------------------------------
+% Section 6.1  Experimental setup   (draft v0.1, design session, 2026-12-03)
+% Compatible with Elsevier cas-dc. Numbers: see docs/paper/number_sources_zh.md.
+% Every number below is annotated in the Chinese companion notes
+% (paper_draft_6_1_6_2_notes_zh.md, table "数字来源表 6.1").
+% Placeholders of the form \todo{待核} mark numbers not yet in the check table.
+% ------------------------------------------------------------------
+\section{Dataset and experiments}
+\label{sec:experiments}
+
+\subsection{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Data and period.}
+All experiments use the SYNERGIA indoor environmental dataset~\cite{erol2023}
+(Section~\ref{sec:dataset}): eight stationary endpoints (pseudonymised A--H) in one
+office of the University of Bristol, each reporting temperature, humidity, pressure,
+gas (indoor-air-quality index) and light, together with the side channels accelerometer,
+measurement-quality code and RSSI. We replay the two months from 1~March to 30~April~2022
+(local time, Europe/London; the clocks move to summer time on 27~March), which contain
+$4{,}005{,}039$ rounds, a round being the set of readings sharing one timestamp
+(0.76 rounds per second on average; H is present for 66.7\% of the time, the other
+devices for 92.7--96.4\%). The first week, 1--8~March, is the \emph{calibration week}
+of the robust scaler (M1) and the frozen reference of the data-layer drift monitor (M5a);
+8--17~March is the training segment of the context detector (M3) and 17--24~March its
+threshold-calibration segment. The comparison period on which all alerts, commands and
+attributions are counted is 8~March to 30~April (local days).
+
+\paragraph{Fourteen injected segments.}
+To obtain ground truth for point and contextual anomalies that the real data cannot
+provide, fourteen segments are injected into one device (E) after the calibration and
+training segments: three temperature spikes of 10, 20 and 31~s (5~April), three
+two-hour temperature steps (5~April), three six-hour temperature ramps (17~April),
+three two-hour stuck-at episodes (21~April), and one two-hour step and one six-hour ramp
+on the gas channel (21~April). Magnitudes are one, two and four \emph{widths}, where the
+width of a channel is the $P_{90}-P_{10}$ range of that device over the threshold-calibration
+segment (temperature 4.56~$^\circ$C; gas 10{,}995 index units). The injection is applied in
+the replayer, so every downstream operator sees the perturbed stream and nothing else
+changes.
+
+\paragraph{Platform and replay.}
+The pipeline runs on Apache Flink~1.13.6 with Kafka~2.6.3 as source and sink, on a
+three-node cluster (one JobManager with a 3{,}072~MB heap on the master node; one
+TaskManager per node with 5{,}120~MB process memory and four slots). The dataset is
+replayed from Kafka at $150\times$ real time, so two months of event time take about
+ten hours of wall-clock time (10~h~08~min and 10~h~10~min for the two runs of the
+batch-2 configuration, 10~h~17~min and 10~h~16~min for the two runs of the batch-3
+configuration, including the throttle pauses described below). The replayer
+is throttled on the event-time skew between the source and the slowest downstream
+operator (pause when the skew exceeds 12~h, with keep-alive records during the pause),
+because an unthrottled accelerated replay delivers adaptation commands late relative to
+event time---a defect that exists only under acceleration and not in a real-time
+deployment (Section~\ref{sec:compromises}).
+
+\paragraph{Reproducibility discipline.}
+All decisions are anchored in event time, and every experiment is run twice; the two runs
+must be identical bit-for-bit on all event-time outputs (scores, drift events, alerts,
+commands, day records). Replay integrity is checked by eight assertions (round counts
+within 0.2\% of the file counts, no late records, no watermark hold at end of data, zero
+late commands, among others). Equality holds on one host and JDK; across hosts only the
+discrete decisions are identical, while continuous quantities usually differ by less than
+1\% and, in individual training instances, by up to 5\%. Offline tools (a Python reference
+implementation of every scorer and of the decision function, and an offline closed-loop
+driver) are checked against the online job to $10^{-12}$ on the transformed light channel
+and exactly elsewhere.
+
+\paragraph{Two experimental platforms.}
+Two platforms are used. The \emph{chained offline loop} replays the recorded detector
+outputs through the decision function and eight per-device simulators of the scaler, executes
+the issued level-0 commands and recomputes the data-layer statistics day by day; it runs the
+two months in about half a minute and is used for every ablation and parameter sweep. The
+\emph{online loop} is the full Flink job with the command path closed, used once per
+configuration to confirm the offline result and to measure the online latencies and the
+system cost. Where both exist, the online commands agree with the chained loop up to the
+first level-1 retraining, after which the online context model differs from the recorded one
+by construction.
+
+\paragraph{Configurations.}
+Three configurations recur in the tables. \emph{Open loop}: commands are issued but not
+executed, so detectors and monitors never adapt. \emph{Batch-2 configuration}: the closed
+loop with the level-0 re-estimation window set to the seven days before the command takes
+effect. \emph{Batch-3 configuration} (the final default): the closed loop with the level-0
+window anchored at the day the triggering channel entered deviation, at least seven days
+long, with the command deferred until the window is long enough and cancelled if the
+deviation recovers before it takes effect. All other parameters are identical and listed in
+Table~\ref{tab:params} (Appendix~\ref{app:params}).
