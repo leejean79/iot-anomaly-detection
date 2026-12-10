@@ -1,8 +1,9 @@
 % ------------------------------------------------------------------
-% Section 6.1  Experimental setup   (draft v0.2, design session, 2026-12-10; corrected per number_sources_zh.md section 7)
-% Compatible with Elsevier cas-dc. Numbers: see docs/paper/number_sources_zh.md.
-% Number sources: docs/paper/number_sources_zh.md, section 7 (checked 2026-12-10).
-% Placeholders of the form \todo{待核} mark numbers not yet in the check table.
+% Section 6.1  Experimental setup
+% Draft v0.3, design session, 2026-12-10: rewritten in the terminology of
+% docs/paper/terminology_en.md. Numbers: docs/paper/number_sources_zh.md,
+% section 7 (checked 2026-12-10). \todo{...} marks a value not yet recorded.
+% Compatible with Elsevier cas-dc.
 % ------------------------------------------------------------------
 \section{Dataset and experiments}
 \label{sec:experiments}
@@ -10,90 +11,101 @@
 \subsection{Experimental setup}
 \label{sec:setup}
 
-\paragraph{Data and period.}
-All experiments use the SYNERGIA indoor environmental dataset~\cite{erol2023}
-(Section~\ref{sec:dataset}): eight stationary endpoints (pseudonymised A--H) in one
-office of the University of Bristol, each reporting temperature, humidity, pressure,
-gas (indoor-air-quality index) and light, together with the side channels accelerometer,
-measurement-quality code and RSSI. We replay the two months from 1~March to 30~April~2022
-(local time, Europe/London; the clocks move to summer time on 27~March), which contain
-$4{,}005{,}039$ rounds, a round being the set of readings sharing one timestamp
-(0.76 rounds per second on average; H is present for 66.7\% of the time, the other
-devices for 92.7--96.4\%). The first week, 1--8~March, is the \emph{calibration week}
-of the robust scaler (M1) and the frozen reference of the data-layer drift monitor (M5a);
-8--17~March is the training segment of the context detector (M3) and 17--24~March its
-threshold-calibration segment. The comparison period on which all alerts, commands and
-attributions are counted is 8~March to 30~April (local days).
+\paragraph{Data and periods.}
+All experiments use the SYNERGIA indoor environmental dataset~\cite{erol2023}, which was
+collected by a fleet of eight stationary devices (pseudonymised A--H) in one office of the
+University of Bristol. Each device reports temperature, humidity, pressure, an indoor
+air-quality index (referred to below as the gas channel) and illuminance (the light channel),
+together with three side channels: accelerometer, a measurement-quality code and the received
+signal strength. We replay the two months from 1~March to 30~April~2022. Times are given in
+local time (Europe/London), which coincides with UTC until the transition to British Summer
+Time on 27~March~2022 and is UTC+1 thereafter. A \emph{sampling round} is the set of readings
+of one device that share a timestamp; the replayed period contains $4{,}005{,}039$ rounds, on
+average 0.76 rounds per second across the fleet. Device~H is present for 66.7\% of the period
+and the other devices for 92.7--96.4\%.
 
-\paragraph{Fourteen injected segments.}
-To obtain ground truth for point and contextual anomalies that the real data cannot
-provide, fourteen segments are injected into one device (E) after the calibration and
-training segments: three temperature spikes of 10, 20 and 31~s (5~April), three
-two-hour temperature steps (5~April), three six-hour temperature ramps (17~April),
-three two-hour stuck-at episodes (21~April), and one two-hour step and one six-hour ramp
-on the gas channel (21~April). The temperature spikes, steps and ramps have magnitudes of
-one, two and four \emph{widths}, where the width of a channel is the $P_{90}-P_{10}$ range of
-that device over the threshold-calibration segment (temperature 4.56~$^\circ$C; gas about
-5{,}497 index units); the two gas segments have a magnitude of two widths; stuck-at
-episodes have no magnitude. The injection is applied in
-the replayer, so every downstream operator sees the perturbed stream and nothing else
-changes.
+Three periods at the start of the replay serve to initialise the system and are named here
+once. The first seven days, 1--8~March, form the \emph{reference period}: the robust scaler of
+each device and the reference histograms of the distribution monitor are estimated on it and
+then frozen. The context detector of each device is trained on 8--17~March, the
+\emph{training period}, and its alarm threshold is calibrated on 17--24~March, the
+\emph{threshold-calibration period}. All alerts, commands and labels reported below are counted
+over the comparison period from 8~March to 30~April, in local days. Throughout the chapter the
+\emph{width} of a channel is its interdecile range (IDR), the difference between the 90th and
+the 10th percentile of its values over the period stated, and magnitudes are expressed in
+multiples of it.
+
+\paragraph{Injected fault segments.}
+Because the dataset carries no labels of anomalies, fourteen fault segments were injected into
+device~E after the training and threshold-calibration periods. On 5~April the temperature
+channel received three spikes lasting 10, 20 and 31~s and three steps lasting two hours each;
+on 17~April it received three ramps lasting six hours each; on 21~April it received three
+stuck-at episodes of two hours each, and the gas channel received one two-hour step and one
+six-hour ramp. The temperature spikes, steps and ramps have magnitudes of one, two and four
+widths, the width being the IDR of the threshold-calibration period (4.56~$^\circ$C for
+temperature); the two gas segments have a magnitude of two widths (one width being about
+5{,}497 index units); stuck-at episodes have no magnitude. The faults are applied in the
+replayer, so every downstream operator receives the perturbed stream and nothing else in the
+pipeline is changed.
 
 \paragraph{Platform and replay.}
-The pipeline runs on Apache Flink~1.13.6 with Kafka~2.6.3 as source and sink, on a
-three-node cluster: the master node runs the JobManager (3{,}072~MB process memory) and a
-Kafka broker, and each of the two worker nodes runs one TaskManager (5{,}120~MB process
-memory, four slots), giving eight slots for the eight per-device subtasks of every operator. The dataset is
-replayed from Kafka at $150\times$ real time, so two months of event time take about
-ten hours of wall-clock time (10~h~08~min and 10~h~10~min for the two runs of the
-batch-2 configuration, 10~h~17~min and 10~h~16~min for the two runs of the batch-3
-configuration, including the throttle pauses described below). The replayer
-is throttled on the event-time skew between the scaler operator and the decision operator
-at the end of the pipeline (pause when the skew exceeds 12~h, with keep-alive records during
-the pause),
-because an unthrottled accelerated replay delivers adaptation commands late relative to
-event time---a defect that exists only under acceleration and not in a real-time
-deployment (Section~\ref{sec:compromises}).
+The pipeline is implemented on Apache Flink~1.13.6 with Kafka~2.6.3 as source and sink and runs
+on a three-node Flink cluster. The master node hosts the JobManager (3{,}072~MB of process
+memory) and a Kafka broker; each of the two worker nodes hosts one TaskManager with 5{,}120~MB
+of process memory and four task slots, so that the eight per-device subtasks of every operator
+occupy eight slots. The dataset is replayed from Kafka at 150 times real time. Two months of
+event time therefore take about ten hours of wall-clock time: the two runs of the
+trailing-period configuration took 10~h~08~min and 10~h~10~min, and the two runs of the
+anchored-period configuration took 10~h~17~min and 10~h~16~min, including the pauses described
+next. The replayer is throttled on event-time skew: when the watermark of the scaler operator
+runs more than twelve hours ahead of the watermark of the decision function, the replayer
+pauses and emits keep-alive records until the skew has closed. Without this throttle an
+accelerated replay delivers adaptation commands late with respect to event time, a defect
+that arises only under acceleration and not in a real-time deployment
+(Section~\ref{sec:compromises}).
 
-\paragraph{Reproducibility discipline.}
-All decisions are anchored in event time, and every experiment is run twice; the two runs
-must be identical bit-for-bit on all event-time outputs (scores, drift events, alerts,
-commands, day records). Replay integrity is checked by eight assertions: round count within 0.2\% of the file count,
-no duplicate device--timestamp pairs, first and last round within 120~s of the expected
-boundaries, scaler freeze on the eighth day for every device, zero job restarts, zero late
-drops in the point detector, both detection channels still producing output within 3{,}600~s
-of the last round (devices in a level-2 collection period are exempt and verified silent), and
-zero late commands. Equality holds on one host and JDK; across hosts only the
-discrete decisions are identical, while continuous quantities differ: in a recomputation of
-the 23 level-1 switch ratios on another host, 22 were within 1\% of the cluster values and one
-cold-start training instance diverged by 4.8\%. Offline tools are checked against the online job separately: the Python reference
-implementation of the level-0 re-estimation agrees with the Java operator exactly on four
-channels and to $10^{-12}$ on the log-transformed light channel (largest observed difference
-$8.9\times10^{-16}$); the offline decision function reproduces the online decisions one for
-one; the offline point-detector scorer reproduces the online outlier rates on all eight
-devices within $\pm0.13$ percentage points.
+\paragraph{Reproducibility.}
+All decisions of the system are anchored in event time, and every experiment was run twice. The
+two runs must be identical bit for bit on all event-time outputs: scores, drift events, alerts,
+commands and daily records. The integrity of each replay is checked by eight assertions: the
+number of rounds is within 0.2\% of the number in the source files; no device--timestamp pair is
+duplicated; the first and the last round lie within 120~s of the expected boundaries; the scaler
+of every device freezes on the eighth day; the job never restarted; the point detector dropped
+no late record; both detectors are still producing output within 3{,}600~s of the last round
+(a device in a rebuilding period is exempt and is verified to be silent); and no command arrived
+late. Bit-for-bit equality holds on one host with one JDK. Across hosts the discrete decisions
+are identical while continuous quantities differ slightly: when the 23 retraining switch ratios
+were recomputed on another host, 22 lay within 1\% of the cluster values and one cold-start
+training instance deviated by 4.8\%. The offline tools were checked against the online job
+separately. The Python reference implementation of re-scaling agrees with the Java operator
+exactly on four channels and to $10^{-12}$ on the log-transformed light channel, the largest
+observed difference being $8.9\times10^{-16}$; the offline decision function reproduces the
+online decisions one for one; and the offline point-detector scorer reproduces the online
+outlier rates of all eight devices within $\pm0.13$ percentage points.
 
 \paragraph{Two experimental platforms.}
-Two platforms are used. The \emph{chained offline loop} replays the recorded detector
-outputs through the decision function and eight per-device simulators of the scaler, executes
-the issued level-0 commands and recomputes the data-layer statistics day by day; it runs the
-two months in \todo{about half a minute (timing to be recorded)} on a workstation and is used
-for every ablation and parameter sweep. The
-\emph{online loop} is the full Flink job with the command path closed, used once per
-configuration to confirm the offline result and to measure the online latencies and the
-system cost. Where both exist, the online commands agree with the chained loop up to the
-first level-1 retraining (19 of 19 commands in the batch-2 configuration; in the batch-3
-configuration the online run issues four additional level-0 commands that were decided before
-the chained loop stopped but deferred past that point, which is a difference of cut-off, not
-of behaviour), after which the online context model differs from the recorded one by
-construction.
+The experiments use two platforms. The \emph{offline closed-loop simulator} replays the
+recorded detector outputs through the decision function and a per-device model of the scaler;
+it executes the re-scaling commands and recomputes the distribution statistics day by day. It
+covers the two months in \todo{about half a minute} on a workstation and is used for every
+ablation and parameter sweep. The \emph{online run} is the complete Flink job with the command
+path enabled; it was executed once per configuration (twice, for the equality check) to confirm
+the offline result and to measure latencies and resource use. Where both platforms exist the
+online commands agree with the simulator up to the first retraining: 19 of 19 commands agree in
+the trailing-period configuration, and in the anchored-period configuration the online run
+issues four further re-scaling commands that were decided before the simulator stopped but
+deferred past that point, a difference of cut-off rather than of behaviour. After the first
+retraining the online context model differs from the recorded one by construction.
 
 \paragraph{Configurations.}
-Three configurations recur in the tables. \emph{Open loop}: commands are issued but not
-executed, so detectors and monitors never adapt. \emph{Batch-2 configuration}: the closed
-loop with the level-0 re-estimation window set to the seven days before the command takes
-effect. \emph{Batch-3 configuration} (the final default): the closed loop with the level-0
-window anchored at the day the triggering channel entered deviation, at least seven days
-long, with the command deferred until the window is long enough and cancelled if the
-deviation recovers before it takes effect. All other parameters are identical and listed in
-Table~\ref{tab:params} (Appendix~\ref{app:params}).
+Three configurations recur in the tables. In the \emph{open-loop} run commands are issued but
+not executed, so no component adapts. In the two \emph{closed-loop} configurations commands are
+executed and their effect feeds back into the inputs; they differ only in the
+\emph{re-estimation period}, the span of data on which a re-scaling command re-estimates the
+scaler. In the \emph{trailing-period configuration} the re-estimation period is the seven days
+preceding the moment the command takes effect. In the \emph{anchored-period configuration},
+which is the final default, the re-estimation period starts on the day the triggering channel
+entered deviation and must be at least seven days long; the command is deferred until that
+length is reached and is cancelled if the deviation recovers before the command takes effect.
+All other parameters are identical and are listed in Table~\ref{tab:params}
+(Appendix~\ref{app:params}).
