@@ -1,8 +1,7 @@
 % ------------------------------------------------------------------
-% Section 6.1  Experimental setup   (draft v0.1, design session, 2026-12-03)
+% Section 6.1  Experimental setup   (draft v0.2, design session, 2026-12-10; corrected per number_sources_zh.md section 7)
 % Compatible with Elsevier cas-dc. Numbers: see docs/paper/number_sources_zh.md.
-% Every number below is annotated in the Chinese companion notes
-% (paper_draft_6_1_6_2_notes_zh.md, table "数字来源表 6.1").
+% Number sources: docs/paper/number_sources_zh.md, section 7 (checked 2026-12-10).
 % Placeholders of the form \todo{待核} mark numbers not yet in the check table.
 % ------------------------------------------------------------------
 \section{Dataset and experiments}
@@ -32,22 +31,26 @@ provide, fourteen segments are injected into one device (E) after the calibratio
 training segments: three temperature spikes of 10, 20 and 31~s (5~April), three
 two-hour temperature steps (5~April), three six-hour temperature ramps (17~April),
 three two-hour stuck-at episodes (21~April), and one two-hour step and one six-hour ramp
-on the gas channel (21~April). Magnitudes are one, two and four \emph{widths}, where the
-width of a channel is the $P_{90}-P_{10}$ range of that device over the threshold-calibration
-segment (temperature 4.56~$^\circ$C; gas 10{,}995 index units). The injection is applied in
+on the gas channel (21~April). The temperature spikes, steps and ramps have magnitudes of
+one, two and four \emph{widths}, where the width of a channel is the $P_{90}-P_{10}$ range of
+that device over the threshold-calibration segment (temperature 4.56~$^\circ$C; gas about
+5{,}497 index units); the two gas segments have a magnitude of two widths; stuck-at
+episodes have no magnitude. The injection is applied in
 the replayer, so every downstream operator sees the perturbed stream and nothing else
 changes.
 
 \paragraph{Platform and replay.}
 The pipeline runs on Apache Flink~1.13.6 with Kafka~2.6.3 as source and sink, on a
-three-node cluster (one JobManager with a 3{,}072~MB heap on the master node; one
-TaskManager per node with 5{,}120~MB process memory and four slots). The dataset is
+three-node cluster: the master node runs the JobManager (3{,}072~MB process memory) and a
+Kafka broker, and each of the two worker nodes runs one TaskManager (5{,}120~MB process
+memory, four slots), giving eight slots for the eight per-device subtasks of every operator. The dataset is
 replayed from Kafka at $150\times$ real time, so two months of event time take about
 ten hours of wall-clock time (10~h~08~min and 10~h~10~min for the two runs of the
 batch-2 configuration, 10~h~17~min and 10~h~16~min for the two runs of the batch-3
 configuration, including the throttle pauses described below). The replayer
-is throttled on the event-time skew between the source and the slowest downstream
-operator (pause when the skew exceeds 12~h, with keep-alive records during the pause),
+is throttled on the event-time skew between the scaler operator and the decision operator
+at the end of the pipeline (pause when the skew exceeds 12~h, with keep-alive records during
+the pause),
 because an unthrottled accelerated replay delivers adaptation commands late relative to
 event time---a defect that exists only under acceleration and not in a real-time
 deployment (Section~\ref{sec:compromises}).
@@ -55,25 +58,35 @@ deployment (Section~\ref{sec:compromises}).
 \paragraph{Reproducibility discipline.}
 All decisions are anchored in event time, and every experiment is run twice; the two runs
 must be identical bit-for-bit on all event-time outputs (scores, drift events, alerts,
-commands, day records). Replay integrity is checked by eight assertions (round counts
-within 0.2\% of the file counts, no late records, no watermark hold at end of data, zero
-late commands, among others). Equality holds on one host and JDK; across hosts only the
-discrete decisions are identical, while continuous quantities usually differ by less than
-1\% and, in individual training instances, by up to 5\%. Offline tools (a Python reference
-implementation of every scorer and of the decision function, and an offline closed-loop
-driver) are checked against the online job to $10^{-12}$ on the transformed light channel
-and exactly elsewhere.
+commands, day records). Replay integrity is checked by eight assertions: round count within 0.2\% of the file count,
+no duplicate device--timestamp pairs, first and last round within 120~s of the expected
+boundaries, scaler freeze on the eighth day for every device, zero job restarts, zero late
+drops in the point detector, both detection channels still producing output within 3{,}600~s
+of the last round (devices in a level-2 collection period are exempt and verified silent), and
+zero late commands. Equality holds on one host and JDK; across hosts only the
+discrete decisions are identical, while continuous quantities differ: in a recomputation of
+the 23 level-1 switch ratios on another host, 22 were within 1\% of the cluster values and one
+cold-start training instance diverged by 4.8\%. Offline tools are checked against the online job separately: the Python reference
+implementation of the level-0 re-estimation agrees with the Java operator exactly on four
+channels and to $10^{-12}$ on the log-transformed light channel (largest observed difference
+$8.9\times10^{-16}$); the offline decision function reproduces the online decisions one for
+one; the offline point-detector scorer reproduces the online outlier rates on all eight
+devices within $\pm0.13$ percentage points.
 
 \paragraph{Two experimental platforms.}
 Two platforms are used. The \emph{chained offline loop} replays the recorded detector
 outputs through the decision function and eight per-device simulators of the scaler, executes
 the issued level-0 commands and recomputes the data-layer statistics day by day; it runs the
-two months in about half a minute and is used for every ablation and parameter sweep. The
+two months in \todo{about half a minute (timing to be recorded)} on a workstation and is used
+for every ablation and parameter sweep. The
 \emph{online loop} is the full Flink job with the command path closed, used once per
 configuration to confirm the offline result and to measure the online latencies and the
 system cost. Where both exist, the online commands agree with the chained loop up to the
-first level-1 retraining, after which the online context model differs from the recorded one
-by construction.
+first level-1 retraining (19 of 19 commands in the batch-2 configuration; in the batch-3
+configuration the online run issues four additional level-0 commands that were decided before
+the chained loop stopped but deferred past that point, which is a difference of cut-off, not
+of behaviour), after which the online context model differs from the recorded one by
+construction.
 
 \paragraph{Configurations.}
 Three configurations recur in the tables. \emph{Open loop}: commands are issued but not

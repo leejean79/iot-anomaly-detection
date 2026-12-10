@@ -1,8 +1,7 @@
 % ------------------------------------------------------------------
-% Section 6.2  The dataset and what it contains  (draft v0.1, design session, 2026-12-03)
-% Numbers: data facts DF-n in the dev design log, section 4; see the Chinese
-% companion notes, table "数字来源表 6.2". \todo{待核} marks numbers not yet in
-% docs/paper/number_sources_zh.md.
+% Section 6.2  The dataset and what it contains  (draft v0.2, design session, 2026-12-10; corrected per number_sources_zh.md section 7)
+% Numbers: data facts DF-n in the dev design log, section 4; checked against
+% docs/paper/number_sources_zh.md, section 7 (2026-12-10).
 % ------------------------------------------------------------------
 \subsection{The dataset and what it contains}
 \label{sec:dataset}
@@ -19,8 +18,8 @@ rather than taken from the documentation.
 The raw release is a long table of $79{,}274{,}744$ readings in $3{,}471$ files (2.29~GB),
 one reading per row; readings sharing a timestamp form a round, and more than 99\% of rounds are
 complete (DF-1, DF-4). The true coverage is 11~February to 25~July~2022, 165~days (DF-10).
-Within a device, the 99th percentile of inter-arrival gaps is below 15~s and the 99.9th below
-26~s; longer gaps are outages, of which about ten are fleet-wide, lasting 2.1 to 102.3~h (DF-2,
+Within a device, the 99th percentile of inter-arrival gaps is at most 15~s and the 99.9th at
+most 26~s; longer gaps are outages, of which about ten are fleet-wide, lasting 2.1 to 102.3~h (DF-2,
 DF-12, DF-17). Pressure is reported in pascal, not in hectopascal as documented (DF-7); light
 saturates at the 16-bit full scale of $65{,}536$, which we treat as right-censored (29
 occurrences in the whole set; DF-11); the accelerometer is non-zero in 0.054\% of readings
@@ -31,17 +30,18 @@ independent observation but a near-copy of 30~May--5~June shifted by fourteen da
 (timestamps match 100\%; continuous channels correlate at 1.000; values carry small added
 perturbations); a full scan found no other copied segment (DF-29). Copied data are treated as
 non-data. Second, on 30~March all eight devices have no readings for about one hour
-(19:12--20:12~UTC); it is not documented, and it produces a fleet-wide burst of point
-outliers for a few minutes after recovery, because the one-hour sliding window of the point
-detector empties and the first rounds after the gap have too few neighbours (DF-37). The
+(19:12--20:12~UTC); it is not documented, and about eight minutes after recovery (20:20~UTC) it produces a
+fleet-wide burst of point outliers, because the one-hour sliding window of the point detector
+has emptied and the first rounds after the gap have too few neighbours (DF-37). The
 decision function labels those two hours on all devices as a quality problem rather than an
 anomaly.
 
 \paragraph{Representativeness of the calibration week.}
 A fixed calibration window is only as good as the week it covers, and this dataset provides two
 instructive failures. (i)~Device~G was under continuous artificial lighting from 16:00 on
-25~February to 19:00 on 6~March (local time): its light never fell below about 1{,}300~lux,
-day or night, and resumed a normal diurnal shape afterwards (DF-34). The calibration week
+25~February to 19:00 on 6~March (local time): its light stayed above about 1{,}300~lux day and
+night, with a single dip to about 100~lux on 2~March between 10:00 and 15:00, and resumed a
+normal diurnal shape afterwards (DF-34). The calibration week
 1--8~March therefore sees an almost constant light channel on G---an interquartile range of
 0.079 in the log domain against 4.44 for the whole month---so that the robust scaler inflates
 every later light reading of G by a factor of roughly fifty-six (DF-25, DF-26). Nothing in the
@@ -57,11 +57,12 @@ short-window re-estimation.
 \paragraph{Events and rhythms.}
 Four kinds of real change occur in the two months (Figure~\ref{fig:dataset-timeline}).
 \begin{itemize}
-\item \emph{A fleet-wide environmental event, 22--27~March.} The fleet median of gas rises by
-1 to 1.7 calibration widths (D on 24~March: 3.06), humidity falls by 1.1 to 1.3 widths, and
-temperature rises by 0.3 to 0.46 widths on four devices only (A, B, F, G), i.e.\ the response
-depends on placement. The intra-day width of gas expands to 2.5--6 times its calibration value
-(D: 6.13, E: 5.29 on 23~March) and returns to one on 27~March; the episode is a scale drift
+\item \emph{A fleet-wide environmental event, 22--27~March.} Measured against the
+threshold-calibration segment (17--24~March), the fleet median of gas rises by 1 to 1.7 widths
+(D on 24~March: 3.06), humidity falls by 1.1 to 1.3 widths, and temperature rises by 0.3 to
+0.46 widths on four devices only (A, B, F, G), i.e.\ the response depends on placement. The
+intra-day width of gas expands to 2.5--6 times its value in that segment (D: 6.13, E: 5.29 on
+23~March) and returns to one on 27~March; the episode is a scale drift
 superimposed on a level shift (DF-30).
 \item \emph{A sustained rise of the gas level from 14~March.} Relative to the calibration week
 the gas channel deviates with positive offset from 14~March onwards; the gas median of the
@@ -86,9 +87,10 @@ Two further fleet-wide facts matter for the weather channels: pressure deviates 
 calibration week on 185 device-days concentrated on 24 local days, on most of which all eight
 devices deviate together, and this count is identical in the open loop and in the two
 closed-loop arms compared in DF-43 (seven-day re-estimation of all channels, and re-estimation
-with humidity and pressure excluded), which is one reason pressure is never re-estimated; and on 9 and 24~May (outside the
-replayed period) the gas readings of all devices rest at the sensor floor of 400 for 37 to 76
-minutes simultaneously, a fleet state rather than a single stuck sensor (DF-33).
+with humidity and pressure excluded), which is one reason pressure is never re-estimated; and on 9~May (outside the
+replayed period) the gas readings of all eight devices rest at the sensor floor of 400 for 37
+to 76 minutes simultaneously, and on 24~May those of six devices (A, B, C, F, G, H) for 8 to
+108 rounds each---a fleet state rather than a single stuck sensor (DF-33).
 
 \paragraph{Rate of change seen by the two detectors.}
 The injected segments and the March event together establish that the two detection channels
@@ -105,15 +107,24 @@ of the ingest stage.
 \paragraph{Facts as annotated segments.}
 Since no labels exist, the registered facts are used as \emph{annotated segments}: for each
 segment, a time range, the devices and channels concerned, its nature as established above, and
-the expected behaviour of the system are written down before an experiment is run
-(Table~\ref{tab:segments}). The matrix has twelve rows: the March event; the gas rise; the
-five April segments; the midday hours of C on five sunny days; the evening hours in which several
-devices carry detection flags at once; the light channel of G; the fourteen injected segments on
-E; and fifty \emph{stable device-days}, selected per device as days on which the context
-detector's daily exceedance rate lies in its reference band, which serve as the false-alarm side.
-Every result in Sections~\ref{sec:components}--\ref{sec:closedloop} is reported on these rows,
-and any disagreement with the written expectation that could be traced to the recorded site
-conditions was registered as a new data fact rather than removed by tuning (our ``no fitting to
+the expected attribution and command of the closed-loop system are written down before an
+experiment is run (Table~\ref{tab:segments}). The matrix has ten rows: the March event; the
+gas rise; the five April segments (one row); the midday hours of C on five sunny days; the
+evening hours in which several devices carry detection flags at once; the light channel of G;
+the fourteen injected segments on E; fifty \emph{stable device-days}; the diurnal variation of
+pressure and humidity; and the fleet-wide burst of 30~March. Stable device-days are selected
+per device from the data alone, not from any detector output: a local day on which, for all
+five channels, the daily median lies within 0.5 reference widths of the reference median and
+the daily width is at most 3.0 times the reference width, the reference period being the
+training segment 8--17~March and the factor 3.0 being the largest daily width ratio observed
+inside that period itself. The expectations in the table are those for the closed loop; for the
+open-loop runs of Section~\ref{sec:components} a separate expectation was written (only the
+first command of each deviation episode is issued, the April segments and the injection hours
+are mostly covered by ``drift'', and stable days receive commands under the frozen
+calibration-week reference). Every result in
+Sections~\ref{sec:components}--\ref{sec:closedloop} is reported on these rows, and any
+disagreement with the written expectation that could be traced to the recorded site conditions
+was registered as a new data fact rather than removed by tuning (our ``no fitting to
 expectations'' rule, Section~\ref{sec:methodology}).
 
 \begin{figure*}[t]
@@ -129,21 +140,24 @@ regenerated by script from the archived tables.}}
 \end{figure*}
 
 \begin{table*}[t]
-\caption{The annotated-segment matrix. Times are local (Europe/London). The expected behaviour is
-the one written before the open-loop run; the \emph{nature} column cites the data fact.}
+\caption{The annotated-segment matrix with the closed-loop expectations written before the runs.
+Times are local (Europe/London); widths are those of the threshold-calibration segment unless
+stated. The \emph{nature} column cites the data fact.}
 \label{tab:segments}
 \begin{tabular*}{\tblwidth}{@{}LLLL@{}}
 \toprule
-Segment & When, where & Nature (data fact) & Written expectation \\
+Segment & When, where & Nature (data fact) & Written expectation (closed loop) \\
 \midrule
-March fleet-wide event & 22--27 Mar, all devices, gas/humidity/temperature & environmental state change with scale drift (DF-30) & drift on most devices; level-0 commands; data layer returns to normal after they take effect \\
-Gas level rise & from 14 Mar, all devices, gas & sustained positive offset vs.\ calibration week (DF-36) & seen by the data layer only; level-0 commands between 14 and 21 Mar \\
-April segments 1--5 & 2--3, 4, 10, 14--16, 22 Apr; 7--8 devices (4 in segment 4), gas & common-mode air-quality episodes, 8--19 h (DF-35, DF-38) & transient or environmental event, not drift; few or no commands \\
-C at midday & 10--15 h on 17, 20, 21, 24, 25 Apr; C, light+temperature & direct sunlight on one position (DF-32) & site condition, no command \\
-Evenings with several flags & 16--21 h, 155 device-hours & common-mode evening gas rise (DF-32) & site condition or transient, not drift \\
-G light & G, light channel, whole period & calibration contaminated by artificial lighting (DF-34, DF-25) & one level-0 command restores the scale; normal thereafter \\
-Fourteen injections & E, 5, 17, 21 Apr & spikes, steps, ramps, stuck, gas step and ramp (Section~\ref{sec:setup}) & point: spikes, step onsets; context: steps $\geq 2$ widths, ramps with delay; stuck: quality guard; no performance-layer confirmation \\
-Stable device-days & 50 device-days, per-device selection & reference-band days of the context detector & no alert, no command (false-alarm side) \\
+March fleet-wide event & 22--27 Mar, all devices, gas/humidity/temperature & environmental state change with scale drift (DF-30) & data layer deviates on several channels for two consecutive days on all eight devices; global drift; one level-0 command per device at the day boundary of 23 or 24 Mar; context channel and performance layer have output only from 24 Mar (B, H: 26 Mar) \\
+Gas level rise & from 14 Mar, all devices, gas & sustained positive offset vs.\ calibration week (DF-36) & only the point channel and the data layer carry signal; B, D, E, H deviate for consecutive days, A, C, F alternate; a gas-drift conclusion and level-0 commands at the day boundary of 15 or 16 Mar; one command per deviation episode \\
+April segments 1--5 & 2--3, 4, 10, 14--16, 22 Apr; 7--8 devices (4 in segment 4), gas & common-mode air-quality episodes, 8--19 h (DF-35, DF-38) & flags on all devices in the same hour, no deviation persisting across a day boundary; ``environmental event''; no command (a segment persisting across a boundary is recorded as a long-transient instance) \\
+C at midday & 10--15 h on 17, 20, 21, 24, 25 Apr; C, light+temperature & direct sunlight on one position (DF-32) & ``site condition'' from the third occurrence (21 Apr) by the cumulative count, light as the synchronously changing channel; no command \\
+Evenings with several flags & 16--21 h, 155 device-hours & common-mode evening gas rise (DF-32) & ``environmental event'' when several devices flag in the same hour, ``anomaly'' when only a few do; no command \\
+G light & G, light channel, whole period & calibration contaminated by artificial lighting (DF-34, DF-25) & persistent local deviation of the light channel in the data layer; local drift; a level-0 command to G \\
+Fourteen injections & E, 5, 17, 21 Apr & spikes, steps, ramps, stuck, gas step and ramp (Section~\ref{sec:setup}) & each segment attributed as ``anomaly'' in its hour, local; no command; where the hour coincides with another attribution the precedence order decides \\
+Stable device-days & 50 device-days, per-device selection from channel profiles & days within the reference band (rule in text) & no command; alerts only from ``quality problem'' or sporadic ``anomaly'' \\
+Diurnal variation of pressure and humidity & all devices, whole period & weather-driven, fleet-wide (DF-27, DF-43) & recorded as a global weather-driven change; enters neither attribution nor commands \\
+Fleet-wide burst of 30 Mar & 20:20 local, all devices & point-outlier burst after the one-hour gap (DF-37) & the five flags and the attribution of that hour listed per device, to verify whether it is a common-mode event \\
 \bottomrule
 \end{tabular*}
 \end{table*}
