@@ -1,0 +1,14 @@
+% Parked for the opening of Section 6.3 (moved out of 6.2 v0.3 on 2026-12-13).
+% Numbers: DF-31; number_sources_zh.md section 6.3 rows.
+\paragraph{Rate of change as seen by the two detectors.}
+The injected segments and the March event together establish that the two detectors respond
+to different rates of change (DF-31). The point detector, which measures local density in a
+one-hour sliding window, sees abrupt change at once: spikes, the onset of a step and the fall at
+the end of a ramp are detected within 9 to 60~s. It is blind to smooth change: a six-hour ramp
+of four widths produced no outlier, and the two- to threefold widening of the intra-day gas
+range in March was invisible on every device but D. The context detector, which compares the
+reconstruction error of an LSTM autoencoder over the last 60 rounds with a calibrated
+threshold, alarmed throughout a step of two widths or more, detected ramps with a delay that
+shortened as the slope increased, was marginal at one width, and could not see a stuck sensor.
+Stuck-at segments are by construction invisible to both detectors; they are caught by the
+quality guard of the ingest stage.

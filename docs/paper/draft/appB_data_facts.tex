@@ -1,0 +1,33 @@
+% ------------------------------------------------------------------
+% Appendix B  Register of data facts (format and integrity part)
+% Draft v0.1, design session, 2026-12-13. Holds the facts moved out of
+% Section 6.2 v0.3. Numbers: number_sources_zh.md, section 7.
+% ------------------------------------------------------------------
+\section{Register of data facts}
+\label{app:facts}
+
+Table~\ref{tab:facts} lists the registered facts about the format and integrity of the
+SYNERGIA release that were measured in this work and that the experiments depend on. The
+facts about events, rhythms and the reference period are given in Section~\ref{sec:dataset}.
+
+\begin{table*}[t]
+\caption{Format and integrity facts of the SYNERGIA release, as measured.}
+\label{tab:facts}
+\begin{tabular*}{\tblwidth}{@{}LLL@{}}
+\toprule
+Fact & Measured value & Consequence \\
+\midrule
+Size and completeness (DF-1, DF-4) & $79{,}274{,}744$ readings in $3{,}471$ files (2.29~GB); more than 99\% of sampling rounds complete & rounds are assembled from rows sharing a timestamp \\
+Coverage (DF-10) & 11 February to 25 July 2022, 165 days & the replayed period is 1 March to 30 April \\
+Presence per device (DF-3) & device~H present 66.7\% of the time, the others 92.7--96.4\% & H is absent for about 115~h from 31~March \\
+Sampling interval (DF-2) & within a device, the 99th percentile at most 15~s and the 99.9th at most 26~s & longer gaps are outages, about ten of them fleet-wide, lasting 2.1--102.3~h (DF-12) \\
+Pressure unit (DF-7) & pascal, not hectopascal as documented & — \\
+Illuminance saturation (DF-11) & 16-bit full scale $65{,}536$, reached 29 times & treated as right-censored \\
+Accelerometer (DF-5) & non-zero in 0.054\% of readings & kept as a side channel only \\
+Measurement-quality code (DF-6) & four levels; low-confidence share 1.1--44.4\% by month & used by the quality guard \\
+Copied week (DF-29) & 13--19 June reproduces 30 May--5 June shifted by 14 days (timestamps identical, correlation 1.000, small added perturbations); no other copy found & June excluded from all use \\
+Fleet-wide gap (DF-37) & no readings from any device 19:12--20:12~UTC on 30 March; burst of point outliers about eight minutes after recovery & the hour is labelled ``quality problem'' on all devices \\
+Gas sensor floor (DF-33) & on 9 May all eight devices rest at 400 for 37--76 min together; on 24 May six devices for 8--108 rounds & a fleet state, not a single stuck sensor; outside the replayed period \\
+\bottomrule
+\end{tabular*}
+\end{table*}
