@@ -96,6 +96,8 @@
 
 **表中的缺口（2026 年 12 月 8 日已补齐）。** 用户把两批全量重放四次运行的检查点采样（`ckpt_sizes.csv`、`ckpt_history.csv`）与第三批的重放记录（`run.env`、`replay_end.txt`、`throttle.txt`）入库（提交 `c856fa8`）；分算子构成与端到端时长由 `python3 m6c/ckpt_breakdown.py docs/m6b/full/a docs/m6b/full/b docs/m6c/full/a docs/m6c/full/b` 生成，结果在 `docs/paper/ckpt_breakdown.md`。两种口径要分开：「最大那次的构成」是整次检查点最大的那一次里各算子的体积（四次运行里点通道都占七成以上）；「各算子全程最大」是每个算子在任一检查点上的最大值，各算子达到最大的时刻不同，不能相加。聚合算子全程实测最大 1.65 至 1.66 MB（两个月全量），此前「两兆量级」的外推与之相符，现在可以写实测值。第三批墙钟按提交（`run.env` 的世界协调时）到数据发完（`replay_end.txt`，主节点为北京时间）计，含限速暂停 46 与 45 分钟。
 
+**链式离线闭环的用时（2026 年 12 月 13 日，按 1.63 版裁决第三节第 1 条计时）。** 默认配置即第三批配置（`ChainDriver --variant D7 --keep-channels Humidity,Pressure --anchor trigger --anchor-min-days 7 --anchor-defer-days 7`，振荡规则关闭），跑完三月一日至四月三十日两个月，连跑三次，墙钟 21.4、18.6、18.7 秒（含 JVM 启动与读入输入文件；第一次稍长）。机器为代码开发 agent 的云端开发容器：Intel Xeon 2.10 GHz 四核、15 GB 内存，JDK 11（OpenJDK，G1 垃圾回收，`-Xmx6g`）。三次的 30 个输出文件与入库的 `docs/m6c/chain/ding/` 逐字节相同，命令 23 条。此前 6.1 初稿与 `docs/reports/m6c_chain_ding_zh.md:118` 的「约半分钟」是我当时的估计，没有计时记录，现以本次实测为准：约二十秒。
+
 **各算子峰值时刻（2026 年 12 月 10 日，按 1.62 版裁决第四节第 2 条核对）。** 由 `m6c/ckpt_breakdown.py` 从 `ckpt_sizes.csv` 读出各算子达到全程最大的检查点；事件时间取同一墙钟时刻 `wm_buffer.csv` 中上下文模块各子任务输入水位线的最小值，只有第二批两次运行有这份采样，第三批两次运行只给检查点编号（与第二批落在相同编号附近）。布里斯托 03-27 之前当地时间等于世界协调时。
 
 | 算子 | 全程最大（MB） | 达到最大的检查点 | 事件时间（第二批 a / b） | 同一时刻发生的事 | 全程中位数（MB） |
@@ -147,25 +149,25 @@
 
 ### 1. 不符或需改写的地方
 
-| 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
+| 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态（2026 年 12 月 13 日按 1.63 版裁决第三节第 2 条更新） |
 | --- | --- | --- | --- | --- |
-| 6.1 注入 | gas width 10,995 index units | 两段气体注入都是两倍宽度（`2xP10P90`），幅度 10,994.89 是两倍宽度；一个气体宽度约 5,497 | `docs/m3_inject/inject-truth.csv:14-15`、`docs/m3_inject/recall/recall.md:19-20` | 不符 |
-| 6.1 注入 | Magnitudes are one, two and four widths | 温度的尖峰、阶跃、爬坡是一、二、四倍；卡死没有幅度；两段气体只有两倍 | 同上，`recall.md:7-20` | 需改写 |
-| 6.1 平台 | one JobManager with a 3,072 MB heap | 3,072 MB 是作业管理器的进程内存（`jobmanager.memory.process.size`），不是堆 | `deploy/env.example:56`、`deploy/compose/docker-compose.master.yml:69` | 不符 |
-| 6.1 平台 | one TaskManager per node … on a three-node cluster | 任务管理器只在两台工作节点上各一个（每个四个槽，共八个，与各算子八个子任务一致）；主节点运行作业管理器与一个 Kafka 代理 | `deploy/env.example:17,57,105`、`docker-compose.worker.yml:65`、`docker-compose.master.yml`（无 taskmanager 服务） | 不符 |
-| 6.1 重放 | throttled on the event-time skew between the source and the slowest downstream operator | 实际比较的是聚合模块（M7-Decision）与标准化算子的水位线，门槛 43,200 秒 | `docs/m6b/full/b/throttle.txt:1` | 需改写（措辞） |
-| 6.1 断言 | eight assertions (round counts within 0.2% …, no late records, no watermark hold at end of data, zero late commands, among others) | 八条中没有「数据末尾无水位线保持」；水位线保持是等值核验比较口径里的排除项。准确清单见第 2 条 | `docs/m6b/full/b/replay_verify.txt:7-35` | 不符 |
-| 6.1 等值 | Offline tools … are checked against the online job to 1e-12 on the transformed light channel and exactly elsewhere | 1e-12 是 Python 与 Java 零级重估函数比较的容差（光照最大差 8.9e-16，其余四通道逐位相同）；不是「每一个评分器与决策函数」的统一容差。点通道的等值核验是八台在正负 0.13 之内（0.73 版日志），决策函数离线与在线是逐条相同 | `docs/reports/m6a_offline_sim_report.md:29`、`m6a_extract_check.md:9`；开发设计日志 0.73 版 | 需改写（按工具分别写） |
-| 6.1 两个平台 | the online commands agree with the chained loop up to the first level-1 retraining | 第二批成立（命令 19 对 19）；第三批第一段命令多出四条（链式停止前决定、丁档推迟、停止后发出的零级），1.58 版裁决认定为口径问题 | `docs/reports/m6b_full_replay_v2_report.md:23`、`docs/reports/m6c_full_replay_report_zh.md`、1.58 版日志 | 需改写（加限定） |
-| 6.1 两个平台 | it runs the two months in about half a minute | 没有入库的计时记录 | — | 待核（可由我计时一次） |
-| 6.1 跨主机 | continuous quantities usually differ by less than 1% and, in individual training instances, by up to 5% | 出处是一级切换复算：二十三行中二十二行与集群的比值相对差在 1% 之内，C 冷启动跨主机发散到 4.8% | 1.55 版日志、`docs/reports/m6c_switch_recompute_zh.md` | 相符（宜注明出自切换比值复算） |
-| 6.2 格式 | the 99th percentile of inter-arrival gaps is below 15 s and the 99.9th below 26 s | 数据事实第二条是「不超过」十五秒与二十六秒 | DF-2 | 需改写（措辞） |
-| 6.2 三月三十日缺口 | a fleet-wide burst of point outliers for a few minutes after recovery | 爆发出现在恢复后约八分钟（20:20 UTC），不是恢复后的几分钟之内 | DF-37；`docs/reports/m7_offline_report.md:126` | 需改写 |
-| 6.2 G 光照 | its light never fell below about 1,300 lux, day or night | 数据事实第三十四条另记有 3 月 2 日十至十五时降到约一百后回升 | DF-34 | 需改写（补例外） |
-| 6.2 三月事件 | The fleet median of gas rises by 1 to 1.7 calibration widths；intra-day width … 2.5–6 times its calibration value | 数据事实第三十条的参照是阈值标定期（03-17 至 03-24），不是标定周；6.1 已把三段「标定」分开命名，这里需写明是阈值标定段的宽度 | DF-30 | 需改写 |
-| 6.2 气体下限 | on 9 and 24 May … the gas readings of all devices rest at the sensor floor of 400 for 37 to 76 minutes simultaneously | 5 月 9 日是八台、各 37 至 76 分钟；5 月 24 日只有六台（A、B、C、F、G、H），各 8 至 108 轮 | DF-33 | 不符 |
-| 6.2 片段矩阵 | stable device-days, selected per device as days on which the context detector's daily exceedance rate lies in its reference band | 平稳日不是按检测器超阈率选的，而是按数据通道剖面选的。规则见第 3 条 | `deploy/scripts/m3_v34_report.py:5-8,56-64,137-142` | 不符 |
-| 6.2 片段矩阵 | The matrix has twelve rows …；表 tab:segments 的 Written expectation 一列 | 运行前写定的矩阵有十行（含「气压与湿度的日间变化」与「三月三十日的机队级爆发」，四月五个时段合为一行）；初稿的预期一列与原句有出入（逐行对照见第 4 条） | `docs/handover/handover_m7_decision_stage_zh.md:168-181` | 不符 |
+| 6.1 注入 | gas width 10,995 index units | 两段气体注入都是两倍宽度（`2xP10P90`），幅度 10,994.89 是两倍宽度；一个气体宽度约 5,497 | `docs/m3_inject/inject-truth.csv:14-15`、`docs/m3_inject/recall/recall.md:19-20` | 已改（0.2 版初稿；原状态：不符） |
+| 6.1 注入 | Magnitudes are one, two and four widths | 温度的尖峰、阶跃、爬坡是一、二、四倍；卡死没有幅度；两段气体只有两倍 | 同上，`recall.md:7-20` | 已改（0.2 版初稿；原状态：需改写） |
+| 6.1 平台 | one JobManager with a 3,072 MB heap | 3,072 MB 是作业管理器的进程内存（`jobmanager.memory.process.size`），不是堆 | `deploy/env.example:56`、`deploy/compose/docker-compose.master.yml:69` | 已改（0.2 版初稿；原状态：不符） |
+| 6.1 平台 | one TaskManager per node … on a three-node cluster | 任务管理器只在两台工作节点上各一个（每个四个槽，共八个，与各算子八个子任务一致）；主节点运行作业管理器与一个 Kafka 代理 | `deploy/env.example:17,57,105`、`docker-compose.worker.yml:65`、`docker-compose.master.yml`（无 taskmanager 服务） | 已改（0.2 版初稿；原状态：不符） |
+| 6.1 重放 | throttled on the event-time skew between the source and the slowest downstream operator | 实际比较的是聚合模块（M7-Decision）与标准化算子的水位线，门槛 43,200 秒 | `docs/m6b/full/b/throttle.txt:1` | 已改（0.2 版初稿；原状态：需改写（措辞）） |
+| 6.1 断言 | eight assertions (round counts within 0.2% …, no late records, no watermark hold at end of data, zero late commands, among others) | 八条中没有「数据末尾无水位线保持」；水位线保持是等值核验比较口径里的排除项。准确清单见第 2 条 | `docs/m6b/full/b/replay_verify.txt:7-35` | 已改（0.2 版初稿；原状态：不符） |
+| 6.1 等值 | Offline tools … are checked against the online job to 1e-12 on the transformed light channel and exactly elsewhere | 1e-12 是 Python 与 Java 零级重估函数比较的容差（光照最大差 8.9e-16，其余四通道逐位相同）；不是「每一个评分器与决策函数」的统一容差。点通道的等值核验是八台在正负 0.13 之内（0.73 版日志），决策函数离线与在线是逐条相同 | `docs/reports/m6a_offline_sim_report.md:29`、`m6a_extract_check.md:9`；开发设计日志 0.73 版 | 已改（0.2 版初稿；原状态：需改写（按工具分别写）） |
+| 6.1 两个平台 | the online commands agree with the chained loop up to the first level-1 retraining | 第二批成立（命令 19 对 19）；第三批第一段命令多出四条（链式停止前决定、丁档推迟、停止后发出的零级），1.58 版裁决认定为口径问题 | `docs/reports/m6b_full_replay_v2_report.md:23`、`docs/reports/m6c_full_replay_report_zh.md`、1.58 版日志 | 已改（0.2 版初稿；原状态：需改写（加限定）） |
+| 6.1 两个平台 | it runs the two months in about half a minute | 没有入库的计时记录 | — | 待核→已填（第四节「链式离线闭环的用时」：约二十秒） |
+| 6.1 跨主机 | continuous quantities usually differ by less than 1% and, in individual training instances, by up to 5% | 出处是一级切换复算：二十三行中二十二行与集群的比值相对差在 1% 之内，C 冷启动跨主机发散到 4.8% | 1.55 版日志、`docs/reports/m6c_switch_recompute_zh.md` | 已改（0.2 版初稿；原状态：相符（宜注明出自切换比值复算）） |
+| 6.2 格式 | the 99th percentile of inter-arrival gaps is below 15 s and the 99.9th below 26 s | 数据事实第二条是「不超过」十五秒与二十六秒 | DF-2 | 已改（0.2 版初稿；原状态：需改写（措辞）） |
+| 6.2 三月三十日缺口 | a fleet-wide burst of point outliers for a few minutes after recovery | 爆发出现在恢复后约八分钟（20:20 UTC），不是恢复后的几分钟之内 | DF-37；`docs/reports/m7_offline_report.md:126` | 已改（0.2 版初稿；原状态：需改写） |
+| 6.2 G 光照 | its light never fell below about 1,300 lux, day or night | 数据事实第三十四条另记有 3 月 2 日十至十五时降到约一百后回升 | DF-34 | 已改（0.2 版初稿；原状态：需改写（补例外）） |
+| 6.2 三月事件 | The fleet median of gas rises by 1 to 1.7 calibration widths；intra-day width … 2.5–6 times its calibration value | 数据事实第三十条的参照是阈值标定期（03-17 至 03-24），不是标定周；6.1 已把三段「标定」分开命名，这里需写明是阈值标定段的宽度 | DF-30 | 已改（0.2 版初稿；原状态：需改写） |
+| 6.2 气体下限 | on 9 and 24 May … the gas readings of all devices rest at the sensor floor of 400 for 37 to 76 minutes simultaneously | 5 月 9 日是八台、各 37 至 76 分钟；5 月 24 日只有六台（A、B、C、F、G、H），各 8 至 108 轮 | DF-33 | 已改（0.2 版初稿；原状态：不符） |
+| 6.2 片段矩阵 | stable device-days, selected per device as days on which the context detector's daily exceedance rate lies in its reference band | 平稳日不是按检测器超阈率选的，而是按数据通道剖面选的。规则见第 3 条 | `deploy/scripts/m3_v34_report.py:5-8,56-64,137-142` | 已改（0.2 版初稿；原状态：不符） |
+| 6.2 片段矩阵 | The matrix has twelve rows …；表 tab:segments 的 Written expectation 一列 | 运行前写定的矩阵有十行（含「气压与湿度的日间变化」与「三月三十日的机队级爆发」，四月五个时段合为一行）；初稿的预期一列与原句有出入（逐行对照见第 4 条） | `docs/handover/handover_m7_decision_stage_zh.md:168-181` | 已改（0.2 版初稿；原状态：不符） |
 
 ### 2. 重放完整性八条断言的准确清单（1.61 版待核第一项）
 
@@ -206,3 +208,41 @@
 6.1：四百万轮 4,005,039、平均每秒 0.76 轮、H 在场 66.7% 其余 92.7% 至 96.4%（DF-3）；标定周、训练段、阈值标定段三段日期；比较期 03-08 至 04-30（`handover_m7_decision_stage_zh.md:15`）；十四段注入的类型、日期、持续时间与温度宽度 4.56 °C；任务管理器进程 5,120 MB、四个槽；四次全量重放的墙钟；限速门槛十二小时与保活记录。
 
 6.2：79,274,744 行、3,471 个文件、2.29 GB、百分之九十九以上的轮齐全、覆盖期 165 天（DF-1、4、10）；约十段全场停机 2.1 至 102.3 小时（DF-12）；气压单位为帕、光照 65,536 饱和二十九次、加速度计非零 0.054%、测量质量码四级与按月 1.1% 至 44.4%（DF-5、6、7、11）；六月拷贝段（DF-29）；三月三十日 19:12 至 20:12 UTC 的缺口与当地 20、21 时记为质量问题（DF-37）；G 人工照明起止时刻、对数域四分位距 0.079 对 4.44、约五十六倍（DF-25、26、34）；一天窗口收窄 2.8 至 12 倍（DF-39，本文第一节第 5 条）；三月事件的气体 1 至 1.7、D 3.06、湿度 1.1 至 1.3、温度 0.3 至 0.46 只在 A、B、F、G、日内宽度 2.5 至 6 倍（D 6.13、E 5.29）、27 日回到一倍（DF-30，参照见上表）；气体自 03-14 抬高、训练段中位数 1.3 至 1.8 倍、B、D、E、H 偏离 32 至 38 天（DF-36）；四月五个时段的日期（时段一起点 04-02 当地 13 时、时段四起点 04-14，`m7_offline_report.md:253-254,272`）、七到八台（时段四四台）、峰值 1.8 至 2.6、持续 8 至 19 小时、凌晨与傍晚两个时段（DF-35、38）；C 正午 10 至 15 时与五个日照直射日；D 03-31 至 04-09 的 14 至 15 时（DF-38）；气压 185 个设备日、24 个当地日、三档相同（DF-43）；点通道九到六十秒、上下文窗口 60 轮（`M3Function.java:254`）与对阶跃、爬坡、卡死的响应（DF-31）；傍晚 16 至 21 时 155 个设备小时、五十个平稳设备日（`m7_offline_report.md:121,124`）。
+
+## 八、6.1 与 6.2 的 0.4 版、附录 B 与暂放的 6.3 开头的再核对（2026 年 12 月 13 日，`main` 提交 c92a5ac）
+
+对象：`docs/paper/draft/sec6_1_setup.tex`（0.4 版）、`sec6_2_dataset.tex`（0.4 版）、`appB_data_facts.tex`（0.2 版）、`sec6_3_opening_parked.tex`。格式沿用第七节（1.63 版裁决第三节第 3 条）：不符、需改写、待核三种状态，附出处行号。0.4 版按论文术语表（`docs/paper/terminology_en.md`）改了用词：reference period 指 03-01 至 03-08，training period 指 03-08 至 03-17，threshold-calibration period 指 03-17 至 03-24，width 指十分位距（P10 至 P90）。下表的出处沿用开发时的中文说法。
+
+### 1. 不符、需改写或待核的地方
+
+| 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
+| --- | --- | --- | --- | --- |
+| 6.2 表 tab:segments 第 10 行 | Fleet-wide burst of 30 Mar：20:20 local（表头注明 Times are local） | 爆发在 20:20 世界协调时，当时已是夏令时，当地时间为 21:20；它所在的当地小时是 21 时 | DF-37；`docs/reports/m7_offline_report.md:126`；当地时间规则见 CLAUDE.md 第 8 节 | 不符 |
+| 6.2 表 tab:segments 第 9 行 | Diurnal variation of pressure and humidity | 原句是「气压与湿度的日间变化」，指相邻日之间的变化（数据事实第三十条：相邻日之间湿度可摆动一点五个宽度、气压月末下降一点八个宽度），不是日内（diurnal）变化 | `docs/handover/handover_m7_decision_stage_zh.md:180`；DF-30 | 不符 |
+| 附录 B Copied week 一行 | June excluded from all use | 裁决只把拷贝段当作非数据，不进训练、验证与标定；六月段的有效终点为六月十二日二十三时，六月一日至十二日不在排除之列 | DF-29（开发设计日志第四节） | 不符 |
+| 6.1 两个平台 | its commands agree with the online job up to the first retraining | 1.63 版裁决第二节要求写明的限定（第二批十九对十九；第三批多出四条推迟发出的零级，是截取口径的差异，1.58 版裁决）在 0.4 版压缩时丢失 | 1.63 版裁决第二节；`docs/reports/m6b_full_replay_v2_report.md:23` | 需改写（补回限定） |
+| 6.1 两个平台 | covers the two months in \todo{about half a minute} | 实测约二十秒（三次 21.4、18.6、18.7 秒，四核 2.1 GHz 的开发容器，含 JVM 启动） | 本表第四节「链式离线闭环的用时」 | 待核→已填（请把占位改为约二十秒） |
+| 6.1 可复现性 | Every experiment was run twice | 在线重放（短重放与全量）都跑了两次；离线闭环模拟器的各档是确定性程序，各跑一次（本次计时连跑三次，输出逐字节相同）；一级切换复算跑了两遍 | `docs/reports/m6c_chain_ding_zh.md:105-118`；`docs/reports/m6c_switch_recompute_zh.md:12` | 需改写（限定为在线运行） |
+| 6.1 可复现性 | across hosts the decisions are identical and continuous quantities differ by less than 1% in 22 of 23 recomputed training instances (4.8% in the remaining one) | 比较的是二十三个一级切换比值（每个比值涉及新旧两个模型），不是二十三个训练实例；4.8% 全部来自 C 的冷启动模型在跨主机训练中的数值发散；「判定相同」只在这二十三次上有证据：两边比值都在门槛 3.0 的同一侧 | `docs/reports/m6c_switch_recompute_zh.md:13,60-70` | 需改写（措辞） |
+| 6.2 四种变化 | four devices (B, D, E, H) remained above the reference period on 32 to 38 of the remaining days | 三十二到三十八天是「可判日」里处于偏离的天数，分母是可判日，不是剩余的全部日子 | DF-36 | 需改写（措辞） |
+| 6.2 四种变化 | visible to the distribution monitor … but not to the detectors, whose training and calibration periods both fall after it | 1.62 版裁决第三节第 2 行定的写法是「按构造看不到」，不写成实测结论；0.4 版去掉了 by construction | 1.62 版裁决第三节表第 2 行；本表第六节第 2 条 | 需改写（补回 by construction） |
+| 6.2 四种变化 | five fleet-wide gas episodes … raised the fleet median to 1.8–2.6 widths | 1.8 至 2.6 的单位是训练段（03-08 至 03-17）的宽度；同一段开头写明三月事件以阈值标定段为参照，表头注明「widths are those of the threshold-calibration period unless stated otherwise」，所以这里要另注。另外时段四只有四台在动，用 fleet-wide 统称五个时段时宜与表中的「4 in episode 4」一致 | DF-35；`docs/reports/m5b_stage_report.md:89` | 需改写 |
+| 6.2 参照期的教训 | Pressure … deviated from the reference on 185 device-days, almost always on all devices at once | 数据事实第四十三条是「集中于二十四个当地日，多数日子八台全部偏离」，是「多数日子」，不是「几乎总是」 | DF-43 | 需改写（措辞） |
+| 附录 B Fleet-wide gap 一行 | the hour is labelled "quality problem" on all devices | 记为质量问题的是当地 20 时与 21 时两个小时 | DF-37；`docs/reports/m7_offline_report.md:126` | 需改写 |
+| 附录 B 引言 | the full register of forty-five facts | 编号到第四十五条，但第三十二至四十五条在开发设计日志里仍标为「候选」 | 开发设计日志第四节 | 需改写（或注明含候选） |
+| 6.1 数据与时段 | eight stationary devices (A–H) in one office of the University of Bristol | 数据集自述文件写的是「an office」「different locations in the lab」，没有提到多个房间；开发设计日志第 204 行转述出处论文时写的是「实验室不同位置与房间」，两种出处的说法不一 | `docs/reports/g_light_facts_for_decision.md:11-12`；开发设计日志第 204 行 | 待核（出处之间不一，请设计会话定措辞） |
+| 6.1 平台、可复现性 | Appendix A（tab:params）与八条断言 | 附录 A 还没有入库，参数表与八条断言的清单无法核对；八条断言的准确清单见本表第七节第 2 条 | — | 待核（附录 A 入库后核对） |
+
+### 2. 第七节的十七处在 0.4 版里的去向
+
+第七节第 1 条表的十七处，在 0.4 版、附录 B 与暂放的 6.3 开头里逐处检查，去向分四类：**改正后保留的八处**：注入幅度、任务管理器、限速的比较对象、跨主机（措辞问题见上表）、三月事件的参照、平稳日的选取、片段矩阵（行数与预期原句；仍有两行不符，见上表）、三月三十日爆发的时刻（移到附录 B）。**随压缩不再出现的七处**：气体宽度（0.4 版只写「两倍宽度」，不给具体值）、间隔分位数、G 照明的例外（0.4 版删去了「从不低于约一千三百勒克斯」一句，例外已不必写）、五月气体下限，这四处从正文删去、附录 B 也未收；作业管理器的内存口径、八条断言、离线对在线的等值按工具分别写，这三处在 0.4 版里指向尚未入库的附录 A。**丢失的一处**：链式与在线一致范围的限定（见上表）。**待核的一处**：链式用时，已由本次计时填上（见上表）。
+
+### 3. 核对相符的数字
+
+6.1：4,005,039 轮；参照期、训练段、阈值标定段三段日期与结果计数期 03-08 至 04-30；十四段注入的类型、持续时间与倍数（温度一、二、四倍，气体两倍，卡死无幅度）；Flink 1.13.6、Kafka 2.6.3、两个任务管理器各四个槽；一百五十倍速约十小时；限速比较标准化算子与决策函数的水位线、门槛十二小时。
+
+6.2：三月事件的气体 1 至 1.7、湿度 1.1 至 1.3、温度 0.3 至 0.46 只在四台、日内宽度 2.5 至 6 倍、27 日回到一倍（DF-30，参照阈值标定段）；气体自 03-14 抬高、早于三月事件一周（DF-36）；四月五个时段的日期、8 至 19 小时、凌晨与傍晚（DF-35、38）；C 的正午日照与 D 在 03-31 至 04-09 的 14 至 15 时（DF-32、38）；G 人工照明到 3 月 6 日傍晚、对数域四分位距 0.079 对 4.44、约五十六倍（DF-25、26、34）；一天窗口收窄 2.8 至 12 倍（DF-39）；气压 185 个设备日、三档相同（DF-43）；平稳设备日的规则与五十个（本表第七节第 3 条）；片段矩阵十行中除上表两行外的八行与运行前写定的闭环原句相符（本表第七节第 4 条）。
+
+附录 B：覆盖期 165 天（DF-10）；H 在场 66.7% 其余 92.7% 至 96.4%（DF-3）与 H 自 03-31 起约 115 小时无记录（`docs/reports/m6c_switch_recompute_zh.md:56`）；气压单位为帕（DF-7）；光照 65,536 饱和二十九次（DF-11）；拷贝段的日期、时间戳相同、相关系数 1.000、小扰动、无其他拷贝（DF-29）；三月三十日 19:12 至 20:12 UTC 的缺口与恢复后约八分钟的爆发（DF-37）。
+
+暂放的 6.3 开头：点通道九到六十秒、六小时四倍宽度爬坡无离群、三月气体日内范围扩大只有 D 可见；上下文窗口 60 轮（`src/main/java/com/leejean/m3/M3Function.java:254`）、两倍宽度以上阶跃全程报警、爬坡有时延、一倍宽度边缘、卡死不可见且由质量守卫承担（DF-31）。
