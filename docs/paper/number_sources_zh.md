@@ -255,16 +255,16 @@
 
 | 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
 | --- | --- | --- | --- | --- |
-| 第五段（开环） | Only the March event behaved as expected, with eleven commands on seven devices … | 离线报告把片段矩阵各行与**开环**预期对照，十行中八行判为「相符」（三月事件、气体抬高、四月时段、C 正午、傍晚、G 光照、注入、平稳日都是「相符」，气压与湿度「相符（按构造）」），不是只有三月事件；按**闭环**预期，三月事件应为八台各一条，实际是十一条、八台中七台，也不相符 | `docs/reports/m7_offline_report.md:107-126`；`docs/handover/handover_m7_decision_stage_zh.md:168-172` | 不符 |
-| 第四段（数据层） | it reported the entry of every device into the March event and their return towards the reference after 27 March (DF-30) | 三月事件开始时（03-22），八台的温度或气体大多已处于偏离（气体自 03-14 起，温度自 03-15 至 03-21 陆续进入）；段内新进入偏离的只有 A 气体与光照、B 温度、F 光照、H 温度与光照等少数通道。回落日期各台不同（温度：A 03-31、B 03-30、C 03-30、D 03-30、E 03-30、F 04-02、G 03-31、H 04-06），而 B、D、E、H 的气体到四月底仍在大部分可判日偏离（DF-36）。另外 DF-30 是事件本身的数值，不是数据层的检测记录 | `docs/reports/m5a_offline_report.md:63-74,135-177`；DF-36 | 不符 |
-| 第四段（数据层） | the light channel of device G as deviating from the start of the comparison period, so that the first command carrying a light trigger was issued on 12 March | G 光照在 03-11（当地日）进入偏离，不是比较期一开始（03-08）；第一条带光照触发的命令决定于 03-12 | `docs/reports/m5a_offline_report.md:73`；`docs/reports/m7_offline_report.md:122` | 需改写 |
-| 第四段（数据层） | The detectors cannot see the gas rise because their training and threshold-calibration periods both fall after it | 1.62 版裁决第三节第 2 行定的写法是「按构造看不到」，6.3 沿用、不写成实测结论 | 1.62 版裁决第三节表第 2 行 | 需改写（补 by construction） |
-| 第四段（数据层） | pressure and humidity deviated on 246 device-days, almost always on all devices at once | 246 相符；「几乎总是八台一起」只对气压有出处，而且是「多数日子」（DF-43）；湿度没有登记过这一性质 | `docs/reports/m7_offline_report.md:125`；DF-43 | 需改写 |
-| 第五段（开环） | The midday hours of device C received no "site condition" label, because fifteen of the thirty hours were already "drift", which takes precedence | 漂移排在现场条件之前属实，十五个小时被漂移覆盖也属实；但另外十五个小时不在漂移期，同样没有现场条件，原因是默认门槛下三十个正午小时只有三个有检测标志（降低 p_ctx 后 04-24、04-25 才出现现场条件）。只写「漂移优先」解释不了全部三十小时 | `docs/reports/m7_offline_report.md:179-191,277-291`；`handover_m7_decision_stage_zh.md:76` | 需改写 |
-| 开头段 | each component is examined on its own, with every reference frozen on the first week | 第一周（03-01 至 03-08）只是标准化器与数据层的参照；上下文检测器的训练与阈值标定在 03-08 至 03-24；性能层没有第一周的参照 | 本表第七节第 3 条；`sec6_1_setup.tex` 第一段 | 需改写 |
-| 第三段（性能层） | On the fourteen injected faults it raised seven candidates and confirmed none | 出处是「十四段注入七段有候选、零确认」：有候选的段是七段，候选条数没有这样计 | `docs/reports/m5b_stage_report.md:31-33` | 需改写（措辞） |
-| 第三段（性能层） | on the midday sunlight of device C and the evening gas rises it raised candidates and confirmed none | 出处是 C 的日照直射五段中四段有候选、零确认；傍晚只检验了 04-17 一个傍晚（八台中七台有候选、零确认），不是多个傍晚 | `docs/reports/m5b_stage_report.md:31-33` | 需改写 |
-| 第四段（数据层） | kept B, D, E and H in deviation on most of the remaining days (DF-36) | 出处是「大部分可判日」，分母是可判日（与第八节同一处的问题） | DF-36 | 需改写（措辞） |
+| 第五段（开环） | Only the March event behaved as expected, with eleven commands on seven devices … | 离线报告把片段矩阵各行与**开环**预期对照，十行中八行判为「相符」（三月事件、气体抬高、四月时段、C 正午、傍晚、G 光照、注入、平稳日都是「相符」，气压与湿度「相符（按构造）」），不是只有三月事件；按**闭环**预期，三月事件应为八台各一条，实际是十一条、八台中七台，也不相符 | `docs/reports/m7_offline_report.md:107-126`；`docs/handover/handover_m7_decision_stage_zh.md:168-172` | 已改写（0.2 版；原状态不符）；新写法见第十节第 1、2 条 |
+| 第四段（数据层） | it reported the entry of every device into the March event and their return towards the reference after 27 March (DF-30) | 三月事件开始时（03-22），八台的温度或气体大多已处于偏离（气体自 03-14 起，温度自 03-15 至 03-21 陆续进入）；段内新进入偏离的只有 A 气体与光照、B 温度、F 光照、H 温度与光照等少数通道。回落日期各台不同（温度：A 03-31、B 03-30、C 03-30、D 03-30、E 03-30、F 04-02、G 03-31、H 04-06），而 B、D、E、H 的气体到四月底仍在大部分可判日偏离（DF-36）。另外 DF-30 是事件本身的数值，不是数据层的检测记录 | `docs/reports/m5a_offline_report.md:63-74,135-177`；DF-36 | 已改写（0.2 版；原状态不符）；新写法见第十节第 3 条 |
+| 第四段（数据层） | the light channel of device G as deviating from the start of the comparison period, so that the first command carrying a light trigger was issued on 12 March | G 光照在 03-11（当地日）进入偏离，不是比较期一开始（03-08）；第一条带光照触发的命令决定于 03-12 | `docs/reports/m5a_offline_report.md:73`；`docs/reports/m7_offline_report.md:122` | 已改（0.2 版；原状态需改写）；「决定于」的日期见第十节第 4 条 |
+| 第四段（数据层） | The detectors cannot see the gas rise because their training and threshold-calibration periods both fall after it | 1.62 版裁决第三节第 2 行定的写法是「按构造看不到」，6.3 沿用、不写成实测结论 | 1.62 版裁决第三节表第 2 行 | 已改（0.2 版；原状态需改写） |
+| 第四段（数据层） | pressure and humidity deviated on 246 device-days, almost always on all devices at once | 246 相符；「几乎总是八台一起」只对气压有出处，而且是「多数日子」（DF-43）；湿度没有登记过这一性质 | `docs/reports/m7_offline_report.md:125`；DF-43 | 已改（0.2 版；原状态需改写）；246 的计数单位见第十节第 6 条 |
+| 第五段（开环） | The midday hours of device C received no "site condition" label, because fifteen of the thirty hours were already "drift", which takes precedence | 漂移排在现场条件之前属实，十五个小时被漂移覆盖也属实；但另外十五个小时不在漂移期，同样没有现场条件，原因是默认门槛下三十个正午小时只有三个有检测标志（降低 p_ctx 后 04-24、04-25 才出现现场条件）。只写「漂移优先」解释不了全部三十小时 | `docs/reports/m7_offline_report.md:179-191,277-291`；`handover_m7_decision_stage_zh.md:76` | 已改（0.2 版；原状态需改写）；「门槛」的措辞见第十节第 7 条 |
+| 开头段 | each component is examined on its own, with every reference frozen on the first week | 第一周（03-01 至 03-08）只是标准化器与数据层的参照；上下文检测器的训练与阈值标定在 03-08 至 03-24；性能层没有第一周的参照 | 本表第七节第 3 条；`sec6_1_setup.tex` 第一段 | 已改（0.2 版；原状态需改写） |
+| 第三段（性能层） | On the fourteen injected faults it raised seven candidates and confirmed none | 出处是「十四段注入七段有候选、零确认」：有候选的段是七段，候选条数没有这样计 | `docs/reports/m5b_stage_report.md:31-33` | 已改（0.2 版；原状态需改写） |
+| 第三段（性能层） | on the midday sunlight of device C and the evening gas rises it raised candidates and confirmed none | 出处是 C 的日照直射五段中四段有候选、零确认；傍晚只检验了 04-17 一个傍晚（八台中七台有候选、零确认），不是多个傍晚 | `docs/reports/m5b_stage_report.md:31-33` | 已改（0.2 版；原状态需改写） |
+| 第四段（数据层） | kept B, D, E and H in deviation on most of the remaining days (DF-36) | 出处是「大部分可判日」，分母是可判日（与第八节同一处的问题） | DF-36 | 已改（0.2 版；原状态需改写） |
 
 ### 2. 核对相符的数字
 
@@ -275,3 +275,36 @@
 开环（第五段与表 tab:openloop）：告警 8,391 个设备小时，漂移 6,068（72%），归因与范围七行逐格相同；命令 76 条（`m7_offline_report.md:79-95,99`）；注入四十四个设备小时漂移 38、质量问题 6；C 正午三十小时中漂移 15；平稳日 1,155 个告警设备小时、漂移 1,009、命令四条；三月事件 1,144 个告警设备小时、漂移 1,048、命令十一条、七台（`m7_offline_report.md:116-124`）。开头段「把两个月的大部分标为漂移」：漂移 6,068 个设备小时占比较期名义设备小时（54 天 × 24 × 8 = 10,368）的 58.5%，占全部告警的 72%。
 
 数据层（第四段）：气体自 03-14 起偏离、早于三月事件一周（DF-36）；第一条带光照触发的命令在 03-12（`m7_offline_report.md:122`）；气压与湿度偏离 246 个设备日、不进命令（`m7_offline_report.md:125`）。
+
+## 十、6.3 英文初稿 0.2 版的再核对（2026 年 12 月 13 日，`main` 提交 f964c16）
+
+对象：`docs/paper/draft/sec6_3_components.tex`（0.2 版，1.67 版日志）。第九节十处的状态已在第九节表中改为「已改」；本节只核对 0.2 版改写后的新句子，格式同第七节。其中第 3、4、5、6 条的问题有一部分出自第九节本身的写法或漏核，第 3 小节逐条更正。
+
+### 1. 不符、需改写或待核的地方
+
+| 编号 | 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 第五段（开环） | Every row of the annotated-segment matrix matched the open-loop expectation written beforehand | 片段矩阵共十行：九行有判读，全部为「相符」（其中三行注「被漂移覆盖」，气压与湿度一行注「按构造」）；第十行「三月三十日 20:20（世界协调时）的机队级爆发」没有预期，判读为「原始数据本身缺约一小时」。另外，开环预期不是运行前写定的：它是 1.25 版裁决（2026 年 10 月 31 日）在第一版离线结果出来之后重写的；交接文档里注明「运行前写定」的是闭环预期 | `docs/reports/m7_offline_report.md:107-126`；`docs/handover/ruling_m7_offline_results_zh.md:15,51`；`docs/handover/handover_m7_decision_stage_zh.md:168` | 不符 |
+| 2 | 第五段（开环） | that is the point: matching the open-loop expectation means failing the closed-loop one | 逐行对照闭环预期：三月事件（预期八台各一条，实际十一条、七台）、四月共模时段（预期环境事件、不发命令，实际多为漂移、决定日在时段上有十四条命令）、C 正午（预期第三次起为现场条件，实际没有）、傍晚（预期环境事件，实际多为漂移）、注入（预期异常，实际漂移与质量问题）、平稳日（预期无命令，实际四条）六行不符合闭环预期。另外三行的开环结果与闭环预期的写法不矛盾：气压与湿度（闭环预期同样是只记录、不进命令，实际触发零次）；气体抬高（闭环预期在三月十五或十六日的日界发命令、回落前不再发、对照跑约每两天一条；实际 B、C、E、G 于 03-15 00:00 决定，D、H 于 03-16 00:00 决定，E 在 03-21 的第二条之前气体已于 03-19 回落，对照跑约每两天一条）；G 光照（闭环预期为局部漂移、对 G 发零级命令；实际第一条为局部、光照触发） | `handover_m7_decision_stage_zh.md:172-180`；`m7_offline_report.md:116-125`；`docs/m7/report/tables.md:96-103`；`docs/reports/m5a_offline_report.md:71`（E 气体转移） | 不符 |
+| 3 | 第四段（数据层） | the event itself added only a few new entries (the gas and light channels of A, the temperature of B and H, the light of F and H) | A 的气体在 03-22 开始时已处于偏离（03-22 当日回落、03-23 再进入），与同句「事件开始时机队已大部分在偏离」所指的是同一类通道；C 与 F 的气体同样是开始时已偏离、段内再进入（03-24、03-27），却没有列入。开始时未偏离、段内新进入的温度、气体、光照通道是 A 光照（03-22）、B 温度（03-22）、F 光照（03-22）、H 温度（03-22）、H 光照（03-26）。此外，气压在八台全部、湿度在 A、C、E、F、G 五台于段内进入偏离（F 湿度 03-23，其余 03-24）；「只新增少数」只对温度、气体、光照三个可进命令的通道成立 | `docs/reports/m5a_offline_report.md:135-177`（三月事件表），`:67`（A 气体转移） | 不符 |
+| 4 | 第四段（数据层） | the first command carrying a light trigger was decided on 12 March | 这条命令的日期为当地日 03-12，决定时刻是该日结束时的日界 03-13 00:00（当地），生效时刻 03-14 00:00；「decided on 12 March」与决定时刻差一个日界。同一体例下，气体命令写作「03-14（03-15 零点决定）」 | `docs/m7/report/tables.md:96,278`；`m7_offline_report.md:118` | 需改写 |
+| 5 | 第四段（数据层） | It reported the gas channel as deviating from 14 March on, a week before the March event | 数据层的转移清单中，B、C、E、G 的气体在当地日 03-13 进入持续的偏离段（分别到 03-30、03-19、03-19、03-16 回落；命令表注「Gas 03-13 起」），D、H 在 03-14 进入（到 03-19、04-06 回落）；E、G、H 在 03-11 另有一日即回落的进入；A、F 偏离与回落交替，最早的进入分别在 03-10 与 03-15，都是一日即回落。DF-36 的「自三月十四日起」比四台设备的转移日期晚一天。「早于三月事件一周以上」不受影响 | `m5a_offline_report.md:67-74`；`docs/m7/report/tables.md:280-283`；DF-36 | 需改写（日期归属，DF-36 措辞是否随之更正由设计会话定） |
+| 6 | 第四段（数据层） | pressure and humidity deviated on 246 device-days | 246 是按「设备、日、通道」三元组计的：气压 185、湿度 61；两通道合并后的不同设备日为 236。气压的 185 个设备日分布在 24 个当地日上，其中 18 天八台全部偏离，「pressure on most of those days on all eight devices」相符 | `m7/report_tables.py:252-253`；`docs/m7/inputs/data_days.csv`（本次重算）；DF-43 | 需改写（计数单位） |
+| 7 | 第五段（开环） | under the default threshold only three of the thirty hours carried a detection flag at all, so the rule never reached its count | 三十小时中三小时有标志（04-17、04-20、04-25 的 13 时，都是上下文通道标志）相符；「规则未达计数」也相符：K_site 默认三天，要求最近七天里同一当地小时有标志的天数不少于二，04-25 13 时之前七天（04-18 至 04-24）只有 04-20 一天。但这里的「门槛」是小时标志比例 p_ctx（默认二分之一，即六个窗口中至少三个超阈），不是第二段所说的上下文检测器的标定阈值，读者容易混同 | `m7_offline_report.md:179-190`；`handover_m7_decision_stage_zh.md:69,81` | 需改写（措辞） |
+
+### 2. 核对相符的新句子
+
+开头段：标准化器与数据层的参照在 reference period，上下文检测器的训练期与阈值标定期，与 `sec6_1_setup.tex` 第一段一致；点检测器的半径是部署期定值（D 0.75、G 1.5、其余 1.0），性能层没有冻结参照，所以列举这三项是完整的。
+
+第三段（性能层）：十四段注入中七段有候选、零确认；C 日照直射五段中四段有候选；傍晚只检验 04-17，八台中七台有候选、零确认（`m5b_stage_report.md:31-33`）。
+
+第四段（数据层）：多数设备的温度在 03-15 至 03-21 进入偏离（A、C、D、E、F、G 六台，03-22 开始时已偏离；B 与 H 未偏离）；温度回落日 A 03-31、B 03-30、C 03-30、D 03-30、E 03-30、F 04-02、G 03-31、H 04-06，即「30 March to 6 April」；B、D、E、H 的气体在四月底仍处于偏离（四台最后一次转移都是「进」，分别为 04-25、04-29、04-29、04-25），「most evaluable days until the end of April」与 DF-36 相符；G 光照自 03-11 偏离；补了 by construction（`m5a_offline_report.md:67-74,135-177`）。
+
+第五段（开环）：C 正午十五小时为漂移；三月事件十一条命令、八台中七台、漂移 1,048 / 1,144；平稳日 1,155 与 1,009、四条命令（`m7_offline_report.md:117-124`）。
+
+### 3. 对第九节的更正
+
+- 第九节第 1 行写「十行中八行判为相符」，而括号里列了九行。正确的说法是：九行有判读，全部相符；第十行（三月三十日爆发）没有预期。
+- 第九节第 2 行列出的段内新进入通道包含 A 的气体，漏了 C、F 气体的再进入以及气压、湿度；0.2 版的括号照抄了这一列举（本节第 3 条）。
+- 第九节第 3 行与第 2 小节写「第一条带光照触发的命令决定于 03-12」，03-12 是命令的日期，决定时刻是 03-13 00:00（本节第 4 条）。
+- 第九节第 2 小节把「气体自 03-14 起偏离（DF-36）」与「气压与湿度偏离 246 个设备日」列为相符，当时没有对照转移清单与计数单位（本节第 5、6 条）。
