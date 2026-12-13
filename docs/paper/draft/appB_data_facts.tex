@@ -1,0 +1,30 @@
+% ------------------------------------------------------------------
+% Appendix B  Register of data facts (format and integrity part)
+% Draft v0.2, design session, 2026-12-13. Six facts with a consequence for the
+% experiments (user decision of 2026-12-13); the other registered facts stay in
+% the project register. Numbers: number_sources_zh.md, section 7.
+% ------------------------------------------------------------------
+\section{Register of data facts}
+\label{app:facts}
+
+Table~\ref{tab:facts} lists the six facts about the format and integrity of the SYNERGIA
+release, measured in this work, on which the experiments depend; the full register of
+forty-five facts is kept with the project material. The
+facts about events, rhythms and the reference period are given in Section~\ref{sec:dataset}.
+
+\begin{table*}[t]
+\caption{Format and integrity facts of the SYNERGIA release, as measured.}
+\label{tab:facts}
+\begin{tabular*}{\tblwidth}{@{}LLL@{}}
+\toprule
+Fact & Measured value & Consequence \\
+\midrule
+Coverage (DF-10) & 11 February to 25 July 2022, 165 days & the replayed period is 1 March to 30 April \\
+Presence per device (DF-3) & device~H present 66.7\% of the time, the others 92.7--96.4\% & H is absent for about 115~h from 31~March \\
+Pressure unit (DF-7) & pascal, not hectopascal as documented & scales and thresholds are set in pascal \\
+Illuminance saturation (DF-11) & 16-bit full scale $65{,}536$, reached 29 times & treated as right-censored \\
+Copied week (DF-29) & 13--19 June reproduces 30 May--5 June shifted by 14 days (timestamps identical, correlation 1.000, small added perturbations); no other copy found & June excluded from all use \\
+Fleet-wide gap (DF-37) & no readings from any device 19:12--20:12~UTC on 30 March; burst of point outliers about eight minutes after recovery & the hour is labelled ``quality problem'' on all devices \\
+\bottomrule
+\end{tabular*}
+\end{table*}
