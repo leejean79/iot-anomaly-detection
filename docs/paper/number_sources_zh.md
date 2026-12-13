@@ -246,3 +246,32 @@
 附录 B：覆盖期 165 天（DF-10）；H 在场 66.7% 其余 92.7% 至 96.4%（DF-3）与 H 自 03-31 起约 115 小时无记录（`docs/reports/m6c_switch_recompute_zh.md:56`）；气压单位为帕（DF-7）；光照 65,536 饱和二十九次（DF-11）；拷贝段的日期、时间戳相同、相关系数 1.000、小扰动、无其他拷贝（DF-29）；三月三十日 19:12 至 20:12 UTC 的缺口与恢复后约八分钟的爆发（DF-37）。
 
 暂放的 6.3 开头：点通道九到六十秒、六小时四倍宽度爬坡无离群、三月气体日内范围扩大只有 D 可见；上下文窗口 60 轮（`src/main/java/com/leejean/m3/M3Function.java:254`）、两倍宽度以上阶跃全程报警、爬坡有时延、一倍宽度边缘、卡死不可见且由质量守卫承担（DF-31）。
+
+## 九、6.3 英文初稿 0.1 版的数字核对（2026 年 12 月 13 日，`main` 提交 0c9638c）
+
+对象：`docs/paper/draft/sec6_3_components.tex`（0.1 版，1.66 版日志；暂存的 6.3 开头段已并入）。格式沿用第七节：不符、需改写、待核三种状态，附出处行号。出处的中文说法沿用开发时的叫法：性能层即 performance monitor，数据层即 distribution monitor，平稳日即 reference device-days。
+
+### 1. 不符、需改写或待核的地方
+
+| 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
+| --- | --- | --- | --- | --- |
+| 第五段（开环） | Only the March event behaved as expected, with eleven commands on seven devices … | 离线报告把片段矩阵各行与**开环**预期对照，十行中八行判为「相符」（三月事件、气体抬高、四月时段、C 正午、傍晚、G 光照、注入、平稳日都是「相符」，气压与湿度「相符（按构造）」），不是只有三月事件；按**闭环**预期，三月事件应为八台各一条，实际是十一条、八台中七台，也不相符 | `docs/reports/m7_offline_report.md:107-126`；`docs/handover/handover_m7_decision_stage_zh.md:168-172` | 不符 |
+| 第四段（数据层） | it reported the entry of every device into the March event and their return towards the reference after 27 March (DF-30) | 三月事件开始时（03-22），八台的温度或气体大多已处于偏离（气体自 03-14 起，温度自 03-15 至 03-21 陆续进入）；段内新进入偏离的只有 A 气体与光照、B 温度、F 光照、H 温度与光照等少数通道。回落日期各台不同（温度：A 03-31、B 03-30、C 03-30、D 03-30、E 03-30、F 04-02、G 03-31、H 04-06），而 B、D、E、H 的气体到四月底仍在大部分可判日偏离（DF-36）。另外 DF-30 是事件本身的数值，不是数据层的检测记录 | `docs/reports/m5a_offline_report.md:63-74,135-177`；DF-36 | 不符 |
+| 第四段（数据层） | the light channel of device G as deviating from the start of the comparison period, so that the first command carrying a light trigger was issued on 12 March | G 光照在 03-11（当地日）进入偏离，不是比较期一开始（03-08）；第一条带光照触发的命令决定于 03-12 | `docs/reports/m5a_offline_report.md:73`；`docs/reports/m7_offline_report.md:122` | 需改写 |
+| 第四段（数据层） | The detectors cannot see the gas rise because their training and threshold-calibration periods both fall after it | 1.62 版裁决第三节第 2 行定的写法是「按构造看不到」，6.3 沿用、不写成实测结论 | 1.62 版裁决第三节表第 2 行 | 需改写（补 by construction） |
+| 第四段（数据层） | pressure and humidity deviated on 246 device-days, almost always on all devices at once | 246 相符；「几乎总是八台一起」只对气压有出处，而且是「多数日子」（DF-43）；湿度没有登记过这一性质 | `docs/reports/m7_offline_report.md:125`；DF-43 | 需改写 |
+| 第五段（开环） | The midday hours of device C received no "site condition" label, because fifteen of the thirty hours were already "drift", which takes precedence | 漂移排在现场条件之前属实，十五个小时被漂移覆盖也属实；但另外十五个小时不在漂移期，同样没有现场条件，原因是默认门槛下三十个正午小时只有三个有检测标志（降低 p_ctx 后 04-24、04-25 才出现现场条件）。只写「漂移优先」解释不了全部三十小时 | `docs/reports/m7_offline_report.md:179-191,277-291`；`handover_m7_decision_stage_zh.md:76` | 需改写 |
+| 开头段 | each component is examined on its own, with every reference frozen on the first week | 第一周（03-01 至 03-08）只是标准化器与数据层的参照；上下文检测器的训练与阈值标定在 03-08 至 03-24；性能层没有第一周的参照 | 本表第七节第 3 条；`sec6_1_setup.tex` 第一段 | 需改写 |
+| 第三段（性能层） | On the fourteen injected faults it raised seven candidates and confirmed none | 出处是「十四段注入七段有候选、零确认」：有候选的段是七段，候选条数没有这样计 | `docs/reports/m5b_stage_report.md:31-33` | 需改写（措辞） |
+| 第三段（性能层） | on the midday sunlight of device C and the evening gas rises it raised candidates and confirmed none | 出处是 C 的日照直射五段中四段有候选、零确认；傍晚只检验了 04-17 一个傍晚（八台中七台有候选、零确认），不是多个傍晚 | `docs/reports/m5b_stage_report.md:31-33` | 需改写 |
+| 第四段（数据层） | kept B, D, E and H in deviation on most of the remaining days (DF-36) | 出处是「大部分可判日」，分母是可判日（与第八节同一处的问题） | DF-36 | 需改写（措辞） |
+
+### 2. 核对相符的数字
+
+注入与检测器（第二段与表 tab:injections）：十二行全部与召回表逐格相符——点通道尖峰 52、35、9 秒，阶跃 38 秒，气体阶跃 60 秒，爬坡结束跳回 60 秒，四段爬坡区间内无离群；上下文尖峰仅四倍一段（429 秒，1/1），阶跃一倍 77.6 分钟（2/13）、两倍 458 秒与四倍 518 秒（13/13），爬坡两倍 149 分钟（22/36）、四倍 40 分钟（33/36）、一倍 0/37，卡死三段 0/13，气体阶跃 540 秒（13/13）、气体爬坡 39 分钟（33/36）；卡死第三段的点通道附带检出与跨通道不一致的解释；E 在注入日注入区间以外两个通道背景为零（上下文 0/177）。出处 `docs/m3_inject/recall/recall.md:7-28`。上下文窗口 60 轮（`M3Function.java:254`）。
+
+性能层（第三段）：默认组合置信度 0.99、鲁棒度 0.5、十分钟粒度；五十个平稳设备日确认一条，为 C 04-14（`docs/reports/m5b_offline_grid.md:142`）；十一条候选十条被持续性核对撤销；三月事件尾段八台中七台确认、六台首次确认由方差检验触发（`m5b_stage_report.md:31-33`）。
+
+开环（第五段与表 tab:openloop）：告警 8,391 个设备小时，漂移 6,068（72%），归因与范围七行逐格相同；命令 76 条（`m7_offline_report.md:79-95,99`）；注入四十四个设备小时漂移 38、质量问题 6；C 正午三十小时中漂移 15；平稳日 1,155 个告警设备小时、漂移 1,009、命令四条；三月事件 1,144 个告警设备小时、漂移 1,048、命令十一条、七台（`m7_offline_report.md:116-124`）。开头段「把两个月的大部分标为漂移」：漂移 6,068 个设备小时占比较期名义设备小时（54 天 × 24 × 8 = 10,368）的 58.5%，占全部告警的 72%。
+
+数据层（第四段）：气体自 03-14 起偏离、早于三月事件一周（DF-36）；第一条带光照触发的命令在 03-12（`m7_offline_report.md:122`）；气压与湿度偏离 246 个设备日、不进命令（`m7_offline_report.md:125`）。
