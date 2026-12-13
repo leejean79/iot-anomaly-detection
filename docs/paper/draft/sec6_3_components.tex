@@ -1,0 +1,124 @@
+% ------------------------------------------------------------------
+% Section 6.3  Component-level behaviour without adaptation
+% Draft v0.1, design session, 2026-12-13. Terminology: docs/paper/
+% terminology_en.md. Numbers: number_sources_zh.md section 2 (6.3 rows),
+% docs/m3_inject/recall/recall.md, docs/reports/m5b_stage_report.md section 3,
+% docs/reports/m7_offline_report.md sections 1-3, summary_numbers.md
+% (open-loop column). Written in the manner of the narrative review
+% (docs/paper/narrative_review_zh.md): one claim per paragraph, one table
+% per question, details in the table.
+% ------------------------------------------------------------------
+\subsection{Component-level behaviour without adaptation}
+\label{sec:components}
+
+Before the loop is closed, each component is examined on its own, with every reference
+frozen on the first week. Three questions are asked: what the two detectors see, what the two
+drift monitors report, and what the decision function makes of the whole fleet when its
+commands are issued but never executed. The answers set up the main experiment: the components
+behave as designed, and precisely because they do, a system that never adapts ends up
+labelling most of the two months as drift.
+
+\paragraph{The two detectors respond to different rates of change.}
+The injected faults and the March event together establish the division of labour between the
+detectors (Table~\ref{tab:injections}; DF-31). The point detector, which measures local density
+in a one-hour sliding window, sees abrupt change at once: the three spikes, the onset of every
+step and the fall at the end of a ramp were flagged within 9 to 60~s. It is blind to smooth
+change: none of the four ramps produced an outlier, and the two- to threefold widening of the
+intra-day gas range in March was invisible on every device but~D. The context detector, which
+compares the reconstruction error of an LSTM autoencoder over the last 60 rounds with a
+calibrated threshold, alarmed in every window of a step of two widths or more, detected the
+ramps after a delay that shortened with the slope (149~min at two widths, 40~min at four), was
+marginal at one width (2 of 13 windows for the step, none for the ramp), and did not see a
+stuck sensor. Stuck-at faults are invisible to both detectors by construction and were caught
+by the quality guard of the ingest stage; the one point-detector response during a stuck
+segment arose because the frozen channel became inconsistent with the other four, not from the
+frozen value itself. On device~E outside the injected intervals, neither detector produced a
+single alarm on the three injection days (0 of 177 context windows).
+
+\paragraph{The performance monitor confirms persistent change and nothing else.}
+The detector-performance drift monitor, an optimal-window detector over the error stream of
+the context detector, was run with its default setting (confidence 0.99, robustness 0.5,
+ten-minute granularity) over the whole period. On the fifty reference device-days it confirmed
+once (device~C, 14~April); ten of the eleven candidates it raised were withdrawn by the
+persistence check. In the tail of the March event (24--27~March) it confirmed on seven of the
+eight devices, six of them first through its variance test, which is consistent with the scale
+drift that the event superimposed on the level shift. On the fourteen injected faults it raised
+seven candidates and confirmed none, and on the midday sunlight of device~C and the evening gas
+rises it raised candidates and confirmed none. The monitor therefore reacts to a sustained
+change in the error distribution and lets short anomalies pass, which is what the decision
+matrix relies on.
+
+\paragraph{The distribution monitor sees what the detectors cannot.}
+The distribution-level monitor compares each channel's daily distribution with the frozen
+reference of the first week. Its long memory is what makes the sustained changes of
+Section~\ref{sec:dataset} visible at all: it reported the gas channel as deviating from
+14~March on, a week before the March event, and kept B, D, E and H in deviation on most of the
+remaining days (DF-36); it reported the entry of every device into the March event and their return
+towards the reference after 27~March (DF-30); and it reported the light channel of device~G as
+deviating from the start of the comparison period, so that the first command carrying a light
+trigger was issued on 12~March (DF-25). The detectors
+cannot see the gas rise because their training and threshold-calibration periods both fall
+after it. The same long memory also makes the weather visible: pressure and humidity deviated
+on 246 device-days, almost always on all devices at once, and these deviations never entered a
+command because the two channels are excluded by construction.
+
+\paragraph{Without adaptation, drift swallows everything.}
+In the open-loop run the decision function labelled $8{,}391$ device-hours over the
+comparison period, $6{,}068$ of them (72\%) as ``drift'', and issued 76 re-scaling commands
+that were never executed (Table~\ref{tab:openloop}). The effect on the annotated segments is
+uniform. The 44 device-hours of injected faults were labelled ``drift'' (38) or ``quality
+problem'' (6, the stuck-at segments caught by the guard) and never ``anomaly''. The midday
+hours of device~C received no ``site condition'' label, because fifteen of the thirty hours were
+already ``drift'', which takes precedence. The fifty reference device-days carried $1{,}155$ alert device-hours,
+$1{,}009$ of them ``drift'', and four commands. Only the March event behaved as expected, with
+eleven commands on seven devices and $1{,}048$ ``drift'' hours out of $1{,}144$. This is not a
+failure of any component: each detector and monitor reported correctly against a reference
+that had stopped being representative in mid-March. It is the condition under which the closed
+loop of Section~\ref{sec:closedloop} is evaluated.
+
+\begin{table*}[t]
+\caption{Response of the two detectors to the fourteen faults injected into device~E, with
+all references frozen. Delay is the time from the start of the fault to the first alarm.
+Context-detector windows are counted when they overlap the fault.}
+\label{tab:injections}
+\begin{tabular*}{\tblwidth}{@{}LLLLLL@{}}
+\toprule
+Fault (channel, type, magnitude) & Duration & Point detector: detected, delay & Context detector: detected, delay & Context windows alarmed & Note \\
+\midrule
+Temperature spike, 1 width & 10 s & yes, 52 s & no & 0/1 & \\
+Temperature spike, 2 widths & 20 s & yes, 35 s & no & 0/1 & \\
+Temperature spike, 4 widths & 31 s & yes, 9 s & yes, 429 s & 1/1 & \\
+Temperature step, 1 width & 2 h & yes, 38 s & yes, 78 min & 2/13 & marginal \\
+Temperature step, 2 widths & 2 h & yes, 38 s & yes, 458 s & 13/13 & \\
+Temperature step, 4 widths & 2 h & yes, 38 s & yes, 518 s & 13/13 & \\
+Temperature ramp, 1 width & 6 h & no & no & 0/37 & \\
+Temperature ramp, 2 widths & 6 h & no & yes, 149 min & 22/36 & \\
+Temperature ramp, 4 widths & 6 h & no & yes, 40 min & 33/36 & \\
+Temperature stuck-at (three episodes) & 2 h each & no, no, incidental & no & 0/13 each & caught by the quality guard \\
+Gas step, 2 widths & 2 h & yes, 60 s & yes, 540 s & 13/13 & \\
+Gas ramp, 2 widths & 6 h & no & yes, 39 min & 33/36 & \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table}[t]
+\caption{Labels assigned by the decision function in the open-loop run, in device-hours over
+the comparison period 8~March to 30~April.}
+\label{tab:openloop}
+\begin{tabular*}{\tblwidth}{@{}LRRR@{}}
+\toprule
+Label & Global & Local & Total \\
+\midrule
+``quality problem'' & 103 & 184 & 287 \\
+``distribution switch'' & 21 & 160 & 181 \\
+``drift'' & 3,317 & 2,751 & 6,068 \\
+``site condition'' & 0 & 61 & 61 \\
+``transient event'' & 1,014 & 721 & 1,735 \\
+``environmental event'' & 5 & 0 & 5 \\
+``anomaly'' & 0 & 54 & 54 \\
+\midrule
+All alerts & & & 8,391 \\
+Re-scaling commands issued (not executed) & & & 76 \\
+\bottomrule
+\end{tabular*}
+\end{table}
