@@ -1,6 +1,7 @@
 % ------------------------------------------------------------------
 % Section 6.4  The closed loop
-% Draft v0.1, design session, 2026-12-15. Terminology: docs/paper/
+% Draft v0.1, design session, 2026-12-15; table headers written in full on 2026-12-15
+% (user decision: configuration names always as full noun phrases). Terminology: docs/paper/
 % terminology_en.md. Numbers: number_sources_zh.md section 2 (6.4 rows) and
 % section 3; docs/paper/summary_numbers.md; ruling_paper_numbers_zh.md and
 % ruling_paper_scan_zh.md (writing rules for 6.4); docs/m6c/chain/
@@ -94,7 +95,7 @@ comparison period 8~March to 30~April.}
 \label{tab:closedloop}
 \begin{tabular*}{\tblwidth}{@{}LRRR@{}}
 \toprule
- & Open loop & Trailing-period & Anchored-period \\
+ & Open-loop run & Trailing-period configuration & Anchored-period configuration \\
 \midrule
 Re-scaling commands issued (simulator) & 76 (not executed) & 60 & 23 \\
 Commands cancelled before taking effect & 0 & 0 & 24 \\
@@ -120,7 +121,7 @@ configuration.}
 \label{tab:injection-labels}
 \begin{tabular*}{\tblwidth}{@{}LRRR@{}}
 \toprule
-Label & Open loop & Trailing-period & Anchored-period \\
+Label & Open-loop run & Trailing-period configuration & Anchored-period configuration \\
 \midrule
 ``anomaly'' & 0 & 12 & 2 \\
 ``drift'' & 38 & 0 & 27 \\
