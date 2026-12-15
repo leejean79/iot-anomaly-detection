@@ -1,7 +1,7 @@
 % ------------------------------------------------------------------
 % Section 6.3  Component-level behaviour without adaptation
-% Draft v0.2, design session, 2026-12-13: ten items of number_sources_zh.md
-% section 9 applied. Terminology: docs/paper/
+% Draft v0.3, design session, 2026-12-15: seven items of number_sources_zh.md
+% section 10 applied (after the ten of section 9). Terminology: docs/paper/
 % terminology_en.md. Numbers: number_sources_zh.md section 2 (6.3 rows),
 % docs/m3_inject/recall/recall.md, docs/reports/m5b_stage_report.md section 3,
 % docs/reports/m7_offline_report.md sections 1-3, summary_numbers.md
@@ -53,31 +53,37 @@ matrix relies on.
 \paragraph{The distribution monitor sees what the detectors cannot.}
 The distribution-level monitor compares each channel's daily distribution with the frozen
 reference of the first week. Its long memory is what makes the sustained changes of
-Section~\ref{sec:dataset} visible at all. It reported the gas channel as deviating from
-14~March on, a week before the March event, and kept B, D, E and H in deviation on most
-evaluable days until the end of April (DF-36); the temperature of most devices entered
-deviation between 15 and 21~March, so that when the event began on 22~March the fleet was
-already largely in deviation and the event itself added only a few new entries (the gas and
-light channels of A, the temperature of B and H, the light of F and H). Temperature recovered on
-dates that differed by device, between 30~March and 6~April. It reported the light channel of
-device~G as deviating from 11~March, and the first command carrying a light trigger was decided
-on 12~March. The detectors cannot see the gas rise by construction, because their training and
+Section~\ref{sec:dataset} visible at all. It reported the gas channel as entering a sustained deviation on
+13~March on four devices (B, C, E, G) and on 14~March on two more (D, H), more than a week
+before the March event, and it kept B, D, E and H in deviation on most evaluable days until
+the end of April (DF-36); the temperature of six devices entered deviation between 15 and
+21~March, so that when the event began on 22~March the fleet was already largely in deviation.
+On the three channels that can trigger a command the event itself added few new entries (the
+light of A, F and H, the temperature of B and H), while pressure on all eight devices and
+humidity on five entered deviation during it. Temperature recovered on dates that differed by
+device, between 30~March and 6~April. It reported the light channel of device~G as deviating
+from 11~March, and the first command carrying a light trigger was decided at the day boundary
+that closed 12~March. The detectors cannot see the gas rise by construction, because their training and
 threshold-calibration periods both fall after it. The same long memory also makes the weather
-visible: pressure and humidity deviated on 246 device-days, pressure on most of those days on
-all eight devices at once (DF-43), and these deviations never entered a command because the two
-channels are excluded by construction.
+visible: pressure deviated on 185 device-days and humidity on 61 (236 distinct device-days in
+all); the pressure deviations fall on 24 local days, on 18 of which all eight devices deviated
+together (DF-43). None of these deviations entered a command, because the two channels are
+excluded by construction.
 
 \paragraph{Without adaptation, drift swallows everything.}
 In the open-loop run the decision function labelled $8{,}391$ device-hours over the
 comparison period, $6{,}068$ of them (72\%) as ``drift'', and issued 76 re-scaling commands
-that were never executed (Table~\ref{tab:openloop}). Every row of the annotated-segment
-matrix matched the open-loop expectation written beforehand, and that is the point: matching
-the open-loop expectation means failing the closed-loop one. The 44 device-hours of injected
+that were never executed (Table~\ref{tab:openloop}). Nine of the ten rows of the
+annotated-segment matrix have a verdict in the open-loop report, and all nine matched the
+open-loop expectation (the tenth, the burst of 30~March, had no expectation to match). For six
+of them---the March event, the April episodes, device~C at midday, the evenings, the injected
+faults and the reference device-days---the open-loop result falls short of the closed-loop
+expectation written before any run, and that is the point of this subsection. The 44 device-hours of injected
 faults were labelled ``drift'' (38) or ``quality problem'' (6, the stuck-at segments caught by
 the guard) and never ``anomaly''. The midday hours of device~C received no ``site condition''
 label: fifteen of the thirty hours were already ``drift'', which takes precedence, and under the
-default threshold only three of the thirty hours carried a detection flag at all, so the rule
-never reached its count. The fifty reference device-days carried $1{,}155$ alert device-hours,
+default hourly flag ratio (at least three of the six context-detector windows of an hour) only
+three of the thirty hours carried a detection flag at all, so the rule never reached its count. The fifty reference device-days carried $1{,}155$ alert device-hours,
 $1{,}009$ of them ``drift'', and four commands. The March event received eleven commands on
 seven of the eight devices and $1{,}048$ ``drift'' hours out of $1{,}144$. None of this is a
 failure of a component: each detector and monitor reported correctly against a reference that
