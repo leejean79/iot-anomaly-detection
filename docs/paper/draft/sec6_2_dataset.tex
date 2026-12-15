@@ -13,7 +13,7 @@
 SYNERGIA was released as a benchmark for concept-drift detection~\cite{erol2023} and, to our
 knowledge, has not been used for unsupervised anomaly detection; it carries no labels of
 anomalies or of drift. We chose it because two months of its record contain, side by side, the
-situations that a drift-adaptive detector must tell apart: a fleet-wide environmental event, a
+situations that a drift-adaptive detector must tell apart: a fleet-wide event, a
 slow and sustained level change, short common-mode episodes, periodic conditions at single
 positions, and a contaminated calibration period (Figure~\ref{fig:dataset-timeline}). Every
 property stated below was measured rather than taken from the documentation, which the data
@@ -22,7 +22,7 @@ facts that only concern format and integrity (units, saturation, a copied week i
 one-hour fleet-wide gap on 30~March) are collected in Appendix~\ref{app:facts}.
 
 \paragraph{Four kinds of real change.}
-Between 22 and 27~March all eight devices underwent an environmental event: measured against
+Between 22 and 27~March all eight devices underwent a fleet-wide event: measured against
 the threshold-calibration period, the fleet median of the gas channel rose by 1 to 1.7 widths,
 humidity fell by 1.1 to 1.3 widths, temperature rose by 0.3 to 0.46 widths on four devices
 only, and the intra-day width of the gas channel expanded 2.5- to 6-fold before returning to
@@ -88,9 +88,9 @@ Segment & When and where & Nature (data fact) & Expected label and command (clos
 \midrule
 March fleet-wide event & 22--27 Mar; all devices; gas, humidity, temperature & environmental state change with scale drift (DF-30) & ``drift'', global; one re-scaling command per device at the day boundary of 23 or 24 Mar; the context detector and the performance monitor have output only from 24 Mar (B, H from 26 Mar) \\
 Gas level rise & from 14 Mar; all devices; gas & sustained positive offset from the reference period (DF-36) & signal from the point detector and the distribution monitor only; re-scaling commands at the day boundary of 15 or 16 Mar; one command per deviation episode \\
-April episodes 1--5 & 2--3, 4, 10, 14--16, 22 Apr; 7--8 devices (4 in episode 4); gas & fleet-wide air-quality episodes of 8--19 h (DF-35, DF-38) & ``environmental event''; no command (an episode persisting across a day boundary is recorded as a long-transient instance) \\
+April episodes 1--5 & 2--3, 4, 10, 14--16, 22 Apr; 7--8 devices (4 in episode 4); gas & fleet-wide air-quality episodes of 8--19 h (DF-35, DF-38) & ``fleet-wide transient''; no command (an episode persisting across a day boundary is recorded as a long-transient instance) \\
 Device C at midday & 10:00--15:00 on 17, 20, 21, 24, 25 Apr; C; light and temperature & direct sunlight on one position (DF-32) & ``site condition'' from the third occurrence (21 Apr); no command \\
-Evenings with several flags & 16:00--21:00; 155 device-hours & fleet-wide evening gas rise (DF-32) & ``environmental event'' when several devices flag together, ``anomaly'' when only a few do; no command \\
+Evenings with several flags & 16:00--21:00; 155 device-hours & fleet-wide evening gas rise (DF-32) & ``fleet-wide transient'' when several devices flag together, ``anomaly'' when only a few do; no command \\
 Light channel of device G & G; light; whole period & reference period contaminated by artificial lighting (DF-34, DF-25) & ``drift'', local; one re-scaling command to G \\
 Fourteen injected segments & E; 5, 17, 21 Apr & spikes, steps, ramps, stuck-at, gas step and ramp (Section~\ref{sec:setup}) & ``anomaly'' in each segment's hour, local; no command \\
 Reference device-days & 50 device-days & days within the reference band (rule in the text) & no command; alerts only from ``quality problem'' or sporadic ``anomaly'' \\
