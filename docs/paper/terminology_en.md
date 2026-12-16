@@ -32,8 +32,8 @@
 | 零级 / 一级 / 二级 | re-scaling / retraining / rebuilding (the three adaptation actions); in figures and tables L0 / L1 / L2 | Adaptation takes one of three actions of increasing cost: re-scaling re-estimates the scaler of a device, retraining trains a new context model on recent data, and rebuilding restarts the context detector from a fresh collection period. | 4 |
 | 命令 | an adaptation command (command) | — | 4 |
 | 零级重估窗口 | the re-estimation period | The data span on which a re-scaling command re-estimates the scaler. | 6.1 |
-| 第二批配置（生效前七天） | the trailing-period configuration（表头与正文一律写全，不省略 configuration） | In the trailing-period configuration the re-estimation period is the seven days preceding the moment the command takes effect. | 6.1 |
-| 第三批配置（锚定触发通道、最短七天、推迟、撤销） | the anchored-period configuration (the final default)（表头与正文一律写全，不省略 configuration） | In the anchored-period configuration the re-estimation period starts on the day the triggering channel entered deviation and must be at least seven days long; the command is deferred until it is, and cancelled if the deviation recovers before it takes effect. | 6.1 |
+| 第二批配置（生效前七天） | the trailing-period configuration（表头与正文一律写全，不省略 configuration；12 月 16 日起只在 6.5 作为替代方案出现，不进主线） | In the trailing-period configuration the re-estimation period is the seven days preceding the moment the command takes effect. | 6.1 |
+| 第三批配置（锚定触发通道、最短七天、推迟、撤销） | the anchored-period configuration (the final default)（表头与正文一律写全；主线中直接称 the closed loop，只在需要与替代方案区分时用全名） | In the anchored-period configuration the re-estimation period starts on the day the triggering channel entered deviation and must be at least seven days long; the command is deferred until it is, and cancelled if the deviation recovers before it takes effect. | 6.1 |
 | 开环 | open loop; the open-loop run | In the open-loop run commands are issued but not executed, so no component adapts. | 6.1 |
 | 闭环 | closed loop; the closed-loop run | In a closed-loop run commands are executed and their effect feeds back into the inputs. | 6.1 |
 | 链式离线实验 | the offline closed-loop simulator | The offline closed-loop simulator replays recorded detector outputs through the decision function and a per-device model of the scaler, executing re-scaling commands and recomputing the distribution statistics day by day. | 6.1 |
@@ -53,7 +53,7 @@
 | 质量问题 / 守卫 | "quality problem" (label); the quality guard of the ingest stage | — | 4 |
 | 丙型实例 | a reversal pair (two consecutive re-scaling commands on one channel with opposite offsets) | — | 6.4 |
 | 推迟 / 撤销 | deferral; cancellation | — | 6.1 |
-| 影子评分 | shadow scoring (diagnostic only) | — | 6.5 |
+| 影子评分 | shadow score (diagnostic only) | In the online runs each context model also scored, with no effect on the system, the stream as it would have been after the re-scaling; this diagnostic value is the shadow score. | 6.5 |
 | 冷启动 | cold start (of the context detector: a collection period before the first model) | — | 6.5 |
 | 偏离日 | a deviation day (a device-day on which the distribution monitor reports the channel as deviating) | — | 6.3 |
 | 变化点 / 进入偏离之日 | the entry day of a deviation episode | — | 6.4 |
