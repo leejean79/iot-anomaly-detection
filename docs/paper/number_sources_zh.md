@@ -137,7 +137,7 @@
 | 6.5 性能其一 | 检查点端到端中位数零点一六秒（列在一百五十倍速全量一组） | 0.158 秒出自第一批一百二十倍速八天短重放；一百五十倍速全量下实测为第二批 0.246 / 0.312 秒（最大 1.779 秒）、第三批 0.270 / 0.267 秒（最大 1.023 秒） | 分组不符（已有全量实测值可替换） → 已裁决，见 `ruling_paper_scan_zh.md` 第二节 |
 | 6.5 性能其二 | 点通道状态重建一个滑动步约三毫秒（列在一百二十倍速短重放一组） | 只在开发机的离线模拟器上测过，在线未记录（`m6a_online_report.md:40`） | 分组不符 → 已裁决，见 `ruling_paper_scan_zh.md` 第三节表第 8 行 |
 | 6.5 性能其三 | 到零级生效四十八或一百六十八小时 | 四十八小时是 1.57 版裁决第四项已更正的旧口径；链式口径（生效减进入之日零点）为 72 对 168 小时，全量口径（第一条信号起）为 48 至 96 对 120 至 191 小时，两种口径不要混写 | 口径混用 → 已裁决，见 `ruling_paper_scan_zh.md` 第三节表第 9 行 |
-| 6.5 吞吐 | 暂停五到六次、合计约三十八分钟墙钟，所以一百五十倍速已接近能持续跟上的速率 | 次数与时长相符（第二批 a 2,230 秒、b 2,325 秒，即 37 至 39 分钟）；但暂停发生在上下文模块冷启动集中训练、输出水位线保持的时段（第一次暂停在事件时间 03-25 06:43），起因是训练而不是吞吐，「接近能持续跟上的速率」这一推论没有数据支持 | 推论无出处 → 已裁决，见 `ruling_paper_scan_zh.md` 第三节表第 10 行 |
+| 6.5 吞吐 | 暂停五到六次、合计约三十八分钟墙钟，所以一百五十倍速已接近能持续跟上的速率 | 次数与时长相符（第二批 a 2,230 秒、b 2,325 秒，即 37 至 39 分钟）；但暂停发生在上下文模块冷启动集中训练、输出水位线保持的时段（第一次暂停在事件时间 03-25 06:43），起因是训练而不是吞吐，「接近能持续跟上的速率」这一推论没有数据支持 | 推论无出处 → 已裁决，见 `ruling_paper_scan_zh.md` 第三节表第 10 行；第十一节第 5 小节第 8 条更正：第二批两次运行中至少各有一次暂停不在冷启动期间（事件时间 04-17，运行 b 另有 03-30） |
 | 6.5 性能其一 | 最大检查点约一百九十兆，分算子构成待查 | 已补齐：点通道 142.1、标准化 25.3、上下文 19.3、数据层 2.5、聚合 0.5 MB（第二批 b 第 637 个检查点）；聚合算子全程最大 1.65 MB | 已补齐 → 已裁决，见 `ruling_paper_scan_zh.md` 第一节第 1 点（另见第四节「各算子峰值时刻」：这一次是只持续两个检查点的尖峰） |
 
 上表之外，计划改正后的其余数字与核对表一致。
@@ -284,13 +284,13 @@
 
 | 编号 | 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 第五段（开环） | Every row of the annotated-segment matrix matched the open-loop expectation written beforehand | 片段矩阵共十行：九行有判读，全部为「相符」（其中三行注「被漂移覆盖」，气压与湿度一行注「按构造」）；第十行「三月三十日 20:20（世界协调时）的机队级爆发」没有预期，判读为「原始数据本身缺约一小时」。另外，开环预期不是运行前写定的：它是 1.25 版裁决（2026 年 10 月 31 日）在第一版离线结果出来之后重写的；交接文档里注明「运行前写定」的是闭环预期 | `docs/reports/m7_offline_report.md:107-126`；`docs/handover/ruling_m7_offline_results_zh.md:15,51`；`docs/handover/handover_m7_decision_stage_zh.md:168` | 不符 |
-| 2 | 第五段（开环） | that is the point: matching the open-loop expectation means failing the closed-loop one | 逐行对照闭环预期：三月事件（预期八台各一条，实际十一条、七台）、四月共模时段（预期环境事件、不发命令，实际多为漂移、决定日在时段上有十四条命令）、C 正午（预期第三次起为现场条件，实际没有）、傍晚（预期环境事件，实际多为漂移）、注入（预期异常，实际漂移与质量问题）、平稳日（预期无命令，实际四条）六行不符合闭环预期。另外三行的开环结果与闭环预期的写法不矛盾：气压与湿度（闭环预期同样是只记录、不进命令，实际触发零次）；气体抬高（闭环预期在三月十五或十六日的日界发命令、回落前不再发、对照跑约每两天一条；实际 B、C、E、G 于 03-15 00:00 决定，D、H 于 03-16 00:00 决定，E 在 03-21 的第二条之前气体已于 03-19 回落，对照跑约每两天一条）；G 光照（闭环预期为局部漂移、对 G 发零级命令；实际第一条为局部、光照触发） | `handover_m7_decision_stage_zh.md:172-180`；`m7_offline_report.md:116-125`；`docs/m7/report/tables.md:96-103`；`docs/reports/m5a_offline_report.md:71`（E 气体转移） | 不符 |
-| 3 | 第四段（数据层） | the event itself added only a few new entries (the gas and light channels of A, the temperature of B and H, the light of F and H) | A 的气体在 03-22 开始时已处于偏离（03-22 当日回落、03-23 再进入），与同句「事件开始时机队已大部分在偏离」所指的是同一类通道；C 与 F 的气体同样是开始时已偏离、段内再进入（03-24、03-27），却没有列入。开始时未偏离、段内新进入的温度、气体、光照通道是 A 光照（03-22）、B 温度（03-22）、F 光照（03-22）、H 温度（03-22）、H 光照（03-26）。此外，气压在八台全部、湿度在 A、C、E、F、G 五台于段内进入偏离（F 湿度 03-23，其余 03-24）；「只新增少数」只对温度、气体、光照三个可进命令的通道成立 | `docs/reports/m5a_offline_report.md:135-177`（三月事件表），`:67`（A 气体转移） | 不符 |
-| 4 | 第四段（数据层） | the first command carrying a light trigger was decided on 12 March | 这条命令的日期为当地日 03-12，决定时刻是该日结束时的日界 03-13 00:00（当地），生效时刻 03-14 00:00；「decided on 12 March」与决定时刻差一个日界。同一体例下，气体命令写作「03-14（03-15 零点决定）」 | `docs/m7/report/tables.md:96,278`；`m7_offline_report.md:118` | 需改写 |
-| 5 | 第四段（数据层） | It reported the gas channel as deviating from 14 March on, a week before the March event | 数据层的转移清单中，B、C、E、G 的气体在当地日 03-13 进入持续的偏离段（分别到 03-30、03-19、03-19、03-16 回落；命令表注「Gas 03-13 起」），D、H 在 03-14 进入（到 03-19、04-06 回落）；E、G、H 在 03-11 另有一日即回落的进入；A、F 偏离与回落交替，最早的进入分别在 03-10 与 03-15，都是一日即回落。DF-36 的「自三月十四日起」比四台设备的转移日期晚一天。「早于三月事件一周以上」不受影响 | `m5a_offline_report.md:67-74`；`docs/m7/report/tables.md:280-283`；DF-36 | 需改写（日期归属，DF-36 措辞是否随之更正由设计会话定） |
-| 6 | 第四段（数据层） | pressure and humidity deviated on 246 device-days | 246 是按「设备、日、通道」三元组计的：气压 185、湿度 61；两通道合并后的不同设备日为 236。气压的 185 个设备日分布在 24 个当地日上，其中 18 天八台全部偏离，「pressure on most of those days on all eight devices」相符 | `m7/report_tables.py:252-253`；`docs/m7/inputs/data_days.csv`（本次重算）；DF-43 | 需改写（计数单位） |
-| 7 | 第五段（开环） | under the default threshold only three of the thirty hours carried a detection flag at all, so the rule never reached its count | 三十小时中三小时有标志（04-17、04-20、04-25 的 13 时，都是上下文通道标志）相符；「规则未达计数」也相符：K_site 默认三天，要求最近七天里同一当地小时有标志的天数不少于二，04-25 13 时之前七天（04-18 至 04-24）只有 04-20 一天。但这里的「门槛」是小时标志比例 p_ctx（默认二分之一，即六个窗口中至少三个超阈），不是第二段所说的上下文检测器的标定阈值，读者容易混同 | `m7_offline_report.md:179-190`；`handover_m7_decision_stage_zh.md:69,81` | 需改写（措辞） |
+| 1 | 第五段（开环） | Every row of the annotated-segment matrix matched the open-loop expectation written beforehand | 片段矩阵共十行：九行有判读，全部为「相符」（其中三行注「被漂移覆盖」，气压与湿度一行注「按构造」）；第十行「三月三十日 20:20（世界协调时）的机队级爆发」没有预期，判读为「原始数据本身缺约一小时」。另外，开环预期不是运行前写定的：它是 1.25 版裁决（2026 年 10 月 31 日）在第一版离线结果出来之后重写的；交接文档里注明「运行前写定」的是闭环预期 | `docs/reports/m7_offline_report.md:107-126`；`docs/handover/ruling_m7_offline_results_zh.md:15,51`；`docs/handover/handover_m7_decision_stage_zh.md:168` | 已改（0.3 版；原状态不符） |
+| 2 | 第五段（开环） | that is the point: matching the open-loop expectation means failing the closed-loop one | 逐行对照闭环预期：三月事件（预期八台各一条，实际十一条、七台）、四月共模时段（预期环境事件、不发命令，实际多为漂移、决定日在时段上有十四条命令）、C 正午（预期第三次起为现场条件，实际没有）、傍晚（预期环境事件，实际多为漂移）、注入（预期异常，实际漂移与质量问题）、平稳日（预期无命令，实际四条）六行不符合闭环预期。另外三行的开环结果与闭环预期的写法不矛盾：气压与湿度（闭环预期同样是只记录、不进命令，实际触发零次）；气体抬高（闭环预期在三月十五或十六日的日界发命令、回落前不再发、对照跑约每两天一条；实际 B、C、E、G 于 03-15 00:00 决定，D、H 于 03-16 00:00 决定，E 在 03-21 的第二条之前气体已于 03-19 回落，对照跑约每两天一条）；G 光照（闭环预期为局部漂移、对 G 发零级命令；实际第一条为局部、光照触发） | `handover_m7_decision_stage_zh.md:172-180`；`m7_offline_report.md:116-125`；`docs/m7/report/tables.md:96-103`；`docs/reports/m5a_offline_report.md:71`（E 气体转移） | 已改（0.3 版；原状态不符） |
+| 3 | 第四段（数据层） | the event itself added only a few new entries (the gas and light channels of A, the temperature of B and H, the light of F and H) | A 的气体在 03-22 开始时已处于偏离（03-22 当日回落、03-23 再进入），与同句「事件开始时机队已大部分在偏离」所指的是同一类通道；C 与 F 的气体同样是开始时已偏离、段内再进入（03-24、03-27），却没有列入。开始时未偏离、段内新进入的温度、气体、光照通道是 A 光照（03-22）、B 温度（03-22）、F 光照（03-22）、H 温度（03-22）、H 光照（03-26）。此外，气压在八台全部、湿度在 A、C、E、F、G 五台于段内进入偏离（F 湿度 03-23，其余 03-24）；「只新增少数」只对温度、气体、光照三个可进命令的通道成立 | `docs/reports/m5a_offline_report.md:135-177`（三月事件表），`:67`（A 气体转移） | 已改（0.3 版；原状态不符） |
+| 4 | 第四段（数据层） | the first command carrying a light trigger was decided on 12 March | 这条命令的日期为当地日 03-12，决定时刻是该日结束时的日界 03-13 00:00（当地），生效时刻 03-14 00:00；「decided on 12 March」与决定时刻差一个日界。同一体例下，气体命令写作「03-14（03-15 零点决定）」 | `docs/m7/report/tables.md:96,278`；`m7_offline_report.md:118` | 已改（0.3 版；原状态需改写） |
+| 5 | 第四段（数据层） | It reported the gas channel as deviating from 14 March on, a week before the March event | 数据层的转移清单中，B、C、E、G 的气体在当地日 03-13 进入持续的偏离段（分别到 03-30、03-19、03-19、03-16 回落；命令表注「Gas 03-13 起」），D、H 在 03-14 进入（到 03-19、04-06 回落）；E、G、H 在 03-11 另有一日即回落的进入；A、F 偏离与回落交替，最早的进入分别在 03-10 与 03-15，都是一日即回落。DF-36 的「自三月十四日起」比四台设备的转移日期晚一天。「早于三月事件一周以上」不受影响 | `m5a_offline_report.md:67-74`；`docs/m7/report/tables.md:280-283`；DF-36 | 已改（0.3 版；原状态需改写） |
+| 6 | 第四段（数据层） | pressure and humidity deviated on 246 device-days | 246 是按「设备、日、通道」三元组计的：气压 185、湿度 61；两通道合并后的不同设备日为 236。气压的 185 个设备日分布在 24 个当地日上，其中 18 天八台全部偏离，「pressure on most of those days on all eight devices」相符 | `m7/report_tables.py:252-253`；`docs/m7/inputs/data_days.csv`（本次重算）；DF-43 | 已改（0.3 版；原状态需改写） |
+| 7 | 第五段（开环） | under the default threshold only three of the thirty hours carried a detection flag at all, so the rule never reached its count | 三十小时中三小时有标志（04-17、04-20、04-25 的 13 时，都是上下文通道标志）相符；「规则未达计数」也相符：K_site 默认三天，要求最近七天里同一当地小时有标志的天数不少于二，04-25 13 时之前七天（04-18 至 04-24）只有 04-20 一天。但这里的「门槛」是小时标志比例 p_ctx（默认二分之一，即六个窗口中至少三个超阈），不是第二段所说的上下文检测器的标定阈值，读者容易混同 | `m7_offline_report.md:179-190`；`handover_m7_decision_stage_zh.md:69,81` | 已改（0.3 版；原状态需改写） |
 
 ### 2. 核对相符的新句子
 
@@ -308,3 +308,106 @@
 - 第九节第 2 行列出的段内新进入通道包含 A 的气体，漏了 C、F 气体的再进入以及气压、湿度；0.2 版的括号照抄了这一列举（本节第 3 条）。
 - 第九节第 3 行与第 2 小节写「第一条带光照触发的命令决定于 03-12」，03-12 是命令的日期，决定时刻是 03-13 00:00（本节第 4 条）。
 - 第九节第 2 小节把「气体自 03-14 起偏离（DF-36）」与「气压与湿度偏离 246 个设备日」列为相符，当时没有对照转移清单与计数单位（本节第 5、6 条）。
+
+## 十一、图 2 至 4 的脚本重出，以及 6.3 0.3 版、6.4 0.2 版、6.5 0.2 版、6.1 0.5 版的核对（2026 年 12 月 16 日，`main` 提交 8138092）
+
+对象：1.72 版日志所说的三张草图（`docs/paper/draft/figs/fig_timeline_loops`、`fig_april_labels`、`fig_tradeoff`），以及 1.68 至 1.72 版改动的初稿。格式同第七节。
+
+### 1. 图 2 至 4：脚本重出与草图核对
+
+脚本为 `m6c/paper_figs.py`，输出放在 `docs/paper/figs/`：三张图各一份 PDF 与 PNG，另有作图数字 `fig_numbers.md`。数据从入库的链式输出重算，口径与 `m6c/paper_numbers.py`、`m6c/chain_anchor_report.py` 相同。level0 参数文件没有入库，「已执行」取 `commands.csv` 的全部命令；按这一取法重算的延迟中位数 72 / 168 小时、七天内丙型实例 11 / 5、连带偏离日数 364 / 165，都与 `anchor_check.md` 一致，脚本每次运行时都会自动对照。
+
+| 图 | 重算的数 | 与草图的核对 | 结果 |
+| --- | --- | --- | --- |
+| 图 2（每日漂移设备小时） | 开环 54 个当地日合计 6,068，默认配置 3,677；生效命令 23 条，分布在 15 个当地日上（03-20 三条，03-30、04-05 各两条，04-06、04-19 各三条，其余各一条） | 从草图 PNG 读出两条曲线（按网格线标定纵轴，按首尾点标定横轴）：54 天 × 2 条曲线，草图线都经过脚本值 ±4 像素以内（约 ±2 个设备小时）；轴下生效标记的日期与条数逐日相同 | 相符 |
+| 图 3（四月时段归因） | 开环合计 763：漂移 613、瞬态 114、现场条件 12、分布切换 9、异常 7、fleet-wide transient 5、质量问题 3；默认配置合计 674：漂移 468、瞬态 143、fleet-wide transient 20、现场条件 19、异常 18、分布切换 3、质量问题 3 | 从草图读出各段颜色的边界，在段间白线宽度以内（约 ±3 个设备小时）与脚本值相同 | 相符 |
+| 图 4（等待时长的权衡） | trailing 对 anchored：命令 60 对 23、典型延迟 72 对 168 小时、漂移设备小时 1,355 对 3,677、七天内丙型实例 11 对 5、连带偏离日数 364 对 165 | 草图柱顶标注的十个数逐一相同 | 相符 |
+
+版面方面，脚本版改了三处，都不涉及数字：图 2 的图例移到图框上方，不再压住曲线，轴下的命令条加了条数刻度；图 3 的图例移到柱外，草图里的图例压住了右侧柱子；图 4 第五个分图的标题在草图里被截断，改为两行，横轴标签改为图下一行共用图例，写出两种配置的全称。
+
+**图注与正文中需要改写的地方。**
+
+- 图 4 的图注（6.5）写 "commands issued"。图中 anchored 一侧的 23 是已执行的命令；anchored 下决定了的命令为 23 加撤销的 24，共 47 条，trailing 的 60 条全部执行。图注应写 "re-scaling commands executed"。状态：需改写。
+- 三张图的图注仍注明 "Sketch … regenerated by script"，`\includegraphics` 指向的是 `docs/paper/draft/figs/` 下的草图。正式图在 `docs/paper/figs/`，文件名与草图相同。换用正式图时，需要设计会话改图的路径并删去图注里的草图说明。状态：待设计会话处理。
+
+### 2. 6.3 英文初稿 0.3 版的再核对
+
+第十节七处都已按核对结果改写（第十节表的状态列已更新）。改写后的新句子逐句对照了出处，全部相符：
+
+- 气体持续偏离的进入日为 B、C、E、G 03-13，D、H 03-14；温度六台在 03-15 至 03-21 进入。
+- 三个可进命令的通道在事件段内新进入的是 A、F、H 的光照与 B、H 的温度；气压八台、湿度五台在段内进入。
+- 光照命令「decided at the day boundary that closed 12 March」。
+- 气压 185、湿度 61、不同设备日 236；气压 24 个当地日中 18 日八台全偏离。
+- 九行有判读、全部相符，第十行没有预期；六行不符合运行前写定的闭环预期。
+- p_ctx 写作「at least three of the six context-detector windows of an hour」。
+
+出处见第十节各条。**本轮没有不符，6.3 可作为定稿候选。**
+
+6.2 的改动（气体抬高起点改为 13 March，环境事件标签改名为 fleet-wide transient，三月事件改称 a fleet-wide event）与 1.68、1.70 版日志一致，数字不变。
+
+### 3. 6.4 英文初稿 0.2 版的核对
+
+| 编号 | 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 问题一（三月事件） | Five devices received a re-scaling command whose re-estimation period was anchored at their entry day; for C, E and H the deviation recovered during the seven-day deferral and the command was cancelled | 这句混用了两个来源。**链式离线闭环**（本段其余数字的来源）中，命令日在 03-22 至 03-27 的零级：A（03-28 生效）、F（03-29）、B（03-30）、E（03-30，气体触发）执行；C（03-24、03-27 两条）与 H（03-25、03-27 两条）撤销。也就是六台有命令，E 没有撤销。D 与 G 的命令决定于事件之前（03-20、03-21），分别在 03-26、03-27 生效。**在线全量运行**中，五台（A、B、D、F、G）有零级，在 03-26 至 03-30 生效；C、E、H 在三月事件中没有零级，先收到的是一级。「五台」与「C、E、H」出自在线运行，「推迟期间回落而撤销」出自链式离线闭环 | `docs/m6c/chain/ding/commands.csv`、`review.csv`；`anchor_check.md`（丁档第十二（1）条）；`docs/m6c/full/full_report_tables.md:51-60` | 不符 |
+| 2 | 问题一（G 光照） | The light channel of device G … was repaired by one re-scaling command; its first command, decided on 12 March, was cancelled when the channel recovered on the next day, and the repair took effect on 27 March | 其一，「decided on 12 March」与 6.3 0.3 版的写法「the day boundary that closed 12 March」不一致（第十节第 4 条）。其二，03-27 生效的那条命令由气体触发（命令日 03-21，03-22 零点决定），光照是作为非触发通道一并重估的；默认配置下 G 没有执行过任何光照触发的命令（`anchor_check.md` 丁档第十二（3）条：「生效 无」）。在链式默认配置中，G 光照只在 03-11、03-12、03-14、03-20 四天偏离，03-21 已在原参照下回落；03-27 之后直到 04-23 都没有再偏离，而开环中 03-28、04-02 至 04-03、04-05 至 04-06、04-15 至 04-21 仍有偏离。现在的写法容易被读成「修复」来自一条光照命令 | `docs/m6c/chain/ding/commands.csv`、`data_days.csv`（本次重算）；`m5a_offline_report.md:73` | 需改写 |
+| 3 | 问题一（在线运行） | the run issued 35 commands in all, 19 re-scaling, 11 retraining and 3 rebuilding | 19 + 11 + 3 = 33，不是 35。出处写的是「命令主题 35 行；在线零级 19 条，一级切换前验证 11 次，二级 3 次」，即 11 是切换（重训）次数；35 − 19 − 3 = 13 行为一级命令。多出的两行没有逐条列出 | `docs/reports/m6c_full_replay_report_zh.md:38-39`；`docs/handover/m6c_closeout_zh.md:31` | 不符（一级的条数待核） |
+| 4 | 问题一（在线时延） | adaptation latencies for the March event, counted from the first signal of each device, were 120 to 191 h to a re-scaling command and 167 to 359 h to a retraining switch | 120 至 191 小时只有五台有（A 167.0、B 143.0、D 120.0、F 191.0、G 144.0），C、E、H 在三月事件中没有零级；一级切换 167.3 至 359.3 小时八台都有，相符 | `docs/m6c/full/full_report_tables.md:53-60` | 需改写（写明五台） |
+| 5 | 问题二（重训后的检出） | The context detector, after retraining, detected two or three of the six faults of 5 April instead of the four detected by the initial model | 措辞与成因一句按 1.62 版裁决第三节第 5 行写，相符。但这一结果出自第二批的一级补跑（变体丙，二十次中十六次两段、四次三段），当时的零级温度尺度取自 03-18 至 03-24 的 trailing 窗口，1.42 版裁决把检出下降首先归于这一尺度。本段讲的是默认配置（anchored），默认配置下没有做过同样的逐段检出核对 | `docs/reports/m6b_q12_report.md:62-63,104`；`docs/handover/ruling_m6b_q12_supp_zh.md:18`；`ruling_paper_scan_zh.md:30` | 待核（结果是否适用于默认配置） |
+| 6 | 问题三（撤销） | the 24 commands cancelled before taking effect were all decided on deviations that recovered within one to four days | 从命令日到回落日为一到四天，相符；从进入偏离之日算是两到五天（D 03-14 至 03-19，C、F 04-16 至 04-21 为五天）。需写明起点 | `docs/m6c/chain/ding/review.csv`（本次逐条重算） | 需改写（措辞） |
+| 7 | 问题三（反向对） | Within seven days of each other, pairs of consecutive re-scaling commands with opposite offsets on one channel (reversal pairs) occurred five times | 5 相符。「七天」的口径是第一条生效到第二条决定不超过七天，不是两条之间相距七天；全程（不限七天）为 9 例 | `m6c/chain_anchor_report.py`（`gap`）；`anchor_check.md` 丁档与 ding_osc 一节 | 需改写（措辞） |
+| 8 | 问题三 | that would otherwise have re-scaled a device onto a transient …; both are the residue of re-scaling onto what later turned out to be transient | 这两处是成因解释，没有计数出处：撤销的十九条在四月时段之外，没有登记为瞬态标签；反向对与连带偏离日的成因也没有逐例核对 | — | 待核（成因由设计会话判定） |
+
+**核对相符。** 以下数字都与 `docs/paper/summary_numbers.md:7` 及链式输出逐项相同：
+
+- 漂移设备小时由 6,068 降到 3,677；76 条命令变为执行 23 条、撤销 24 条；全部告警由 8,391 降到 6,617。
+- 注入的 44 个设备小时：开环漂移 38、质量问题 6；默认配置漂移 27、现场条件 6、分布切换 3、异常 2、质量问题 6。
+- 四月时段：漂移 613 对 468，瞬态 114 对 143，fleet-wide transient 5 对 20，异常 7 对 18。
+- 撤销中有十九条在四月时段之外（三月十一条、四月八条）；连带偏离日 165。
+- 性能层在 44 个注入小时上没有任何确认（两档的告警载荷都为零，本次重数）。
+- 两档的命令归因全部为漂移，所以「no command issued on an anomaly」成立。
+- 每条已执行命令的生效距进入之日零点 167 至 168 小时（167 小时是跨过夏令时切换的那几条），「a week … precedes every executed command」成立。
+
+### 4. 6.1 英文初稿 0.5 版改动部分的核对
+
+本轮改动部分没有发现不符、需改写或待核的地方。
+
+- 「about 20 s on a four-core development machine」相符（本表第四节）。
+- 默认配置的定义与丁档参数一致（`docs/reports/m6c_chain_ding_zh.md:21,109`）。
+- 「commands agree with the online job up to the first retraining」：默认配置在等值第一段在线 11 条、链式 7 条，多出的 4 条按 1.58 版收口记录属于推迟生效造成的口径问题，共有的 7 条逐条相同（`m6c_full_replay_report_zh.md:6,14,32`）。
+
+### 5. 6.5 英文初稿 0.2 版的核对
+
+| 编号 | 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 第一段（等待时长） | In the online runs the same difference appears as 57 commands against 35 | 57 与 35 是在线命令主题的全部行数，含一级与二级（第二批零级 40、一级 15、二级 2；默认配置零级 19、二级 3、其余一级）。同段离线的 60 对 23 全部是零级，口径不同；只比零级时为 40 对 19 | `docs/reports/m6b_full_replay_v2_report.md:55`；`m6c_full_replay_report_zh.md:39`；两档 `commands.csv` 的 level 列（全为 0） | 需改写（口径） |
+| 2 | 第一段 | a latency to re-scaling of 48 to 96 h against 120 to 191 h for the March event | 全量口径（距第一条信号），默认配置只有五台有这项时延；同段又有链式口径的 72 对 168 小时（距进入之日零点）。1.62 版裁决第三节第 9 行定的是两种口径各用一处、首次出现处给出定义；1.72 版把替代配置移到 6.5 之后，这一分工需设计会话重新安排 | `m6c_full_replay_report_zh.md:41`；本表第二节「6.5」第 7 行；`ruling_paper_scan_zh.md:34` | 需改写 |
+| 3 | 第一段 | the faster configuration also surfaces more of them as "anomaly" (12 of the 44 device-hours against 2), because its reference is updated before the faults arrive | 12 对 2 出自链式离线闭环，但紧接在 "In the online runs" 之后，容易被读成在线结果；成因一句没有入库的实测出处 | `docs/paper/summary_numbers.md:6-7` | 需改写（出处归属）；成因待核 |
+| 4 | 第一段 | halves the reversal pairs (11 to 5) | 11 与 5 是七天内的计数，全程为 29 与 9；正文没有写明「七天内」（图 4 已写） | `anchor_check.md:7,100` | 需改写（补「七天内」） |
+| 5 | 第二段（不跟随零级） | median over five seeds: 6.1% on device G, 1.9% on B … | 数字相符；1.62 版裁决第三节第 6 行要求注明 B 的冻结值偏乐观（命令后七天落在训练段与标定段之内），正文与注都没有 | `ruling_paper_scan_zh.md:31`；`docs/reports/m6a_offline_sim_report.md:304-334` | 需改写 |
+| 6 | 第二段（影子评分） | For the three commands of the March event the shadow score was markedly lower | 影子评分只出自 trailing-period 配置的在线运行（第二批重跑与作废的首次全量）；默认配置在线 19 条零级的在线窗口均为 0。第二批运行 a 中三月事件 03-22 至 03-24 的零级有八条带窗口：C、D、E（03-23）明显降低（0.012 对 0.001、0.225 对 0.015、0.082 对 0.000），H（03-24）0.010 对 0.001，B 0.053 对 0.047，A、F、G 两值相同 | `docs/m6b/full/full_report_tables.md:41-46`；`docs/m6c/full/full_report_tables.md:23-46`；`m6b_full_replay_v2_report.md:61` | 需改写（写明配置，改为「八条中三条」一类写法） |
+| 7 | 第三段（切换前验证） | in the 23 switches of the online runs … of the five switches that a threshold of three would have rejected, only one (device H) | 23 次是第二批重跑 13 次加作废首次全量 10 次，都属 trailing-period 配置；H 那一例（35.68 倍）出自首次全量。默认配置全量运行的 11 次验证中有 2 次会被拒绝（B 6.27、H 7.33），没有进入复算表 | `docs/m6c/recompute/recompute_table.md:1-2`；`docs/reports/m6c_switch_recompute_zh.md:12`；`m6c_full_replay_report_zh.md:40` | 需改写（写明配置与运行） |
+| 8 | 第六段与表（限速暂停） | paused five to seven times, 37 to 46 min in all, during the cold-start training when the watermark was held | 次数与时长相符。`throttle.txt` 没有每次暂停的时刻；按第二批 `wm_buffer.csv` 重算上下文模块输入与输出水位线之差（限速比较的是决策函数与标准化算子的水位线，这一差值是其中主要的一段）：超过 43,200 秒的时段，运行 a 为事件时间（世界协调时）03-24 18:22、03-25 23:52、03-26 15:02、04-17 01:05（当地 02:05）四段，运行 b 另有 03-30 00:03 一段；两次运行的最大值 44,884 秒与 45,303 秒分别等于 `throttle.txt` 记录的 max skew seen。所以每次运行至少有一次暂停不在冷启动期间。第三批没有这份采样。本条同时更正本表第六节第 2 小节「6.5 吞吐」一行（已加注）与 1.62 版裁决第三节第 10 行的依据：那里「暂停发生在冷启动期间」的说法，出自我只看了第一次暂停 | `docs/m6b/full/{a,b}/throttle.txt`、`wm_buffer.csv`（本次重算） | 需改写 |
+| 9 | 表（Typical checkpoint） | median after 1 April: 61 MB | 全程中位数 61.2 至 61.4 MB；第 650 个检查点（约 04-01）之后为 61.7 至 62.1 MB；口径与数值二者取一 | `docs/paper/ckpt_breakdown.md:5,24,43,62` | 需改写 |
+| 10 | 第六段（最大检查点） | the watermark paused for two minutes | 停住的是上下文模块的输入水位线，约两分钟墙钟 | 本表第四节「各算子峰值时刻」表第 1 行 | 需改写（措辞） |
+| 11 | 表（Retraining） | 22--406 s (anchored-period configuration) | 1.62 版裁决第三节第 7 行要求表注说明 22.3 秒的下限与训练集长度随锚定而变，表注没有 | `ruling_paper_scan_zh.md:32` | 需改写 |
+
+**核对相符。**
+
+- 第一段：60 对 23、72 对 168 小时、1,355 对 3,677、364 对 165；24 条撤销都在命令日后一到四天内回落；「没有考察中间点」也相符，闭环只跑了甲、乙、丙、丁与振荡规则一档，乙、丙不改变生效时刻。
+- 第二段：五个种子的中位数，以及一天窗口在两个种子上为 76% 至 89%，相符（DF-40）；D 03-23 的 0.225 对 0.015 相符；「位置平移之逆」与 DF-44 一致。
+- 第三段：跨事件窗口 0.556 至 0.825、事件后窗口 0.072 至 0.086 相符；比值最高 9.8 相符（在线 9.75、离线 9.80）；五例中只有 H 变差两倍以上，相符。
+- 第四段：分母收窄 2.8 到 12 倍相符（DF-39）；气压偏离 185 个设备日相符（DF-43）。
+- 第五段：首次全量重放因六条迟到命令作废，相符；暂停期间发送保活记录，相符。
+- 性能部分：
+  - 典型构成：标准化 25、上下文 19 至 20、点通道 15.4、数据层 1.5、聚合 1 MB。
+  - 各算子峰值：上下文 52.5、标准化 43.9、聚合 1.65 至 1.66 MB。
+  - 最大检查点 190.4 MB，其中点通道 142.1 MB。
+  - 检查点时长：中位数 0.246 至 0.312 秒，最大 1.779 秒。
+  - 每次运行 1,223 至 1,244 个检查点，全部 COMPLETED。
+  - 重训 95.4 至 261.7 秒与 22.3 至 405.9 秒；重建 351.8 至 774.2 秒；十六天收集期。
+  - 排空 9.9 至 16.6 秒。
+  - 墙钟 10 小时 08 分至 10 小时 17 分；每秒 110 至 114 轮；实时速率 0.76 轮。
+  - 暂停 2,230、2,325、2,765、2,685 秒。
+  - 第二组的日节拍 1.48 与 4.46 毫秒、零级执行 23.0 至 29.4 毫秒、日界 2.1 与 4.7 毫秒，以及第三组的事件时间粒度。
+  - 以上与本表第四节及各报告相符。
