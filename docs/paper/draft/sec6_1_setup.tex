@@ -53,7 +53,7 @@ recomputed training instances (4.8\% in the remaining one).
 \paragraph{Platforms and configurations.}
 Ablations and parameter sweeps use an \emph{offline closed-loop simulator}, which replays the
 recorded detector outputs through the decision function and a per-device model of the scaler
-and covers the two months in \todo{about half a minute}; its commands agree with the online
+and covers the two months in about 20~s on a four-core development machine; its commands agree with the online
 job up to the first retraining. Each configuration is confirmed by an \emph{online run} of the
 full job. Three configurations recur. In the \emph{open-loop} run, commands are issued but not
 executed. In the two closed-loop configurations commands are executed; they differ only in
