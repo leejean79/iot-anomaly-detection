@@ -1,0 +1,84 @@
+% main.tex — Elsevier CAS 双栏模板（cas-dc）的外壳。本文件位于 docs/paper/，
+% 图在 docs/paper/figs/（\graphicspath），各节初稿在 docs/paper/draft/（\input）。
+% 在 Overleaf 里以 docs/paper 为项目根目录上传即可。带 % TODO 的行待填。
+\documentclass[a4paper,fleqn]{cas-dc}
+
+% 数字制参考文献（论文计划第二版第一节第 2 条）
+\usepackage[numbers]{natbib}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\graphicspath{{figs/}}
+
+% 初稿里的"待核"占位；定稿前删除本行及所有 \todo
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Drift-adaptive streaming anomaly detection on SYNERGIA}   % TODO 短题
+\shortauthors{L. Li et al.}                                             % TODO
+
+\title[mode = title]{TODO full title}
+
+\author[1]{TODO author}[orcid=0000-0000-0000-0000]
+\cormark[1]
+\ead{todo@xit.edu.cn}
+\credit{Conceptualization, Methodology, Software, Writing -- original draft}
+\affiliation[1]{organization={School of Artificial Intelligence, Xiamen Institute of Technology},
+  city={Xiamen}, country={China}}
+\cortext[cor1]{Corresponding author}
+
+\begin{abstract}
+TODO (不超过二百五十词；不要留模板里的 \nocite{*})
+\end{abstract}
+
+\begin{highlights}
+\item TODO（三到五条，每条不超过八十五个字符）
+\end{highlights}
+
+\begin{keywords}
+Internet of Things \sep anomaly detection \sep concept drift \sep stream processing \sep Apache Flink
+\end{keywords}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+TODO
+
+\section{Related work}\label{sec:related}
+TODO
+
+\section{System architecture}\label{sec:architecture}
+TODO
+
+\section{Evaluation methodology}\label{sec:methodology}
+TODO
+
+% ---- 第六章：两个片段文件自带 \section{Dataset and experiments} 与各自的 \subsection ----
+\input{draft/sec6_1_setup}
+\input{draft/sec6_2_dataset}
+\input{draft/sec6_3_components}
+\input{draft/sec6_4_closed_loop}
+\input{draft/sec6_5_compromises}
+
+\section{Findings and protocol revisions}\label{sec:findings}
+TODO
+
+\section{Discussion}\label{sec:discussion}
+TODO
+
+\section{Conclusion}\label{sec:conclusion}
+TODO
+
+\appendix
+\section{Default parameters}\label{app:params}
+\begin{table}[h]\caption{TODO}\label{tab:params}\end{table}
+
+\input{draft/appB_data_facts}
+
+\bibliographystyle{cas-model1-num-names}
+\bibliography{references}   % Zotero 导出的 references.bib，引用键 erol2023
+\end{document}
