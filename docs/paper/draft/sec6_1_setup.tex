@@ -1,6 +1,7 @@
 % ------------------------------------------------------------------
 % Section 6.1  Experimental setup
-% Draft v0.4, design session, 2026-12-13: condensed after the narrative review
+% Draft v0.5, design session, 2026-12-16 (one closed-loop configuration in the
+% main line, user decision of 2026-12-16); v0.4, 2026-12-13: condensed after the narrative review
 % of published Internet of Things articles (docs/paper/narrative_review_zh.md).
 % Terminology: docs/paper/terminology_en.md. Numbers: docs/paper/
 % number_sources_zh.md, section 7. Details moved to Appendix A (tab:params)
@@ -55,11 +56,12 @@ Ablations and parameter sweeps use an \emph{offline closed-loop simulator}, whic
 recorded detector outputs through the decision function and a per-device model of the scaler
 and covers the two months in about 20~s on a four-core development machine; its commands agree with the online
 job up to the first retraining. Each configuration is confirmed by an \emph{online run} of the
-full job. Three configurations recur. In the \emph{open-loop} run, commands are issued but not
-executed. In the two closed-loop configurations commands are executed; they differ only in
-the \emph{re-estimation period} used by a re-scaling command: the seven days preceding the
-command in the \emph{trailing-period configuration}, and, in the \emph{anchored-period
-configuration} (the final default), a period that starts on the day the triggering channel
-entered deviation and lasts at least seven days, the command being deferred until then and
-cancelled if the deviation recovers first. All other parameters are identical
-(Table~\ref{tab:params}).
+full job. Two runs recur in the tables. In the \emph{open-loop run}, commands are issued but
+not executed, so no component adapts. In the \emph{closed-loop run}, commands are executed
+and their effect feeds back into the inputs. The closed loop is reported in its default
+configuration, in which the \emph{re-estimation period} of a re-scaling command, the span of
+data on which the scaler is re-estimated, starts on the day the triggering channel entered
+deviation and lasts at least seven days; the command is deferred until that length is reached
+and cancelled if the deviation recovers first. We refer to it as the \emph{anchored-period
+configuration} where the alternative, examined in Section~\ref{sec:compromises}, needs to be
+distinguished. All parameters are listed in Table~\ref{tab:params}.
