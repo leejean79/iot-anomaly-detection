@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 # ============================================================================
 # m6c/paper_figs.py
-# 论文图 2、3、4 的正式图（1.72 版日志第三点：设计会话的草图入库，正式图由脚本重出）。全部从入库的链式输出重算，
+# 论文图 1 至 4 的正式图（1.72、1.73 版日志：设计会话的草图入库，正式图由脚本重出）。全部从入库的链式输出重算，
 # 口径与 m6c/paper_numbers.py、m6c/chain_anchor_report.py 相同，并把作图用的数字写成一份 Markdown，供与草图和正文核对。
 # Final figures 2-4 of the paper, regenerated from the committed chain outputs; the plotted numbers are written alongside.
 #
+#   图 1 fig_dataset_timeline：开环（参照冻结在 03-01 至 03-08）数据层日记录 docs/m6b/chain/open/data_days.csv 的 shift 列，
+#        即（当日中位数 − 参照中位数）/（参照 P90 − P10），气体与温度两个分图；细线为各台，粗线为每日八台（有值者）的中位数；
+#        有 shift 值的日子都画（标定日 03-08 除外；含不可判日，作图数字里标出）；阴影为三月事件（03-22 至 03-27 当地日）与 APRIL 五个时段，
+#        虚线为 03-13 气体抬高起点（DF-36），点划线为 03-30 当地 21 时前后的约一小时缺口（DF-37），短划线为三个注入日的首段时刻。
 #   图 2 fig_timeline_loops：比较期（03-08 至 04-30 当地日）每日「漂移」设备小时，开环（docs/m6b/chain/open）对默认配置
 #        （anchored-period，docs/m6c/chain/ding），轴下标出默认配置零级命令的生效当地日（每条一格）。
 #   图 3 fig_april_labels：四月五个共模时段（m7/report_tables.py 的 APRIL 当地小时窗口）内告警设备小时按归因的堆叠柱。
@@ -17,7 +21,7 @@
 # 1. 执行环境 / Environment: 开发机或本地 Mac，仓库根目录，python3.9+，需要 matplotlib（pip install matplotlib）。
 # 2. 调用命令 / Invocation: python3 m6c/paper_figs.py [--out-dir docs/paper/figs]
 # 3. 前置条件 / Preconditions: docs/m6b/chain/open、docs/m6c/chain/off、docs/m6c/chain/ding 三档输出已入库。
-# 4. 期望产出 / Expected output: --out-dir 下三张图各一份 PDF 与 PNG（300 dpi），以及 fig_numbers.md（作图数字）。
+# 4. 期望产出 / Expected output: --out-dir 下四张图各一份 PDF 与 PNG（300 dpi），以及 fig_numbers.md（作图数字）。
 # 5. 失败兜底 / Failure fallback: 缺少某一档时退出码 2；重算的三对数字与 anchor_check.md 不一致时退出码 3（图仍输出）。
 # ============================================================================
 import argparse
@@ -98,6 +102,69 @@ def save(fig, out_dir, name):
     plt.close(fig)
 
 
+def local_dt(ts):
+    day, hod = D.local_of(int(ts))
+    return dt.datetime.fromisoformat(day) + dt.timedelta(hours=hod, minutes=(int(ts) % 3600) // 60)
+
+
+def daily_shift(run):
+    """各台各日的 shift 与可判标志 / per device-day shift and evaluability for gas and temperature."""
+    out = collections.defaultdict(dict)
+    for (dev, day, ch), r in run.days.items():
+        if ch in ("Gas", "Temperature") and r["shift"] != "" and r["reason"] != "标定日" and day <= "2022-04-30":
+            out[ch][(dev, day)] = (float(r["shift"]), r["evaluable"] == "1")
+    return out
+
+
+def fleet_median(vals, devs, days):
+    med = []
+    for d in days:
+        xs = sorted(vals[(v, d)][0] for v in devs if (v, d) in vals)
+        n = len(xs)
+        med.append(None if n == 0 else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2))
+    return med
+
+
+def fig_dataset(out_dir, sh, inj):
+    days = [d for d in comparison_days() if any(k[1] == d for k in sh["Gas"])]
+    devs = sorted({k[0] for k in sh["Gas"]})
+    x = [dt.datetime.fromisoformat(d) for d in days]
+    fig, axs = plt.subplots(2, 1, figsize=(7.2, 4.6), sharex=True, gridspec_kw=dict(hspace=0.12))
+    bands = [("2022-03-22 00", "2022-03-28 00")] + [(lo, hi) for _, lo, hi, _ in APRIL]
+    for ax, ch, name in zip(axs, ("Gas", "Temperature"), ("Gas", "Temperature")):
+        for lo, hi in bands:
+            a = dt.datetime.strptime(lo, "%Y-%m-%d %H")
+            b = dt.datetime.strptime(hi, "%Y-%m-%d %H") + dt.timedelta(hours=1 if hi != "2022-03-28 00" else 0)
+            ax.axvspan(a, b, color="#f2c14e", alpha=0.25, lw=0)
+        for v in devs:
+            ys = [sh[ch][(v, d)][0] if (v, d) in sh[ch] else float("nan") for d in days]
+            ax.plot(x, ys, color=GREY, lw=0.7)
+        med = fleet_median(sh[ch], devs, days)
+        ax.plot(x, [float("nan") if m is None else m for m in med], color=BLUE, lw=1.8,
+                label="fleet median" if ch == "Gas" else None)
+        ax.axhline(0, color="#444444", lw=0.6)
+        ax.axvline(dt.datetime(2022, 3, 13), color="#555555", lw=0.8, ls=":")
+        ax.axvline(dt.datetime(2022, 3, 30, 21, 20), color="#3d7a3d", lw=0.8, ls="-.")
+        for t in inj:
+            ax.axvline(t, color=RED, lw=0.8, ls="--")
+        ax.set_ylabel("%s shift\n(reference-period widths)" % name)
+        ax.grid(axis="y", lw=0.4, color="#e3e3e3")
+    axs[0].legend(loc="upper right")
+    top = axs[0].get_ylim()[1]
+    axs[0].text(dt.datetime(2022, 3, 13, 6), top * 0.93, "gas rise\n(13 Mar)", fontsize=6.5, va="top")
+    axs[0].text(dt.datetime(2022, 3, 22, 6), top * 0.93, "March\nevent", fontsize=6.5, va="top")
+    axs[0].text(dt.datetime(2022, 4, 2, 15), top * 0.93, "April\nepisodes", fontsize=6.5, va="top")
+    bot = axs[1].get_ylim()[0]
+    axs[1].text(dt.datetime(2022, 3, 30, 23), bot + 0.05, "30 Mar gap", fontsize=6.5, color="#3d7a3d")
+    for t in inj:
+        axs[1].text(t + dt.timedelta(hours=8), bot + 0.05, "injection", fontsize=6.5, color=RED, rotation=90, va="bottom")
+    axs[1].xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.TU))
+    axs[1].xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
+    axs[1].set_xlim(x[0] - dt.timedelta(days=0.6), x[-1] + dt.timedelta(days=0.6))
+    save(fig, out_dir, "fig_dataset_timeline")
+    return days, devs
+
+
 def fig_timeline(out_dir, open_, ding, eff):
     days = [dt.date.fromisoformat(d) for d in comparison_days()]
     fig, (ax, rug) = plt.subplots(2, 1, figsize=(7.2, 2.9), sharex=True,
@@ -176,6 +243,12 @@ def main() -> int:
     os.makedirs(a.out_dir, exist_ok=True)
     style()
 
+    # 图 1 / figure 1
+    inj_rows = CR.read("docs/m3_a4/full_fix/inject-truth.csv")
+    inj = sorted({min(int(r["start_ts"]) for r in inj_rows if D.local_of(int(r["start_ts"]))[0] == dd)
+                  for dd in {D.local_of(int(r["start_ts"]))[0] for r in inj_rows}})
+    sh = daily_shift(R["open"])
+    d1, devs1 = fig_dataset(a.out_dir, sh, [local_dt(t) for t in inj])
     # 图 2 / figure 2
     s_open, s_ding = drift_per_day(R["open"]), drift_per_day(R["ding"])
     eff = sorted(CR.lday(c["effective_at"]) for c in R["ding"].commands)
@@ -194,7 +267,16 @@ def main() -> int:
     fig_tradeoff(a.out_dir, m)
 
     # 作图数字 / plotted numbers
-    w = ["# 论文图 2、3、4 的作图数字（m6c/paper_figs.py 生成）\n\n"]
+    w = ["# 论文图 1 至 4 的作图数字（m6c/paper_figs.py 生成）\n\n"]
+    w.append("## 图 1：气体与温度的每日 shift，八台中位数（括号内为当日有值的台数；不可判日见下）\n\n"
+             "| 当地日 | 气体 | 温度 |\n| --- | --- | --- |\n")
+    mg, mt = fleet_median(sh["Gas"], devs1, d1), fleet_median(sh["Temperature"], devs1, d1)
+    for d, g, t in zip(d1, mg, mt):
+        ng = sum(1 for v in devs1 if (v, d) in sh["Gas"])
+        w.append("| %s | %.3f（%d） | %.3f |\n" % (d[5:], g, ng, t))
+    ne = sorted("%s %s" % (v, d[5:]) for (v, d), (_, ev) in sh["Gas"].items() if not ev)
+    w.append("\n画了但不可判的设备日（%d 个）：%s。注入日首段时刻（当地）：%s。\n\n"
+             % (len(ne), "、".join(ne), "、".join(local_dt(t).strftime("%m-%d %H:%M") for t in inj)))
     w.append("## 图 2：每日「漂移」设备小时与默认配置零级命令的生效日\n\n| 当地日 | 开环 | 默认配置 | 生效命令 |\n| --- | --- | --- | --- |\n")
     ec = collections.Counter(eff)
     for d, x, y in zip(comparison_days(), s_open, s_ding):
