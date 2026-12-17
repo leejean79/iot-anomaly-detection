@@ -1,6 +1,7 @@
 % ------------------------------------------------------------------
 % Section 6.5  Design compromises and what they cost
-% Draft v0.3, design session, 2026-12-16: eleven items of number_sources_zh.md
+% Draft v0.4, design session, 2026-12-17: one item of number_sources_zh.md
+% section 12.3 applied. v0.3, 2026-12-16: eleven items of number_sources_zh.md
 % section 11.5 applied; latency conventions: simulator latency (from the entry
 % day) lives here, online latency (from the first signal) lives in 6.4 only.
 % v0.2, 2026-12-16: the trailing-period configuration is
@@ -121,9 +122,12 @@ configuration and 22 to 406~s in the anchored-period configuration, off the task
 draining the job at the end took 10 to 17~s. The two months of data, about 110 to 114 rounds
 per second at this rate, were processed in 10~h~08~min to 10~h~17~min on two TaskManagers of
 5{,}120~MB; the replayer paused five to seven times, 37 to 46~min in all, because the
-event-time skew exceeded twelve hours: during the cold-start training, when the watermark of
-the context detector was held, and in each run at least once more later (around 26~March and
-17~April). No saturation test was run, so no headroom figure is claimed. The second group comes from short replays at 120 times real time: a daily tick of the
+event-time skew exceeded twelve hours. In the two runs of the trailing-period configuration,
+for which the watermarks were sampled, the pauses fell in the cold-start training of the
+context detectors (24 to 26~March, the last two devices starting output on 26~March) and once
+or twice later (17~April in both runs, 30~March in one), each time while a subtask of the
+context detector held its watermark during a retraining. No saturation test was run, so no
+headroom figure is claimed. The second group comes from short replays at 120 times real time: a daily tick of the
 decision function costs 1.5~ms at the median, executing a re-scaling command 23 to 29~ms, and a
 day boundary of the distribution monitor 2~ms. The third group is not a cost but a design
 choice: the point detector slides every minute, the context detector scores every ten minutes,
@@ -160,7 +164,7 @@ Retraining a context model & 95--262~s (trailing-period configuration); 22--406~
 Rebuilding a context model & 352--774~s & after a sixteen-day collection period \\
 Drain at end of data & 10--17~s & \\
 Wall-clock time for two months & 10~h~08~min to 10~h~17~min & 110--114 rounds/s; 0.76 rounds/s in real time \\
-Throttle pauses & 5--7 per run, 37--46~min in all & skew above 12~h during cold-start training and at least once later per run; no saturation test \\
+Throttle pauses & 5--7 per run, 37--46~min in all & skew above 12~h while a context detector held its watermark: cold start, and once or twice later per run; no saturation test \\
 Memory configuration & TaskManager 5,120~MB $\times$ 2 (peak use 4.05--4.11~GB); JobManager 3,072~MB & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Group 2: operator costs from short replays at 120 times real time}} \\

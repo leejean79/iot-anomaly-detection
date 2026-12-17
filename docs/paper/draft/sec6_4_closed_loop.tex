@@ -1,6 +1,7 @@
 % ------------------------------------------------------------------
 % Section 6.4  The closed loop
-% Draft v0.3, design session, 2026-12-16: eight items of number_sources_zh.md
+% Draft v0.4, design session, 2026-12-17: two items of number_sources_zh.md
+% section 12.2 applied. v0.3, 2026-12-16: eight items of number_sources_zh.md
 % section 11.3 applied; figures from docs/paper/figs (script m6c/paper_figs.py).
 % v0.2, 2026-12-16: main line reports the default
 % (anchored-period) configuration only, against the open-loop run; the
@@ -36,12 +37,14 @@ side effect of anchoring: under the default no light-triggered command was ever 
 channel deviated only on 11, 12, 14 and 20~March and had recovered under the original
 reference by 21~March), but the gas-triggered command that took effect on 27~March
 re-estimated the light scale as well, and from then until 23~April the channel did not deviate
-again, whereas in the open-loop run it still deviated on eleven days of that interval. In the
+again, whereas in the open-loop run it still deviated on ten of the evaluable days of that
+interval. In the
 online run, five devices (A, B, D, F, G) received a re-scaling command for the March event,
 120 to 191~h after their first signal; C, E and H received a retraining command first. The
 retraining switch came 167 to 359~h after the first signal on all eight devices. The run
-issued 35 commands in all: 19 re-scaling, 13 retraining (11 of which resulted in a model
-switch) and 3 rebuilding.
+issued 35 commands in all: 19 re-scaling, 11 retraining, each of which resulted in a model
+switch, and 5 rebuilding, of which three (D, F, H) completed their sixteen-day collection
+before the end of the data.
 
 \paragraph{Does it still detect anomalies after adapting?}
 Adaptation returns the injected faults to view, but only partly, and the hourly labels
@@ -101,7 +104,7 @@ Reversal pairs within seven days & --- & 5 \\
 Deviation days on co-rescaled, non-triggering channels & --- & 165 \\
 Latency from first signal to re-scaling, March event (online; five devices) & --- & 120--191 h \\
 Latency from first signal to retraining switch, March event (online; eight devices) & --- & 167--359 h \\
-Commands in the online run (re-scaling / retraining / rebuilding) & --- & 19 / 13 / 3 \\
+Commands in the online run (re-scaling / retraining / rebuilding) & --- & 19 / 11 / 5 \\
 \bottomrule
 \end{tabular*}
 \end{table}
