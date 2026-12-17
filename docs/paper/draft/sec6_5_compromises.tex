@@ -1,6 +1,9 @@
 % ------------------------------------------------------------------
 % Section 6.5  Design compromises and what they cost
-% Draft v0.2, design session, 2026-12-16: the trailing-period configuration is
+% Draft v0.3, design session, 2026-12-16: eleven items of number_sources_zh.md
+% section 11.5 applied; latency conventions: simulator latency (from the entry
+% day) lives here, online latency (from the first signal) lives in 6.4 only.
+% v0.2, 2026-12-16: the trailing-period configuration is
 % introduced here, not in 6.4 (user decision); shadow scores defined at the point
 % of use. v0.1, 2026-12-15. Terminology: docs/paper/
 % terminology_en.md (configuration names always in full; labels in quotes).
@@ -26,12 +29,13 @@ effect, without anchoring, deferral or cancellation; everything else is identica
 the two ends of one trade-off (Figure~\ref{fig:tradeoff}). Measured in the offline closed-loop
 simulator, the trailing-period configuration issued 60 re-scaling commands with a typical
 latency of 72~h from the entry day and left $1{,}355$ device-hours labelled ``drift''; the
-anchored-period configuration issued 23 commands with a latency of 168~h and left $3{,}677$.
-In the online runs the same difference appears as 57 commands against 35, and as a latency to
-re-scaling of 48 to 96~h against 120 to 191~h for the March event. On the injected faults the
-faster configuration also surfaces more of them as ``anomaly'' (12 of the 44 device-hours
-against 2), because its reference is updated before the faults arrive. The second
-configuration halves the reversal pairs (11 to 5) and the deviation days on channels re-scaled
+anchored-period configuration issued 23 commands with a latency of 168~h and left $3{,}677$
+(the latency is counted from midnight of the entry day to the moment the command takes
+effect; the online latencies of Section~\ref{sec:closedloop} are counted from the first
+signal and are not comparable). In the online runs the same difference appears as 40
+re-scaling commands against 19. In the simulator the faster configuration also surfaces more
+of the injected faults as ``anomaly'' (12 of the 44 device-hours against 2). The second
+configuration halves the reversal pairs within seven days (11 to 5) and the deviation days on channels re-scaled
 without having triggered the command (364 to 165), and it cancels 24 commands whose trigger
 recovered within one to four days. Re-scaling fast therefore buys short ``drift'' episodes at
 the price of re-scaling onto transients and undoing it afterwards; re-scaling slowly buys fewer
@@ -45,17 +49,20 @@ A re-scaling command changes the coordinates of the scaler's output, and the con
 could either keep scoring in the coordinates it was trained in or follow the new ones. On the
 offline simulator, with the model frozen, the exceedance rate over the days after a command was
 lowest when the detector kept its training coordinates (median over five seeds: 6.1\% on
-device~G, 1.9\% on~B), rose to 24.6\% and 36.0\% when it followed a seven-day re-estimation,
+device~G and 1.9\% on~B, the latter optimistic because the seven days after B's command fall
+inside its training and threshold-calibration periods), rose to 24.6\% and 36.0\% when it
+followed a seven-day re-estimation,
 and reached 76 to 89\% on the two seeds run with a one-day re-estimation (DF-40). Following
 only the shift of position, not the scale, was slightly better than freezing on G (4.1\%) and
 much worse on B (26.7\%). We therefore bound every context model to the scaler version it was
 trained with, and the model keeps scoring in those coordinates until it is retrained. One
-exception is instructive. In the online runs each context model also scored, as a diagnostic
-with no effect on the system, the stream as it would have been after the re-scaling (a
-\emph{shadow score}). For the three commands of the March event the shadow score was markedly
-lower than the actual one (on device~D on 23~March, an exceedance rate of 0.015 against 0.225),
-that is, the detector would have done better following the re-scaling, because those commands
-were the exact inverse of a position shift. Whether to follow a command is thus a
+exception is instructive. In the online runs of the trailing-period configuration each context
+model also scored, as a diagnostic with no effect on the system, the stream as it would have
+been after the re-scaling (a \emph{shadow score}). Of the eight re-scaling commands of the
+March event for which such scores exist, three (C, D and E on 23~March) had a shadow score
+markedly lower than the actual one (on D, an exceedance rate of 0.015 against 0.225); for
+those commands the detector would have done better following the re-scaling, and they were
+the exact inverse of a position shift. Whether to follow a command is thus a
 decision per command, which the present system does not make.
 
 \paragraph{Retraining after the change point, from a cold start.}
@@ -64,12 +71,19 @@ straddled the March event, the exceedance rate of the new model on the following
 was 0.556 to 0.825 (median over five seeds); when the window started after the event, it was
 0.072 to 0.086, an order of magnitude lower. The default therefore
 places the retraining window after the change point and starts the model from scratch, at the
-cost of three more days of collection before a switch. We also examined whether a model should
-be validated before it replaces the old one, using the ratio of the new model's error on the
-old calibration segment to the old model's: in the 23 switches of the online runs this ratio
-ranged up to 9.8, but of the five switches that a threshold of three would have rejected, only
-one (device~H) was followed by an exceedance rate more than twice that of the old model. The
-ratio does not predict the quality of the switch, and the validation stays off.
+cost of three more days of collection before a switch. Retraining has a second cost: in the
+retraining experiments of the trailing-period configuration the retrained model detected two or
+three of the six faults of 5~April where the initial model had detected four (sixteen of twenty
+retrainings two, four of them three), the temperature scale having been re-estimated between
+the two models (DF-40); the same count was not repeated under the default configuration. We
+also examined whether a model should be validated before it replaces the old one, using the
+ratio of the new model's error on the old calibration segment to the old model's. In the 23
+switches of the two online runs of the trailing-period configuration this ratio ranged up to
+9.8, but of the five switches that a threshold of three would have rejected, only one (device~H,
+in the voided first run) was followed by an exceedance rate more than twice that of the old
+model; in the online run of the default configuration two of eleven switches (B at 6.3, H at
+7.3) would have been rejected and were not recomputed. The ratio does not predict the quality
+of the switch, and the validation stays off.
 
 \paragraph{Weather channels are not re-estimated.}
 Humidity and pressure vary on a time scale longer than any re-estimation period we can afford:
@@ -92,7 +106,7 @@ accelerated evaluation of a closed loop must guard against it.
 \paragraph{What the system costs.}
 Table~\ref{tab:performance} summarises the resource use and latency of the complete pipeline,
 in three groups that must not be mixed. The first group is measured on the cluster at 150 times
-real time. The typical checkpoint of the job is about 61~MB: 25~MB for the scaler with its
+real time. The median checkpoint of a run is about 61~MB: 25~MB for the scaler with its
 seven-day compact cache, 19 to 20~MB for the context detector, 15~MB for the point detector,
 1.5~MB for the distribution monitor and 1~MB for the decision function. Each operator peaks at a
 different moment: the context detector at 52.5~MB during the cold-start training, when its
@@ -100,14 +114,16 @@ watermark is held; the scaler at 43.9~MB at the end of the reference period, bef
 calibration reservoirs are released; the decision function at 1.7~MB in late April. The
 largest checkpoint of any run, 190.4~MB, was a spike confined to two consecutive checkpoints on
 31~March, when the point detector's state grew to 142~MB at the moment device~H went offline for
-115~h and the watermark paused for two minutes. Checkpoints completed in 0.25 to 0.31~s at the
+115~h and the input watermark of the context detector stood still for about two minutes of
+wall-clock time. Checkpoints completed in 0.25 to 0.31~s at the
 median and never failed. Retraining a context model took 95 to 262~s in the trailing-period
 configuration and 22 to 406~s in the anchored-period configuration, off the task thread;
 draining the job at the end took 10 to 17~s. The two months of data, about 110 to 114 rounds
 per second at this rate, were processed in 10~h~08~min to 10~h~17~min on two TaskManagers of
-5{,}120~MB; the replayer paused five to seven times, 37 to 46~min in all, during the cold-start
-training when the watermark was held. No saturation test was run, so no headroom figure is
-claimed. The second group comes from short replays at 120 times real time: a daily tick of the
+5{,}120~MB; the replayer paused five to seven times, 37 to 46~min in all, because the
+event-time skew exceeded twelve hours: during the cold-start training, when the watermark of
+the context detector was held, and in each run at least once more later (around 26~March and
+17~April). No saturation test was run, so no headroom figure is claimed. The second group comes from short replays at 120 times real time: a daily tick of the
 decision function costs 1.5~ms at the median, executing a re-scaling command 23 to 29~ms, and a
 day boundary of the distribution monitor 2~ms. The third group is not a cost but a design
 choice: the point detector slides every minute, the context detector scores every ten minutes,
@@ -118,9 +134,11 @@ of Table~\ref{tab:closedloop}. The offline simulator, finally, covers the two mo
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_tradeoff}
-\caption{The waiting-time trade-off between the two closed-loop configurations, from the
-offline simulator: commands issued, typical latency, ``drift'' device-hours, reversal pairs and
-co-rescaled deviation days. \emph{To be generated by script from the archived tables.}}
+\caption{The waiting-time trade-off between the trailing-period configuration and the
+anchored-period configuration (the default), from the offline simulator: re-scaling commands
+executed, typical latency from the entry day, ``drift'' device-hours, reversal pairs within
+seven days, and deviation days on co-rescaled channels (figure generated by script from the
+archived tables).}
 \label{fig:tradeoff}
 \end{figure}
 
@@ -134,15 +152,15 @@ event-time granularities fixed by design.}
 Quantity & Value & Note \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Group 1: measured on the cluster at 150 times real time}} \\
-Typical checkpoint (median after 1~April) & 61~MB: scaler 25, context detector 19--20, point detector 15, distribution monitor 1.5, decision function 1 & four runs agree within 1~MB \\
+Checkpoint size (median over a run) & 61~MB: scaler 25, context detector 19--20, point detector 15, distribution monitor 1.5, decision function 1 & four runs agree within 1~MB \\
 Per-operator peaks & context detector 52.5~MB (cold-start training); scaler 43.9~MB (end of reference period); decision function 1.7~MB (late April) & peaks occur at different times and do not add \\
 Largest checkpoint & 190.4~MB & two consecutive checkpoints on 31~March; point detector 142~MB at the start of H's 115-h outage \\
 Checkpoint duration, median / maximum & 0.25--0.31~s / 1.8~s & 1,223--1,244 checkpoints per run, none failed \\
-Retraining a context model & 95--262~s (trailing-period configuration); 22--406~s (anchored-period configuration) & off the task thread; old model serves meanwhile \\
+Retraining a context model & 95--262~s (trailing-period configuration); 22--406~s (anchored-period configuration) & off the task thread; old model serves meanwhile; the anchored period makes the training set vary in length, hence the wider range \\
 Rebuilding a context model & 352--774~s & after a sixteen-day collection period \\
 Drain at end of data & 10--17~s & \\
 Wall-clock time for two months & 10~h~08~min to 10~h~17~min & 110--114 rounds/s; 0.76 rounds/s in real time \\
-Throttle pauses & 5--7 per run, 37--46~min in all & during cold-start training; no saturation test \\
+Throttle pauses & 5--7 per run, 37--46~min in all & skew above 12~h during cold-start training and at least once later per run; no saturation test \\
 Memory configuration & TaskManager 5,120~MB $\times$ 2 (peak use 4.05--4.11~GB); JobManager 3,072~MB & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Group 2: operator costs from short replays at 120 times real time}} \\

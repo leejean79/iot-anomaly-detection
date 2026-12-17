@@ -1,6 +1,8 @@
 % ------------------------------------------------------------------
 % Section 6.4  The closed loop
-% Draft v0.2, design session, 2026-12-16: main line reports the default
+% Draft v0.3, design session, 2026-12-16: eight items of number_sources_zh.md
+% section 11.3 applied; figures from docs/paper/figs (script m6c/paper_figs.py).
+% v0.2, 2026-12-16: main line reports the default
 % (anchored-period) configuration only, against the open-loop run; the
 % trailing-period configuration moves to Section 6.5 (user decision of
 % 2026-12-16, superseding the three-way rule of 2026-12-03). v0.1, 2026-12-15.
@@ -23,16 +25,23 @@ reference (Table~\ref{tab:closedloop}).
 It does. The $6{,}068$ device-hours labelled ``drift'' in the open-loop run fall to $3{,}677$,
 and the 76 re-scaling commands that the open loop would have issued become 23 that are executed
 and 24 that are decided and then cancelled because their trigger recovered during the deferral
-(Figure~\ref{fig:timeline-loops}). The March event shows how. Five devices received a
-re-scaling command whose re-estimation period was anchored at their entry day; for C, E and H
-the deviation recovered during the seven-day deferral and the command was cancelled, so that
-these devices were never re-scaled onto the event. The light channel of device~G, whose scale
-had been inflated by the contaminated reference period, was repaired by one re-scaling command;
-its first command, decided on 12~March, was cancelled when the channel recovered on the next
-day, and the repair took effect on 27~March. In the online run, adaptation latencies for the
-March event, counted from the first signal of each device, were 120 to 191~h to a re-scaling
-command and 167 to 359~h to a retraining switch; the run issued 35 commands in all, 19
-re-scaling, 11 retraining and 3 rebuilding.
+(Figure~\ref{fig:timeline-loops}). The March event shows how. In the simulator, six devices
+had re-scaling commands decided during the event: those of A, B, E and F were executed, with
+re-estimation periods anchored at the entry day and taking effect between 28 and 30~March,
+while the two commands each of C and H were cancelled because the deviation recovered during
+the deferral, so that neither device was re-scaled onto the event; D and G had been re-scaled
+on commands decided just before the event (effective 26 and 27~March). The light channel of
+device~G, whose scale had been inflated by the contaminated reference period, illustrates a
+side effect of anchoring: under the default no light-triggered command was ever executed (the
+channel deviated only on 11, 12, 14 and 20~March and had recovered under the original
+reference by 21~March), but the gas-triggered command that took effect on 27~March
+re-estimated the light scale as well, and from then until 23~April the channel did not deviate
+again, whereas in the open-loop run it still deviated on eleven days of that interval. In the
+online run, five devices (A, B, D, F, G) received a re-scaling command for the March event,
+120 to 191~h after their first signal; C, E and H received a retraining command first. The
+retraining switch came 167 to 359~h after the first signal on all eight devices. The run
+issued 35 commands in all: 19 re-scaling, 13 retraining (11 of which resulted in a model
+switch) and 3 rebuilding.
 
 \paragraph{Does it still detect anomalies after adapting?}
 Adaptation returns the injected faults to view, but only partly, and the hourly labels
@@ -44,12 +53,9 @@ episodes, caught by the quality guard). The spikes, which last 10 to 31~s, are i
 hourly granularity of the labels and are visible only in the per-round output of the point
 detector, where all three were flagged (Section~\ref{sec:components}). The performance monitor
 confirmed no drift on any injected fault, so adaptation was never triggered by an anomaly. The
-context detector, after retraining, detected two or three of the six faults of 5~April instead
-of the four detected by the initial model; the cause is registered as a data fact (DF-40): a
-retrained model is bound to the scale that the scaler had at training time, and a re-scaling
-command that changes the temperature scale afterwards moves the faults in the model's input
-space. The remaining ``drift'' labels on the fault hours are the cost of the slow re-scaling
-chosen as default; Section~\ref{sec:compromises} shows what a faster alternative buys.
+remaining ``drift'' labels on the fault hours are the cost of the slow re-scaling chosen as
+default; Section~\ref{sec:compromises} shows what a faster alternative buys, and what
+retraining does to the context detector's view of the faults.
 
 \paragraph{Does it separate episodes from drift?}
 Largely, and by two mechanisms. The first is relabelling: on the five fleet-wide gas episodes of
@@ -57,12 +63,13 @@ April the ``drift'' device-hours fall from 613 in the open-loop run to 468, and 
 to ``transient event'' (114 to 143 device-hours), ``fleet-wide transient'' (5 to 20) and
 ``anomaly'' (7 to 18) (Figure~\ref{fig:april-labels}). The second is cancellation: the 24
 commands cancelled before taking effect were all decided on deviations that recovered within
-one to four days, and nineteen of them fall outside the April episodes (eleven in March, eight
-in April), that is, they were short deviations elsewhere in the record that would otherwise
-have re-scaled a device onto a transient. Within seven days of each other, pairs of consecutive
-re-scaling commands with opposite offsets on one channel (reversal pairs) occurred five times,
-and deviation days on channels that were re-scaled without having triggered the command
-numbered 165; both are the residue of re-scaling onto what later turned out to be transient.
+one to four days of the decision (two to five days of entering deviation), and nineteen of them
+fall outside the April episodes (eleven in March, eight in April): short deviations elsewhere in
+the record that the default configuration left alone. Two residual costs are measured for the
+discussion of Section~\ref{sec:compromises}: five \emph{reversal pairs}, each a re-scaling
+command followed, within seven days of taking effect, by a second command on the same channel
+with the opposite offset; and 165 deviation days on channels that were re-scaled together with
+the triggering channel without having triggered the command themselves.
 
 \paragraph{Summary.}
 Table~\ref{tab:closedloop} places the closed loop beside the open-loop run. Every measure
@@ -92,9 +99,9 @@ April episodes: ``drift'' device-hours & 613 & 468 \\
 April episodes: ``transient event'' device-hours & 114 & 143 \\
 Reversal pairs within seven days & --- & 5 \\
 Deviation days on co-rescaled, non-triggering channels & --- & 165 \\
-Latency from first signal to re-scaling, March event (online) & --- & 120--191 h \\
-Latency from first signal to retraining switch, March event (online) & --- & 167--359 h \\
-Commands in the online run (re-scaling / retraining / rebuilding) & --- & 19 / 11 / 3 \\
+Latency from first signal to re-scaling, March event (online; five devices) & --- & 120--191 h \\
+Latency from first signal to retraining switch, March event (online; eight devices) & --- & 167--359 h \\
+Commands in the online run (re-scaling / retraining / rebuilding) & --- & 19 / 13 / 3 \\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -120,8 +127,7 @@ Label & Open-loop run & Closed loop \\
 \includegraphics[width=\textwidth]{figs/fig_timeline_loops}
 \caption{Device-hours labelled ``drift'' per local day over the comparison period in the
 open-loop run and in the closed loop, with the days on which re-scaling commands took effect
-marked below the axis. \emph{Sketch drawn from the archived simulator tables; the final figure
-is regenerated by script.}}
+marked below the axis (figure generated by script from the archived simulator tables).}
 \label{fig:timeline-loops}
 \end{figure*}
 
@@ -129,7 +135,7 @@ is regenerated by script.}}
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_april_labels}
 \caption{Distribution of labels over the device-hours of the five April episodes in the
-open-loop run and in the closed loop. \emph{Sketch drawn from the archived simulator tables;
-the final figure is regenerated by script.}}
+open-loop run and in the closed loop (figure generated by script from the archived simulator
+tables).}
 \label{fig:april-labels}
 \end{figure}
