@@ -7,7 +7,7 @@
 #
 #   图 1 fig_dataset_timeline：开环（参照冻结在 03-01 至 03-08）数据层日记录 docs/m6b/chain/open/data_days.csv 的 shift 列，
 #        即（当日中位数 − 参照中位数）/（参照 P90 − P10），气体与温度两个分图；细线为各台，粗线为每日八台（有值者）的中位数；
-#        有 shift 值的日子都画（标定日 03-08 除外；含不可判日，作图数字里标出）；阴影为三月事件（03-22 至 03-27 当地日）与 APRIL 五个时段，
+#        只画可判的设备日（标定日 03-08 除外）；不可判日按 1.74 版裁决留空，曲线在该处断开，八台中位数只取当日可判者，留空清单写入作图数字；阴影为三月事件（03-22 至 03-27 当地日）与 APRIL 五个时段，
 #        虚线为 03-13 气体抬高起点（DF-36），点划线为 03-30 当地 21 时前后的约一小时缺口（DF-37），短划线为三个注入日的首段时刻。
 #   图 2 fig_timeline_loops：比较期（03-08 至 04-30 当地日）每日「漂移」设备小时，开环（docs/m6b/chain/open）对默认配置
 #        （anchored-period，docs/m6c/chain/ding），轴下标出默认配置零级命令的生效当地日（每条一格）。
@@ -108,25 +108,29 @@ def local_dt(ts):
 
 
 def daily_shift(run):
-    """各台各日的 shift 与可判标志 / per device-day shift and evaluability for gas and temperature."""
+    """各台各日的 shift，只收可判日；不可判日另记 / per device-day shift (evaluable only); unevaluable ones listed apart."""
     out = collections.defaultdict(dict)
     for (dev, day, ch), r in run.days.items():
         if ch in ("Gas", "Temperature") and r["shift"] != "" and r["reason"] != "标定日" and day <= "2022-04-30":
-            out[ch][(dev, day)] = (float(r["shift"]), r["evaluable"] == "1")
+            out["days"][day] = True
+            if r["evaluable"] == "1":
+                out[ch][(dev, day)] = float(r["shift"])
+            else:
+                out["blank_" + ch][(dev, day)] = r["reason"]
     return out
 
 
 def fleet_median(vals, devs, days):
     med = []
     for d in days:
-        xs = sorted(vals[(v, d)][0] for v in devs if (v, d) in vals)
+        xs = sorted(vals[(v, d)] for v in devs if (v, d) in vals)
         n = len(xs)
         med.append(None if n == 0 else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2))
     return med
 
 
 def fig_dataset(out_dir, sh, inj):
-    days = [d for d in comparison_days() if any(k[1] == d for k in sh["Gas"])]
+    days = [d for d in comparison_days() if d in sh["days"]]
     devs = sorted({k[0] for k in sh["Gas"]})
     x = [dt.datetime.fromisoformat(d) for d in days]
     fig, axs = plt.subplots(2, 1, figsize=(7.2, 4.6), sharex=True, gridspec_kw=dict(hspace=0.12))
@@ -137,7 +141,7 @@ def fig_dataset(out_dir, sh, inj):
             b = dt.datetime.strptime(hi, "%Y-%m-%d %H") + dt.timedelta(hours=1 if hi != "2022-03-28 00" else 0)
             ax.axvspan(a, b, color="#f2c14e", alpha=0.25, lw=0)
         for v in devs:
-            ys = [sh[ch][(v, d)][0] if (v, d) in sh[ch] else float("nan") for d in days]
+            ys = [sh[ch][(v, d)] if (v, d) in sh[ch] else float("nan") for d in days]
             ax.plot(x, ys, color=GREY, lw=0.7)
         med = fleet_median(sh[ch], devs, days)
         ax.plot(x, [float("nan") if m is None else m for m in med], color=BLUE, lw=1.8,
@@ -268,14 +272,16 @@ def main() -> int:
 
     # 作图数字 / plotted numbers
     w = ["# 论文图 1 至 4 的作图数字（m6c/paper_figs.py 生成）\n\n"]
-    w.append("## 图 1：气体与温度的每日 shift，八台中位数（括号内为当日有值的台数；不可判日见下）\n\n"
+    w.append("## 图 1：气体与温度的每日 shift，八台中位数（只取可判者，括号内为当日可判的台数；留空的设备日见下）\n\n"
              "| 当地日 | 气体 | 温度 |\n| --- | --- | --- |\n")
     mg, mt = fleet_median(sh["Gas"], devs1, d1), fleet_median(sh["Temperature"], devs1, d1)
     for d, g, t in zip(d1, mg, mt):
         ng = sum(1 for v in devs1 if (v, d) in sh["Gas"])
-        w.append("| %s | %.3f（%d） | %.3f |\n" % (d[5:], g, ng, t))
-    ne = sorted("%s %s" % (v, d[5:]) for (v, d), (_, ev) in sh["Gas"].items() if not ev)
-    w.append("\n画了但不可判的设备日（%d 个）：%s。注入日首段时刻（当地）：%s。\n\n"
+        f = lambda m: "—" if m is None else "%.3f" % m
+        w.append("| %s | %s（%d） | %s |\n" % (d[5:], f(g), ng, f(t)))
+    ne = sorted("%s %s（%s）" % (v, d[5:], why) for (v, d), why in sh["blank_Gas"].items())
+    assert sorted(sh["blank_Gas"]) == sorted(sh["blank_Temperature"])
+    w.append("\n留空的设备日（%d 个，气体与温度相同）：%s。注入日首段时刻（当地）：%s。\n\n"
              % (len(ne), "、".join(ne), "、".join(local_dt(t).strftime("%m-%d %H:%M") for t in inj)))
     w.append("## 图 2：每日「漂移」设备小时与默认配置零级命令的生效日\n\n| 当地日 | 开环 | 默认配置 | 生效命令 |\n| --- | --- | --- | --- |\n")
     ec = collections.Counter(eff)
