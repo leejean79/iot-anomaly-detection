@@ -1,0 +1,74 @@
+% ------------------------------------------------------------------
+% Section 5.2  Dataset characteristics and evaluation scenarios
+% Draft v1.0 (major revision), design session, 2026-12-18. Rewritten after
+% docs/paper/review_sec5_2026-12-17_zh.md: research difference instead of a
+% first-use claim; three challenge classes; per-device ranges, the ten-row
+% scenario matrix and the data-fact register move to Appendix B.
+% Numbers: DF-30, DF-36 (amended 13 March), DF-35, DF-32, DF-34/25/26;
+% number_sources_zh.md sections 7 and 10.
+% ------------------------------------------------------------------
+\subsection{Dataset characteristics and evaluation scenarios}
+\label{sec:dataset}
+
+Erol et al.~\cite{erol2023} examined differences between co-located sensors and responses to
+injected drift in this dataset, using a drift detector and LSTM prediction errors. We use the
+same record to ask what should happen after a change is detected, and therefore select
+scenarios that separate detector responses, system-level decisions and adaptation costs. The
+record contains three kinds of naturally occurring change that pose distinct challenges
+(Figure~\ref{fig:dataset-timeline}, Table~\ref{tab:scenarios}).
+
+\paragraph{Persistent and fleet-wide change.}
+On 13 and 14~March the gas level rose on six of the eight devices and remained high on four of them
+on most evaluable days until the end of April. The rise began inside the training period of
+the context detector, so the detector learned the raised level as normal, whereas the
+distribution monitor, whose reference is the first week, continued to report it. Between 22
+and 27~March several channels changed concurrently across the eight devices: gas readings
+showed both a shift in level (1 to 1.7 interdecile ranges) and a temporary 2.5- to 6-fold
+increase in intra-day variability. We use this episode to examine how the system responds when
+location and scale change together; because it overlaps the threshold-calibration period, it
+is not treated as an independent test of the context detector.
+
+\paragraph{Short common-mode and local periodic change.}
+In April the gas channel rose on seven or eight devices at once on five occasions, each lasting
+8 to 19~h. Separately, illuminance and temperature on one device (C) rose together around
+midday on five days, a pattern consistent with exposure to direct light at that position; the
+dataset contains no site record that would confirm the cause. These episodes test whether the
+system refrains from updating its references on changes that pass.
+
+\paragraph{Sensitivity to reference-period selection.}
+The illuminance of device~G was almost constant during the reference period (interquartile
+range 0.079 in the logarithmic domain against 4.44 over the month), so that the fixed scaler
+inflated its later readings about 56-fold. This case tests whether adaptation can repair a
+reference that was unrepresentative from the start.
+
+For each scenario the expected behaviour of the system was written down before the
+corresponding run; the full list, with the registered data facts it rests on, is given in
+Appendix~\ref{app:facts}. Since these expectations are not ground truth, they are used to check
+behaviour, not to compute accuracy; quantitative detection results rest on the injected faults.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_dataset_timeline}
+\caption{Daily median of the gas channel (top) and of temperature (bottom) for each device
+(thin lines) and across devices (thick line), as a shift from the reference period in units of
+its interdecile range. Shaded: the change of 22--27~March and the five April episodes; dotted
+line: onset of the gas rise (13~March); dash-dotted line: a one-hour gap in all devices
+(30~March); dashed lines: days with injected faults. Device-days with too few rounds to be
+evaluated are left blank.}
+\label{fig:dataset-timeline}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Evaluation scenarios drawn from the record and the behaviour each is used to examine.}
+\label{tab:scenarios}
+\begin{tabular*}{\tblwidth}{@{}LL@{}}
+\toprule
+Scenario & Examined behaviour \\
+\midrule
+Gas rise from 13 March; fleet-wide change of 22--27 March & references are updated on persistent change; location and scale change together \\
+Five common-mode gas episodes in April; midday pattern on device C & references are not updated on changes that pass \\
+Illuminance of device G in the reference period & an unrepresentative initial reference is repaired \\
+Fourteen injected faults on device E & faults remain visible before and after adaptation \\
+\bottomrule
+\end{tabular*}
+\end{table}

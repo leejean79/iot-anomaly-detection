@@ -65,3 +65,13 @@
 ## 第三节：不进论文的词
 
 批次（batch 1/2/3）、裁决、收口、交接文档、开发设计日志、甲乙丙丁档、M1 到 M7 的模块编号（架构图可用 M1–M7 作标注，正文用名称）、"链式"、"全量"、"影子驱动"、"升级格"。
+
+## 第四节：12 月 18 日大修后的更正（优先于上文）
+
+- 两种闭环配置改称 **the anchored-period policy**（默认）与 **the trailing-period policy**（对照），不再称 configuration；首次出现处（第三章）完整定义取窗、等待、撤销三项差异。
+- 实验章节是第五章；小节标题为 Experimental setup / Dataset characteristics and evaluation scenarios / Component-level detection performance / Effectiveness of closed-loop adaptation / Ablation studies and design trade-offs / Computational overhead and streaming performance。
+- 三个统计层次分开用词：fault event（事件）、fault-containing device-hour（故障小时）、adaptation command（命令）；命令的生命周期用 proposed / deferred / cancelled / executed / completed。
+- 两个平台分开用词：online（完整 Flink 作业）与 simulated / in the offline simulation（离线模拟器）；每张表注明平台。
+- drift label（标签）、confirmed drift（性能层确认）、deviation（数据层偏离）不混用；成因不写成确定事实（例如 consistent with exposure to direct light）。
+- 不用修辞性标题与总括句；不写 reproduced / replicated，除非完成了真实复核。
+- 全稿统一拼写 re-scaling。

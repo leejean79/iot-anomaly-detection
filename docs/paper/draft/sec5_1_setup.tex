@@ -1,0 +1,77 @@
+% ------------------------------------------------------------------
+% Section 5.1  Experimental setup
+% Draft v1.0 (major revision), design session, 2026-12-18. Rewritten after
+% docs/paper/review_sec5_2026-12-17_zh.md and ruling_paper_major_revision_zh.md.
+% Terminology: docs/paper/terminology_en.md. Numbers: number_sources_zh.md
+% section 7 (unchanged from v0.5). Algorithm definitions live in Section 3,
+% evaluation rules in Section 4, parameters and integrity checks in Appendix A.
+% ------------------------------------------------------------------
+\section{Experiments}
+\label{sec:experiments}
+
+This section evaluates detection, adaptation and streaming performance. It addresses four
+questions: which responses short faults, gradual changes and persistent environmental changes
+elicit from the individual components (RQ1, Section~\ref{sec:components}); whether executing
+feedback reduces persistent drift labels while keeping faults visible (RQ2,
+Section~\ref{sec:closedloop}); what the waiting policy, the binding of the model to its scaler
+and the retraining window each cost (RQ3, Section~\ref{sec:tradeoffs}); and what resources the
+closed loop requires in a stream-processing framework (RQ4, Section~\ref{sec:performance}).
+
+\subsection{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Data.}
+We use the SYNERGIA records of March and April 2022~\cite{erol2023}: eight stationary devices
+(A--H) in an office area of the University of Bristol, each reporting temperature, humidity,
+pressure, a gas (air-quality) index and illuminance about every ten seconds. The two months
+contain $4{,}005{,}039$ sampling rounds, a round being the readings of one device that share a
+timestamp; rounds are strongly correlated in time and across devices and are not treated as
+independent samples. Times are local (Europe/London).
+
+\paragraph{Periods and injected faults.}
+Table~\ref{tab:periods} gives the division of the record. Because the data carry no labels,
+fourteen faults were injected into the stream of one device (E) after calibration: on the
+temperature channel three spikes (10--31~s), three two-hour steps, three six-hour ramps and
+three two-hour stuck-at episodes; on the gas channel one step and one ramp. Step and ramp
+magnitudes are one, two and four times the interdecile range of the channel over the
+threshold-calibration period (two for gas). Exact times and magnitudes are listed in
+Appendix~\ref{app:events}.
+
+\paragraph{Runs compared and units of analysis.}
+Three runs on identical input are compared. In the \emph{open-loop} run adaptation commands
+are proposed but not executed, so every reference stays fixed. In the closed loop, commands are
+executed under the default \emph{anchored-period policy} or, in Section~\ref{sec:tradeoffs},
+under the alternative \emph{trailing-period policy}; both are defined in
+Section~\ref{sec:architecture}. Results are reported at three levels that are kept apart
+throughout: detector responses to individual fault events, hourly labels per device
+(device-hours), and adaptation commands. The matching rules between responses and events are
+those of Section~\ref{sec:methodology}. Two platforms produce the results. The \emph{online}
+results come from the complete Flink job. The \emph{simulated} results come from an offline
+simulator that replays the recorded detector outputs through the decision function and a
+model of the scaler; it reproduces the commands of the online job up to the first retraining,
+after which the online context model, and hence labels and commands, may differ. Every table
+states which platform it reports.
+
+\paragraph{Platform.}
+The job runs on Apache Flink~1.13.6 with Kafka~2.6.3 on three nodes (two TaskManagers), and
+the record is replayed at a target rate of 150 times real time under an event-time throttle.
+Repeated runs produced identical event-time decisions on the same host.
+Appendix~\ref{app:params} reports the parameters, the cross-host numerical differences and the
+integrity checks applied to each replay.
+
+\begin{table}[t]
+\caption{Division of the record (local dates, left-closed, right-open).}
+\label{tab:periods}
+\begin{tabular*}{\tblwidth}{@{}LL@{}}
+\toprule
+Interval & Use \\
+\midrule
+1--8 March & reference period: scaler and reference distributions estimated, then fixed \\
+8--17 March & training of the context detector \\
+17--24 March & calibration of its threshold (overlaps the fleet-wide change of 22--27 March) \\
+8 March--1 May & whole-stream operation: monitoring, labels and commands are counted \\
+from 24 March & context detector available (two devices from 26 March) \\
+5, 17, 21 April & injected faults on device E \\
+\bottomrule
+\end{tabular*}
+\end{table}
