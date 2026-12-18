@@ -1,0 +1,12 @@
+35M	/opt/fa-iforest/m6cshort2
+39M	/opt/fa-iforest/m6bthrottle
+49M	/opt/fa-iforest/m6cfull
+182M	/opt/fa-iforest/m6bfull
+300M	/opt/fa-iforest/mon_full.jsonl
+470M	/var/lib/docker/containers
+632M	/opt/fa-iforest/fa-iforest-flink.tar
+700M	/opt/fa-iforest/jars
+1.2G	/var/lib/docker/volumes/compose_prom-data
+2.5G	/opt/fa-iforest/m2probe
+2.8G	/var/lib/docker/volumes/d2887f29430f04bf85e245b4c993cbb935e666465af21c8c41e7eecf812f4671
+2.9G	/opt/fa-iforest/datasets

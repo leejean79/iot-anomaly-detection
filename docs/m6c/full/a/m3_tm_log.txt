@@ -1,0 +1,440 @@
+===== fa-worker1 / taskmanager-2 =====
+2026-11-27 01:30:19,043 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Training executor started: 2 thread(s) in this TaskManager, OMP_NUM_THREADS=1
+2026-11-27 02:38:02,967 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1646699424
+2026-11-27 02:38:05,469 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1646699799
+2026-11-27 02:38:06,266 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1646699923
+2026-11-27 02:42:04,107 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B excluded training window ending at round 1646735614
+2026-11-27 02:42:42,856 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1646741414
+2026-11-27 02:43:51,723 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1646751730
+2026-11-27 02:43:55,727 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1646752331
+2026-11-27 02:44:31,328 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1646757678
+2026-11-27 02:44:35,332 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1646758279
+2026-11-27 02:45:30,934 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1646766612
+2026-11-27 02:45:31,691 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1646766726
+2026-11-27 02:52:58,232 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1646833513
+2026-11-27 02:55:08,914 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1646853352
+2026-11-27 02:55:48,460 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1646859277
+2026-11-27 02:55:50,461 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1646859378
+2026-11-27 02:57:04,947 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1646870709
+2026-11-27 02:58:08,918 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1646880332
+2026-11-27 03:01:05,617 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1646906874
+2026-11-27 03:01:09,620 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1646907475
+2026-11-27 03:04:38,802 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1646938837
+2026-11-27 03:05:02,524 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1646942352
+2026-11-27 03:05:14,733 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1646944248
+2026-11-27 03:14:16,254 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1647025380
+2026-11-27 03:14:26,758 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1647026865
+2026-11-27 03:14:26,855 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1647026920
+2026-11-27 03:14:28,856 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B excluded training window ending at round 1647027307
+2026-11-27 03:16:35,678 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B excluded training window ending at round 1647049634
+2026-11-27 03:16:36,091 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1647049705
+2026-11-27 03:16:36,474 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1647049779
+2026-11-27 03:16:38,093 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1647050031
+2026-11-27 03:16:41,083 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B excluded training window ending at round 1647050466
+2026-11-27 03:23:40,797 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1647113454
+2026-11-27 03:23:41,597 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1647113549
+2026-11-27 03:23:44,900 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1647114055
+2026-11-27 03:24:29,339 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1647120670
+2026-11-27 03:25:29,200 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1647129690
+2026-11-27 03:35:18,475 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1647218094
+2026-11-27 03:35:19,231 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1647218188
+2026-11-27 03:40:12,107 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1647262125
+2026-11-27 03:40:16,011 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1647262727
+2026-11-27 03:41:25,576 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1647273124
+2026-11-27 03:42:16,137 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1647280689
+2026-11-27 03:43:13,590 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E excluded training window ending at round 1647289374
+2026-11-27 03:44:20,356 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C excluded training window ending at round 1647299349
+2026-11-27 03:44:20,758 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A excluded training window ending at round 1647299424
+2026-11-27 03:44:20,758 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B excluded training window ending at round 1647299459
+2026-11-27 05:11:59,543 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E (subtask 4) entering TRAINING: 997 train windows (11 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 05:11:59,574 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E training task 1 submitted to the executor
+2026-11-27 05:11:59,575 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device E training started on m3-train-1 after 0.0s in the executor queue (task 1, COLD_START)
+2026-11-27 05:11:59,575 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 4)
+2026-11-27 05:12:02,072 INFO  org.nd4j.nativeblas.NativeOpsHolder                          [] - Number of threads used for linear algebra: 1
+2026-11-27 05:12:02,079 INFO  org.nd4j.nativeblas.Nd4jBlas                                 [] - Number of threads used for OpenMP BLAS: 1
+2026-11-27 05:12:14,448 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C (subtask 2) entering TRAINING: 992 train windows (16 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 05:12:14,484 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C training task 1 submitted to the executor
+2026-11-27 05:12:14,484 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device C training started on m3-train-2 after 0.0s in the executor queue (task 1, COLD_START)
+2026-11-27 05:12:14,622 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 2)
+2026-11-27 05:12:14,644 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A (subtask 0) entering TRAINING: 994 train windows (14 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 05:12:14,682 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A training task 1 submitted to the executor
+2026-11-27 05:12:14,682 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 0)
+2026-11-27 05:19:23,742 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C trained: hidden=60, window=60, batch=64, 41 epochs (last improvement at epoch 21, longest plateau 2), early-stop loss=0.034432500806228866, 429.257s
+2026-11-27 05:20:30,404 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device C calibrated: median=0.1190419626713792, IQR=0.15967384827119774, threshold=2.22
+2026-11-27 05:20:30,682 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device A training started on m3-train-2 after 496.0s in the executor queue (task 1, COLD_START)
+2026-11-27 05:20:44,505 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C result collected on the task thread (queue wait 0.0s, training+calibration 496.2s); 4275 buffered rounds to drain
+2026-11-27 05:20:44,505 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C entering ONLINE
+2026-11-27 05:20:52,720 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C buffer drained in 8.2s
+2026-11-27 05:20:52,721 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 518.1s (subtask 2)
+2026-11-27 05:21:07,300 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E trained: hidden=60, window=60, batch=64, 52 epochs (last improvement at epoch 32, longest plateau 4), early-stop loss=0.037526878052398994, 547.724s
+2026-11-27 05:22:14,553 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device E calibrated: median=0.06168600659124285, IQR=0.175939312114188, threshold=2.22
+2026-11-27 05:22:29,815 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E result collected on the task thread (queue wait 0.0s, training+calibration 615.1s); 4501 buffered rounds to drain
+2026-11-27 05:22:29,815 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E entering ONLINE
+2026-11-27 05:22:37,441 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E buffer drained in 7.6s
+2026-11-27 05:22:37,441 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 637.9s (subtask 4)
+2026-11-27 05:31:37,193 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A trained: hidden=60, window=60, batch=64, 79 epochs (last improvement at epoch 59, longest plateau 13), early-stop loss=0.07058825048193978, 666.511s
+2026-11-27 05:32:28,260 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device A calibrated: median=0.27922194764082275, IQR=0.35343649992440446, threshold=2.22
+2026-11-27 05:32:45,364 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A result collected on the task thread (queue wait 496.0s, training+calibration 717.6s); 4293 buffered rounds to drain
+2026-11-27 05:32:45,364 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A entering ONLINE
+2026-11-27 05:32:49,285 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A buffer drained in 3.9s
+2026-11-27 05:32:49,285 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 1234.6s (subtask 0)
+2026-11-27 05:54:10,661 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B (subtask 1) entering TRAINING: 1003 train windows (5 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 05:54:10,674 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B training task 1 submitted to the executor
+2026-11-27 05:54:10,674 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device B training started on m3-train-1 after 0.0s in the executor queue (task 1, COLD_START)
+2026-11-27 05:54:11,052 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 1)
+2026-11-27 06:05:25,580 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B trained: hidden=60, window=60, batch=64, 80 epochs (last improvement at epoch 60, longest plateau 9), early-stop loss=0.11223446039087356, 674.906s
+2026-11-27 06:06:17,448 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device B calibrated: median=0.08161993892962559, IQR=0.11833144043269278, threshold=2.22
+2026-11-27 06:06:40,703 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B result collected on the task thread (queue wait 0.0s, training+calibration 726.8s); 4375 buffered rounds to drain
+2026-11-27 06:06:40,703 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B entering ONLINE
+2026-11-27 06:06:45,544 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B buffer drained in 4.8s
+2026-11-27 06:06:45,544 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 754.5s (subtask 1)
+2026-11-27 06:24:40,303 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E (subtask 4) entering TRAINING: 188 train windows (0 excluded by outlier sanitization), 53 early-stop windows
+2026-11-27 06:24:40,305 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E training task 2 submitted to the executor
+2026-11-27 06:24:40,305 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 4)
+2026-11-27 06:24:40,305 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device E training started on m3-train-2 after 0.0s in the executor queue (task 2, RETRAIN)
+2026-11-27 06:27:48,499 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E trained: hidden=60, window=60, batch=64, 113 epochs (last improvement at epoch 93, longest plateau 14), early-stop loss=0.08043764455342634, 188.194s
+2026-11-27 06:27:58,909 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device E calibrated: median=0.16987456492342415, IQR=0.24324841199919361, threshold=2.22
+2026-11-27 06:27:59,147 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E result collected on the task thread (queue wait 0.0s, training+calibration 198.6s); 2974 buffered rounds to drain
+2026-11-27 06:27:59,147 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E entering ONLINE
+2026-11-27 06:28:13,563 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device E buffer drained in 3.3s
+2026-11-27 06:28:13,563 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 213.3s (subtask 4)
+2026-11-27 06:43:06,926 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C (subtask 2) entering TRAINING: 185 train windows (0 excluded by outlier sanitization), 53 early-stop windows
+2026-11-27 06:43:06,928 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C training task 2 submitted to the executor
+2026-11-27 06:43:06,929 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device C training started on m3-train-1 after 0.0s in the executor queue (task 2, RETRAIN)
+2026-11-27 06:43:06,929 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 2)
+2026-11-27 06:44:07,314 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C trained: hidden=60, window=60, batch=64, 37 epochs (last improvement at epoch 17, longest plateau 0), early-stop loss=0.04731066343937609, 60.385s
+2026-11-27 06:44:17,505 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device C calibrated: median=0.19149650926721287, IQR=0.16581647652068007, threshold=2.22
+2026-11-27 06:44:17,634 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C result collected on the task thread (queue wait 0.0s, training+calibration 70.6s); 1057 buffered rounds to drain
+2026-11-27 06:44:17,634 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C entering ONLINE
+2026-11-27 06:44:38,349 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device C buffer drained in 1.4s
+2026-11-27 06:44:38,350 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 91.4s (subtask 2)
+2026-11-27 07:33:01,457 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B (subtask 1) entering TRAINING: 184 train windows (1 excluded by outlier sanitization), 53 early-stop windows
+2026-11-27 07:33:01,459 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A (subtask 0) entering TRAINING: 184 train windows (1 excluded by outlier sanitization), 53 early-stop windows
+2026-11-27 07:33:01,459 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B training task 2 submitted to the executor
+2026-11-27 07:33:01,459 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device B training started on m3-train-2 after 0.0s in the executor queue (task 2, RETRAIN)
+2026-11-27 07:33:01,461 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A training task 2 submitted to the executor
+2026-11-27 07:33:01,462 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device A training started on m3-train-1 after 0.0s in the executor queue (task 2, RETRAIN)
+2026-11-27 07:33:01,485 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 1)
+2026-11-27 07:33:01,486 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 0)
+2026-11-27 07:36:55,043 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B trained: hidden=60, window=60, batch=64, 117 epochs (last improvement at epoch 97, longest plateau 12), early-stop loss=0.05214931685212675, 233.584s
+2026-11-27 07:37:03,760 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A trained: hidden=60, window=60, batch=64, 121 epochs (last improvement at epoch 101, longest plateau 10), early-stop loss=0.027124249556915208, 242.298s
+2026-11-27 07:37:09,881 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device B calibrated: median=0.5118573522623064, IQR=1.208814799353387, threshold=2.22
+2026-11-27 07:37:10,258 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B result collected on the task thread (queue wait 0.0s, training+calibration 248.4s); 3721 buffered rounds to drain
+2026-11-27 07:37:10,258 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B entering ONLINE
+2026-11-27 07:37:16,571 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device A calibrated: median=0.616913388853503, IQR=1.0545828996486093, threshold=2.22
+2026-11-27 07:37:16,606 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A result collected on the task thread (queue wait 0.0s, training+calibration 255.1s); 3817 buffered rounds to drain
+2026-11-27 07:37:16,606 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A entering ONLINE
+2026-11-27 07:37:37,407 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A buffer drained in 5.9s
+2026-11-27 07:37:37,407 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 275.9s (subtask 0)
+2026-11-27 07:37:37,457 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B buffer drained in 6.0s
+2026-11-27 07:37:37,457 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 276.0s (subtask 1)
+2026-11-27 09:37:47,832 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A (subtask 0) entering TRAINING: 188 train windows (0 excluded by outlier sanitization), 53 early-stop windows
+2026-11-27 09:37:47,835 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A training task 3 submitted to the executor
+2026-11-27 09:37:47,835 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device A training started on m3-train-2 after 0.0s in the executor queue (task 3, RETRAIN)
+2026-11-27 09:37:48,299 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 0)
+2026-11-27 09:37:49,550 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B (subtask 1) entering TRAINING: 178 train windows (0 excluded by outlier sanitization), 51 early-stop windows
+2026-11-27 09:37:49,552 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B training task 3 submitted to the executor
+2026-11-27 09:37:49,552 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device B training started on m3-train-1 after 0.0s in the executor queue (task 3, RETRAIN)
+2026-11-27 09:37:49,573 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 1)
+2026-11-27 09:39:45,775 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B trained: hidden=60, window=60, batch=64, 59 epochs (last improvement at epoch 39, longest plateau 4), early-stop loss=0.025157088379334183, 116.223s
+2026-11-27 09:39:57,877 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device B calibrated: median=0.10894490082569869, IQR=0.06256614235415792, threshold=2.22
+2026-11-27 09:39:58,192 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B result collected on the task thread (queue wait 0.0s, training+calibration 128.3s); 1910 buffered rounds to drain
+2026-11-27 09:39:58,193 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B entering ONLINE
+2026-11-27 09:40:22,555 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B buffer drained in 3.0s
+2026-11-27 09:40:22,555 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 153.0s (subtask 1)
+2026-11-27 09:41:52,723 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A trained: hidden=60, window=60, batch=64, 133 epochs (last improvement at epoch 113, longest plateau 19), early-stop loss=0.01590863362072108, 244.888s
+2026-11-27 09:41:52,723 WARN  com.leejean.m3.M3Function                                    [] - [M3] Device A REPORT: longest plateau 19 epochs is within 5 of the patience 20
+2026-11-27 09:42:03,957 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device A calibrated: median=0.05121752468255411, IQR=0.05582955946957815, threshold=2.22
+2026-11-27 09:42:04,278 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A result collected on the task thread (queue wait 0.0s, training+calibration 256.1s); 3832 buffered rounds to drain
+2026-11-27 09:42:04,278 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A entering ONLINE
+2026-11-27 09:42:22,197 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device A buffer drained in 4.4s
+2026-11-27 09:42:22,197 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 273.9s (subtask 0)
+2026-11-27 10:43:27,422 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B excluded training window ending at round 1650813692
+2026-11-27 11:11:17,911 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B excluded training window ending at round 1651067664
+2026-11-27 11:11:21,414 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device B excluded training window ending at round 1651068268
+===== fa-worker2 / taskmanager-3 =====
+2026-11-27 01:30:19,015 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Training executor started: 2 thread(s) in this TaskManager, OMP_NUM_THREADS=1
+2026-11-27 02:38:03,354 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1646699506
+2026-11-27 02:38:04,205 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F excluded training window ending at round 1646699588
+2026-11-27 02:38:05,856 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646699871
+2026-11-27 02:40:00,916 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H excluded training window ending at round 1646717116
+2026-11-27 02:41:02,524 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646726391
+2026-11-27 02:41:26,962 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646730009
+2026-11-27 02:41:54,891 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646734258
+2026-11-27 02:41:59,195 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646734863
+2026-11-27 02:42:03,400 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646735460
+2026-11-27 02:42:15,311 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646737264
+2026-11-27 02:43:52,112 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1646751819
+2026-11-27 02:46:12,142 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646772838
+2026-11-27 02:50:12,782 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646808939
+2026-11-27 02:50:16,887 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646809541
+2026-11-27 02:50:24,894 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646810745
+2026-11-27 02:50:28,998 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646811345
+2026-11-27 02:50:40,809 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646813159
+2026-11-27 02:50:45,215 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646813760
+2026-11-27 02:50:49,219 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646814362
+2026-11-27 02:50:57,226 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646815584
+2026-11-27 02:51:01,229 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646816186
+2026-11-27 02:51:09,236 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646817389
+2026-11-27 02:51:33,158 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646821010
+2026-11-27 02:51:45,678 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646822830
+2026-11-27 02:55:46,390 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646858975
+2026-11-27 02:55:50,493 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646859576
+2026-11-27 02:57:02,858 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646870421
+2026-11-27 02:57:06,861 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646871022
+2026-11-27 02:58:10,917 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646880644
+2026-11-27 02:58:14,920 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646881246
+2026-11-27 02:59:39,109 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646893875
+2026-11-27 02:59:43,113 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646894476
+2026-11-27 02:59:47,217 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646895078
+2026-11-27 02:59:51,220 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646895680
+2026-11-27 02:59:55,224 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646896280
+2026-11-27 02:59:59,327 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646896882
+2026-11-27 03:00:03,332 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646897483
+2026-11-27 03:00:11,339 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646898686
+2026-11-27 03:00:15,259 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646899288
+2026-11-27 03:00:19,347 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646899889
+2026-11-27 03:00:27,254 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646901102
+2026-11-27 03:00:31,258 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646901704
+2026-11-27 03:00:35,261 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646902305
+2026-11-27 03:00:39,264 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646902906
+2026-11-27 03:00:43,368 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646903508
+2026-11-27 03:00:47,273 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646904109
+2026-11-27 03:00:59,783 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646905923
+2026-11-27 03:01:06,486 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1646906981
+2026-11-27 03:01:10,490 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1646907583
+2026-11-27 03:01:19,702 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646908930
+2026-11-27 03:01:31,712 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646910733
+2026-11-27 03:01:42,821 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646911936
+2026-11-27 03:01:48,425 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646913139
+2026-11-27 03:02:07,741 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646916146
+2026-11-27 03:03:27,616 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1646928024
+2026-11-27 03:03:36,419 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1646928625
+2026-11-27 03:05:14,012 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646944090
+2026-11-27 03:05:18,017 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646944691
+2026-11-27 03:07:10,045 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646961529
+2026-11-27 03:08:46,335 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646975963
+2026-11-27 03:09:02,450 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646978369
+2026-11-27 03:09:06,453 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646978970
+2026-11-27 03:09:14,561 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646980173
+2026-11-27 03:09:18,565 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646980775
+2026-11-27 03:09:22,569 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646981376
+2026-11-27 03:09:30,386 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646982579
+2026-11-27 03:09:34,490 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646983180
+2026-11-27 03:09:38,494 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646983782
+2026-11-27 03:09:46,501 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646984984
+2026-11-27 03:10:02,616 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646987390
+2026-11-27 03:10:06,419 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646987992
+2026-11-27 03:10:10,423 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646988593
+2026-11-27 03:10:34,954 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646992221
+2026-11-27 03:11:08,580 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646997116
+2026-11-27 03:11:23,190 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1646997731
+2026-11-27 03:11:37,701 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647001359
+2026-11-27 03:11:41,104 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647001969
+2026-11-27 03:14:24,432 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647026667
+2026-11-27 03:14:44,555 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647029683
+2026-11-27 03:14:48,559 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647030285
+2026-11-27 03:16:16,842 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647043523
+2026-11-27 03:16:36,158 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H excluded training window ending at round 1647049737
+2026-11-27 03:16:39,923 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1647050113
+2026-11-27 03:16:39,961 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647050128
+2026-11-27 03:16:40,724 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F excluded training window ending at round 1647050165
+2026-11-27 03:18:19,250 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647065171
+2026-11-27 03:18:23,353 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647065773
+2026-11-27 03:18:27,256 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647066374
+2026-11-27 03:18:31,360 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647066975
+2026-11-27 03:18:35,363 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647067576
+2026-11-27 03:18:40,167 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647068188
+2026-11-27 03:18:43,169 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647068789
+2026-11-27 03:18:47,273 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647069390
+2026-11-27 03:19:43,319 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647077819
+2026-11-27 03:20:11,640 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647082029
+2026-11-27 03:20:35,559 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647085636
+2026-11-27 03:20:39,662 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647086238
+2026-11-27 03:21:51,622 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647097071
+2026-11-27 03:21:55,790 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1647097627
+2026-11-27 03:21:55,826 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647097673
+2026-11-27 03:22:03,600 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1647098829
+2026-11-27 03:22:11,551 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647100077
+2026-11-27 03:22:36,078 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647103685
+2026-11-27 03:23:44,044 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647113907
+2026-11-27 03:23:56,056 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647115711
+2026-11-27 03:24:12,171 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647118117
+2026-11-27 03:24:28,086 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647120522
+2026-11-27 03:25:28,444 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647129542
+2026-11-27 03:27:08,542 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647144585
+2026-11-27 03:27:56,885 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647151811
+2026-11-27 03:28:00,788 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647152412
+2026-11-27 03:28:04,791 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647153014
+2026-11-27 03:28:08,795 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647153615
+2026-11-27 03:28:12,898 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647154216
+2026-11-27 03:28:16,802 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647154818
+2026-11-27 03:28:20,706 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647155420
+2026-11-27 03:28:36,819 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647157824
+2026-11-27 03:28:40,823 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647158427
+2026-11-27 03:28:44,826 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647159037
+2026-11-27 03:28:48,830 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647159639
+2026-11-27 03:30:21,112 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647173469
+2026-11-27 03:30:53,241 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647178280
+2026-11-27 03:31:04,833 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1647180008
+2026-11-27 03:31:05,151 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647180083
+2026-11-27 03:31:32,960 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1647184217
+2026-11-27 03:34:13,720 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647208344
+2026-11-27 03:35:17,677 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647217965
+2026-11-27 03:37:30,095 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647237822
+2026-11-27 03:37:34,098 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647238422
+2026-11-27 03:37:38,002 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647239023
+2026-11-27 03:37:42,105 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647239625
+2026-11-27 03:37:46,009 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647240226
+2026-11-27 03:37:54,116 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647241429
+2026-11-27 03:37:58,119 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647242031
+2026-11-27 03:38:02,122 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647242632
+2026-11-27 03:39:19,095 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647254067
+2026-11-27 03:39:38,412 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647257093
+2026-11-27 03:40:10,942 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647261904
+2026-11-27 03:40:37,969 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1647265996
+2026-11-27 03:40:41,974 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1647266598
+2026-11-27 03:40:46,876 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647267334
+2026-11-27 03:40:58,888 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647269158
+2026-11-27 03:41:07,296 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647270370
+2026-11-27 03:41:10,098 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1647270806
+2026-11-27 03:41:11,299 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647270972
+2026-11-27 03:41:26,013 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1647273210
+2026-11-27 03:42:59,212 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647287214
+2026-11-27 03:44:19,585 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647299261
+2026-11-27 03:44:19,986 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H excluded training window ending at round 1647299312
+2026-11-27 03:44:27,693 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1647300464
+2026-11-27 05:12:00,148 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D (subtask 3) entering TRAINING: 993 train windows (15 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 05:12:00,179 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D training task 1 submitted to the executor
+2026-11-27 05:12:00,179 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device D training started on m3-train-1 after 0.0s in the executor queue (task 1, COLD_START)
+2026-11-27 05:12:00,180 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 3)
+2026-11-27 05:12:02,709 INFO  org.nd4j.nativeblas.NativeOpsHolder                          [] - Number of threads used for linear algebra: 1
+2026-11-27 05:12:02,716 INFO  org.nd4j.nativeblas.Nd4jBlas                                 [] - Number of threads used for OpenMP BLAS: 1
+2026-11-27 05:12:14,564 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F (subtask 5) entering TRAINING: 1006 train windows (2 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 05:12:14,590 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F training task 1 submitted to the executor
+2026-11-27 05:12:14,591 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device F training started on m3-train-2 after 0.0s in the executor queue (task 1, COLD_START)
+2026-11-27 05:12:14,623 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 5)
+2026-11-27 05:12:19,494 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G (subtask 6) entering TRAINING: 878 train windows (130 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 05:12:19,527 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G training task 1 submitted to the executor
+2026-11-27 05:12:20,134 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 6)
+2026-11-27 05:20:03,899 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F trained: hidden=60, window=60, batch=64, 46 epochs (last improvement at epoch 26, longest plateau 9), early-stop loss=0.04382440661422616, 469.307s
+2026-11-27 05:21:10,380 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device F calibrated: median=0.10924167646032668, IQR=0.19999009969191528, threshold=2.22
+2026-11-27 05:21:10,808 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device G training started on m3-train-2 after 531.3s in the executor queue (task 1, COLD_START)
+2026-11-27 05:21:14,646 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F result collected on the task thread (queue wait 0.0s, training+calibration 536.2s); 4272 buffered rounds to drain
+2026-11-27 05:21:14,646 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F entering ONLINE
+2026-11-27 05:21:25,608 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F buffer drained in 11.0s
+2026-11-27 05:21:25,609 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 551.0s (subtask 5)
+2026-11-27 05:32:55,041 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D trained: hidden=60, window=60, batch=64, 126 epochs (last improvement at epoch 106, longest plateau 15), early-stop loss=0.04550920786224863, 1254.861s
+2026-11-27 05:32:55,041 WARN  com.leejean.m3.M3Function                                    [] - [M3] Device D REPORT: longest plateau 15 epochs is within 5 of the patience 20
+2026-11-27 05:32:58,924 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G trained: hidden=60, window=60, batch=64, 82 epochs (last improvement at epoch 62, longest plateau 5), early-stop loss=0.046266392714934906, 708.116s
+2026-11-27 05:34:13,492 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device D calibrated: median=0.14324502676033163, IQR=0.23733230960348256, threshold=2.22
+2026-11-27 05:34:16,369 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device G calibrated: median=0.19583762718183942, IQR=0.3110724369659814, threshold=2.22
+2026-11-27 05:34:19,669 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G result collected on the task thread (queue wait 531.3s, training+calibration 785.6s); 4223 buffered rounds to drain
+2026-11-27 05:34:19,669 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G entering ONLINE
+2026-11-27 05:34:23,707 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G buffer drained in 4.0s
+2026-11-27 05:34:23,707 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 1323.6s (subtask 6)
+2026-11-27 05:34:30,431 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D result collected on the task thread (queue wait 0.0s, training+calibration 1333.3s); 4516 buffered rounds to drain
+2026-11-27 05:34:30,431 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D entering ONLINE
+2026-11-27 05:34:34,848 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D buffer drained in 4.4s
+2026-11-27 05:34:34,848 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 1354.7s (subtask 3)
+2026-11-27 05:41:27,310 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H (subtask 7) entering TRAINING: 1005 train windows (3 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 05:41:27,324 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H training task 1 submitted to the executor
+2026-11-27 05:41:27,324 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device H training started on m3-train-1 after 0.0s in the executor queue (task 1, COLD_START)
+2026-11-27 05:41:27,324 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 7)
+2026-11-27 05:51:57,827 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H trained: hidden=60, window=60, batch=64, 74 epochs (last improvement at epoch 54, longest plateau 9), early-stop loss=0.06443336478133647, 630.503s
+2026-11-27 05:52:49,892 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device H calibrated: median=0.06525085387053384, IQR=0.1235160797885192, threshold=2.22
+2026-11-27 05:52:57,439 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H result collected on the task thread (queue wait 0.0s, training+calibration 682.6s); 4439 buffered rounds to drain
+2026-11-27 05:52:57,440 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H entering ONLINE
+2026-11-27 05:53:01,501 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H buffer drained in 4.1s
+2026-11-27 05:53:01,501 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 694.2s (subtask 7)
+2026-11-27 07:11:26,704 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G (subtask 6) entering TRAINING: 185 train windows (0 excluded by outlier sanitization), 52 early-stop windows
+2026-11-27 07:11:26,706 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G training task 2 submitted to the executor
+2026-11-27 07:11:26,706 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device G training started on m3-train-2 after 0.0s in the executor queue (task 2, RETRAIN)
+2026-11-27 07:11:27,048 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 6)
+2026-11-27 07:13:18,431 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G trained: hidden=60, window=60, batch=64, 69 epochs (last improvement at epoch 49, longest plateau 4), early-stop loss=0.039555142716421715, 111.725s
+2026-11-27 07:13:29,401 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device G calibrated: median=0.08408527866908862, IQR=0.09246619996747163, threshold=2.22
+2026-11-27 07:13:29,553 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G result collected on the task thread (queue wait 0.0s, training+calibration 122.7s); 1829 buffered rounds to drain
+2026-11-27 07:13:29,553 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G entering ONLINE
+2026-11-27 07:13:58,916 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G buffer drained in 2.2s
+2026-11-27 07:13:58,916 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 151.9s (subtask 6)
+2026-11-27 07:21:02,372 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F (subtask 5) entering TRAINING: 185 train windows (0 excluded by outlier sanitization), 53 early-stop windows
+2026-11-27 07:21:02,374 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F training task 2 submitted to the executor
+2026-11-27 07:21:02,374 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device F training started on m3-train-1 after 0.0s in the executor queue (task 2, RETRAIN)
+2026-11-27 07:21:02,374 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 5)
+2026-11-27 07:21:05,213 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D (subtask 3) entering TRAINING: 183 train windows (2 excluded by outlier sanitization), 53 early-stop windows
+2026-11-27 07:21:05,216 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D training task 2 submitted to the executor
+2026-11-27 07:21:05,216 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 3)
+2026-11-27 07:21:05,216 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device D training started on m3-train-2 after 0.0s in the executor queue (task 2, RETRAIN)
+2026-11-27 07:25:59,726 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D trained: hidden=60, window=60, batch=64, 151 epochs (last improvement at epoch 131, longest plateau 18), early-stop loss=0.0423794090634205, 294.51s
+2026-11-27 07:25:59,726 WARN  com.leejean.m3.M3Function                                    [] - [M3] Device D REPORT: longest plateau 18 epochs is within 5 of the patience 20
+2026-11-27 07:26:11,081 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device D calibrated: median=0.047750775814553, IQR=0.06475586214031231, threshold=2.22
+2026-11-27 07:26:35,229 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D result collected on the task thread (queue wait 0.0s, training+calibration 305.9s); 4300 buffered rounds to drain
+2026-11-27 07:26:35,229 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D entering ONLINE
+2026-11-27 07:26:42,030 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D buffer drained in 6.8s
+2026-11-27 07:26:42,031 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 336.8s (subtask 3)
+2026-11-27 07:27:48,301 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F trained: hidden=60, window=60, batch=64, 218 epochs (last improvement at epoch 198, longest plateau 9), early-stop loss=0.028119542236062417, 405.927s
+2026-11-27 07:27:57,852 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device F calibrated: median=0.06419093128479719, IQR=0.07555213733425709, threshold=2.22
+2026-11-27 07:28:02,533 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F result collected on the task thread (queue wait 0.0s, training+calibration 415.5s); 4344 buffered rounds to drain
+2026-11-27 07:28:02,533 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F entering ONLINE
+2026-11-27 07:28:07,616 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F buffer drained in 5.1s
+2026-11-27 07:28:07,616 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 425.2s (subtask 5)
+2026-11-27 07:42:37,471 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H (subtask 7) entering TRAINING: 34 train windows (1 excluded by outlier sanitization), 10 early-stop windows
+2026-11-27 07:42:37,472 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H training task 2 submitted to the executor
+2026-11-27 07:42:37,472 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device H training started on m3-train-2 after 0.0s in the executor queue (task 2, RETRAIN)
+2026-11-27 07:42:37,498 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 7)
+2026-11-27 07:43:01,475 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H trained: hidden=60, window=60, batch=64, 50 epochs (last improvement at epoch 30, longest plateau 12), early-stop loss=0.10646660665210572, 24.003s
+2026-11-27 07:43:03,485 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device H calibrated: median=0.4779746652237389, IQR=0.21191865558420875, threshold=2.22
+2026-11-27 07:43:03,914 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H result collected on the task thread (queue wait 0.0s, training+calibration 26.0s); 391 buffered rounds to drain
+2026-11-27 07:43:03,914 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H entering ONLINE
+2026-11-27 07:43:07,866 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H buffer drained in 0.4s
+2026-11-27 07:43:07,866 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 30.4s (subtask 7)
+2026-11-27 08:07:40,111 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1649425509
+2026-11-27 08:10:56,718 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F excluded training window ending at round 1649454986
+2026-11-27 08:17:01,545 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1649509709
+2026-11-27 08:17:05,257 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1649510311
+2026-11-27 08:38:56,648 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F excluded training window ending at round 1649707008
+2026-11-27 08:44:10,600 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D excluded training window ending at round 1649754087
+2026-11-27 08:58:37,100 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F excluded training window ending at round 1649884020
+2026-11-27 09:28:13,193 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G (subtask 6) entering TRAINING: 188 train windows (0 excluded by outlier sanitization), 53 early-stop windows
+2026-11-27 09:28:13,195 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G training task 3 submitted to the executor
+2026-11-27 09:28:13,195 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device G training started on m3-train-1 after 0.0s in the executor queue (task 3, RETRAIN)
+2026-11-27 09:28:13,195 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 6)
+2026-11-27 09:29:27,009 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G trained: hidden=60, window=60, batch=64, 45 epochs (last improvement at epoch 25, longest plateau 6), early-stop loss=0.015747958891670594, 73.814s
+2026-11-27 09:29:37,027 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device G calibrated: median=0.027518396396143084, IQR=0.02484469483205232, threshold=2.22
+2026-11-27 09:29:37,105 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G result collected on the task thread (queue wait 0.0s, training+calibration 83.8s); 1261 buffered rounds to drain
+2026-11-27 09:29:37,105 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G entering ONLINE
+2026-11-27 09:29:44,528 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G buffer drained in 1.3s
+2026-11-27 09:29:44,528 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 91.3s (subtask 6)
+2026-11-27 10:23:56,072 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1650717124
+2026-11-27 10:26:12,902 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D (subtask 3) entering TRAINING: 1004 train windows (4 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 10:26:12,913 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D training task 3 submitted to the executor
+2026-11-27 10:26:12,914 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device D training started on m3-train-2 after 0.0s in the executor queue (task 3, COLD_START)
+2026-11-27 10:26:13,105 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 3)
+2026-11-27 10:26:13,915 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F (subtask 5) entering TRAINING: 1005 train windows (3 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 10:26:13,926 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F training task 3 submitted to the executor
+2026-11-27 10:26:13,926 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 5)
+2026-11-27 10:26:13,926 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device F training started on m3-train-1 after 0.0s in the executor queue (task 3, COLD_START)
+2026-11-27 10:33:52,620 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D trained: hidden=60, window=60, batch=64, 45 epochs (last improvement at epoch 25, longest plateau 6), early-stop loss=0.06781923976349322, 459.706s
+2026-11-27 10:34:58,065 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device D calibrated: median=0.05311250190410702, IQR=0.07324063940456278, threshold=2.22
+2026-11-27 10:35:13,280 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D result collected on the task thread (queue wait 0.0s, training+calibration 525.2s); 4477 buffered rounds to drain
+2026-11-27 10:35:13,280 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D entering ONLINE
+2026-11-27 10:35:18,825 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device D buffer drained in 5.5s
+2026-11-27 10:35:18,825 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 545.7s (subtask 3)
+2026-11-27 10:39:08,175 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F trained: hidden=60, window=60, batch=64, 81 epochs (last improvement at epoch 61, longest plateau 14), early-stop loss=0.041468571433175366, 774.249s
+2026-11-27 10:40:01,067 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device F calibrated: median=0.029610836559995916, IQR=0.04527594020915951, threshold=2.22
+2026-11-27 10:40:14,067 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F result collected on the task thread (queue wait 0.0s, training+calibration 827.1s); 4473 buffered rounds to drain
+2026-11-27 10:40:14,067 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F entering ONLINE
+2026-11-27 10:40:18,613 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device F buffer drained in 4.5s
+2026-11-27 10:40:18,613 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 844.7s (subtask 5)
+2026-11-27 10:43:29,396 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1650813980
+2026-11-27 11:08:02,902 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H (subtask 7) entering TRAINING: 1008 train windows (0 excluded by outlier sanitization), 288 early-stop windows
+2026-11-27 11:08:02,914 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H training task 3 submitted to the executor
+2026-11-27 11:08:02,914 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device H training started on m3-train-2 after 0.0s in the executor queue (task 3, COLD_START)
+2026-11-27 11:08:02,914 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark held at the earliest buffered round (subtask 7)
+2026-11-27 11:11:18,218 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device G excluded training window ending at round 1651067727
+2026-11-27 11:13:57,495 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H trained: hidden=60, window=60, batch=64, 41 epochs (last improvement at epoch 21, longest plateau 5), early-stop loss=0.08138145561669602, 354.581s
+2026-11-27 11:14:50,236 INFO  com.leejean.m3.M3TrainExecutor                               [] - [M3] Device H calibrated: median=0.08814710224394504, IQR=0.06216503583199508, threshold=2.22
+2026-11-27 11:15:02,930 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H result collected on the task thread (queue wait 0.0s, training+calibration 407.3s); 3946 buffered rounds to drain
+2026-11-27 11:15:02,930 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H entering ONLINE
+2026-11-27 11:15:06,786 INFO  com.leejean.m3.M3Function                                    [] - [M3] Device H buffer drained in 3.9s
+2026-11-27 11:15:06,786 INFO  com.leejean.m3.M3Operator                                    [] - [M3] Output watermark hold released after 423.9s (subtask 7)
