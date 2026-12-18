@@ -1,0 +1,1 @@
+2026-11-27 12:02:08,803 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       [] - Job M2Job - M1 ingestion/normalization + pMCOD + LSTM-AE contextual anomaly detection (0e5df467974b3ce424fe736b954a5be7) switched from state CREATED to RUNNING.
