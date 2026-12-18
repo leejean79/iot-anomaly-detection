@@ -448,3 +448,46 @@
 **对第十一节第 5 小节第 8 条的补正。** 那一条把运行 a 的偏差时段数成四段（03-24 18:22 与 19:00 两段相邻，按本次逐段对应应为五段，运行 b 为六段），也没有区分各段是否属于冷启动。按本小节，前四段（03-24 两段、03-25、03-26）都与冷启动有关，冷启动以外的暂停只有 04-17（两次运行）与 03-30（运行 b）。「第二批每次运行至少有一次暂停不在冷启动期间」仍然成立。
 
 **核对相符。** 第十一节第 5 小节其余各条都已按核对结果改写，改写后的句子逐一对照了出处：零级 40 对 19；12 对 2 注明出自模拟器；B 冻结值偏乐观的说明；影子评分「八条中三条」；切换前验证写明 23 次属 trailing-period 配置且 H 一例出自作废的首次全量，默认配置为 B 6.3 与 H 7.3；检查点改为全程中位数；「上下文模块的输入水位线」；重训一行的表注；图 4 的图注改为已执行命令。延迟的两种口径已按 1.73 版裁决分开：链式口径（72 对 168 小时）只出现在 6.5，在线口径只出现在 6.4。
+
+## 十三、图 1 留空重出，以及 5.1、5.2 的 1.0 版与 5.4、5.5 的 0.4 版的核对（2026 年 12 月 18 日，`main` 提交 e4d8e2a）
+
+对象：1.74 版日志交代的图 1 留空重出，1.74 版改动的 5.4、5.5（原 6.4、6.5）三处，以及 1.75 版大修后作为写法样本的 5.1、5.2（1.0 版）。格式同第七节。
+
+### 1. 图 1：不可判设备日留空
+
+`m6c/paper_figs.py` 改为只画可判的设备日：38 个不可判设备日在两个分图中都留空，曲线在该处断开；八台中位数只取当日可判者，03-17、03-18、04-19、04-20 四天八台都不可判，中位数也留空。留空清单写在 `docs/paper/figs/fig_numbers.md` 图 1 一节末尾，各条附不可判原因。连续两次运行的输出逐字节相同。
+
+38 个设备日中，37 个的原因是「缺轮」，1 个（E 04-21）是「守卫打标」：当天的温度卡死注入被质量守卫标记，整日不可判，并不是轮数不够。5.2 的图注写的是 "Device-days with too few rounds to be evaluated are left blank"，对 E 04-21 不准确。可以改为 "Device-days that could not be evaluated (too few rounds, or flagged by the quality guard) are left blank"，措辞由设计会话决定。状态：需改写。出处为 `docs/m6b/chain/open/data_days.csv` 的 `evaluable` 与 `reason` 列。
+
+### 2. 5.1 英文初稿 1.0 版
+
+| 编号 | 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Periods and injected faults | Step and ramp magnitudes are one, two and four times the interdecile range of the channel over the threshold-calibration period (two for gas) | 倍数与口径相符：温度 1 倍为 4.56，即 03-17 至 03-24 的 P10 至 P90 宽度；气体 2 倍为 10,994.9。但三次尖峰的幅度也是 1、2、4 倍（4.56、9.12、18.24），这句只提到阶跃与爬坡，读者会以为尖峰没有按宽度设定 | `docs/m3_a4/full_fix/inject-truth.csv`；`docs/reports/m3_inject_run_report.md:89` | 需改写（补尖峰） |
+
+**核对相符。**
+
+- 4,005,039 轮（本表第七节）。
+- 十四个故障的类型与时长：温度尖峰 3 个，持续 10 至 31 秒；阶跃 3 个，各两小时；爬坡 3 个，各六小时；卡死 3 个，各两小时；气体阶跃与爬坡各 1 个。全部注入在阈值标定段结束之后（04-05、04-17、04-21）。
+- 「office area」与数据集自述文件 "an indoor office area" 一致（`docs/datasets_readme_synergia.md:21`）。安装位置的原文摘录属于提取七，这里不再展开。
+- 时段表的边界：参照期 [03-01, 03-08)，训练段 [03-08, 03-17)，阈值标定段 [03-17, 03-24)，结果计数期 03-08 至 04-30。上下文通道从 03-24 起有输出，第二批与第三批的第一条评分都在 03-24 18:34。
+- Flink 1.13.6、Kafka 2.6.3、两个任务管理器只在两台工作节点上、目标一百五十倍速。
+- 「模拟器复现在线作业到第一次重训为止的命令」的限定，与本表第十一节第 4 小节一致。
+
+### 3. 5.2 英文初稿 1.0 版
+
+| 编号 | 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Persistent and fleet-wide change | On 13 and 14 March the gas level rose on six of the eight devices and remained high on four of them on most evaluable days until the end of April | 前半句相符：B、C、E、G 在 03-13 进入偏离，D、H 在 03-14 进入，A、F 在 03-15 进入。后半句的「四台」没有出处，按开环数据层重数，03-13 至 04-30 可判日中气体处于偏离状态的比例为 B 87%、H 86%、E 80%、D 76%、G 69%、F 47%、A 44%、C 36%。如果 "most" 指过半，是五台（B、D、E、G、H）；如果指四分之三以上，是四台（B、D、E、H）。另外，交接文档里「B、D、E、H 连续多日偏离」是运行前写定的预期，不是运行结果 | `docs/m6b/chain/open/data_days.csv`（Gas 行，本次重数）；`docs/handover/handover_m7_decision_stage_zh.md:173` | 需改写（写明门槛，或改为「五台在过半的可判日上」） |
+| 2 | Short common-mode and local periodic change | In April the gas channel rose on seven or eight devices at once on five occasions, each lasting 8 to 19 h | DF-35 的原文是「七到八台同时在动（时段四只四台）」「持续八到十九小时后大体回落」。所以「五次都是七到八台」不成立，时段四只有四台。另外，图 1 的阴影与图 3 的计数用的是 `m7/report_tables.py` 的 `APRIL` 时段，按 1.26 与 1.27 版裁决把起点前移到最早一层，各段长度为 20、18、8、51、7 小时，与正文的「8 to 19 h」不是同一个口径 | 开发设计日志第 547 至 556 行（DF-35）；`m7/report_tables.py:47-55` | 不符（台数）；需改写（时长口径与图中阴影不一） |
+| 3 | 第一段 | Erol et al. examined differences between co-located sensors and responses to injected drift in this dataset, using a drift detector and LSTM prediction errors | 原论文不在仓库中，这句无法用已入库材料核对；按 1.75 版裁决第一节，这是用户通读原论文后的更正 | `ruling_paper_major_revision_zh.md` 第一节 | 待核（出处在仓库之外，由用户确认） |
+
+**核对相符。** 三月事件中气体位置偏移 1 至 1.7 个宽度、日内宽度升高 2.5 至 6 倍（DF-30，参照为阈值标定段，本表第七节）；C 的正午现象五天（04-17、20、21、24、25，本表第七节第 198 行）；G 光照在参照期的四分位距 0.079 对整月 4.44、尺度放大约 56 倍（DF-34，本表第七节）；气体抬高起点 03-13 落在训练段之内；三月事件与阈值标定段重叠。
+
+### 4. 5.4、5.5 的 0.4 版（1.74 版改动的三处）
+
+| 编号 | 初稿位置 | 初稿的写法 | 核对结果 | 出处 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 5.5 性能段，`sec5_5_compromises.tex:126-130`；表 `:168` | each time while a subtask of the context detector held its watermark during a retraining | 「每次都有一个子任务持有水位线」相符；「during a retraining」不准确，各段对应的事件不同。03-24 至 03-26 的四段是冷启动训练，不是重训。运行 b 03-30 一段，持有始于输出水位线 03-30 00:03（世界协调时），与 A 的一级重训切换（当地 03-30 01:14，即世界协调时 00:14）相合，属于重训。04-17 一段，持有始于 04-17 01:05（世界协调时），与 D 的二级命令（03-31 23:00 世界协调时生效）加十六天收集期的结束（04-16 23:00）相合，属于重建（二级），不是一级重训。以上都只是时刻的吻合，子任务与设备的对应没有记录 | `docs/m6b/full/{a,b}/wm_buffer.csv`；`docs/m6b/full/full_report_tables.md:74`（A 的一级切换）；`docs/m6b/full/a/adapt.jsonl`（D 二级） | 需改写（改为「while a subtask of the context detector held its watermark for training: the cold start, a retraining or a rebuild」一类写法） |
+
+**核对相符。** 5.4 的「ten of the evaluable days」相符（第十二节第 2 小节第 1 条）。在线命令为 19 / 11 / 5，11 次一级全部切换，二级中 D、F、H 三次在数据结束前完成十六天收集并重建，正文与表 `:108` 都相符（第十二节第 2 小节第 2 条）。5.5 暂停的时段（冷启动 03-24 至 03-26，之后两次运行都有 04-17、一次有 03-30）以及「默认配置两次运行没有采样、不作断言」都与第十二节第 3 小节一致。
